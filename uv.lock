@@ -3213,7 +3213,7 @@ wheels = [
 
 [[package]]
 name = "reticulum-meshchatx"
-version = "5.0.0"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
