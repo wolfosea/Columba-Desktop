@@ -29,7 +29,7 @@ def test_stranded_root_listing_fails():
     ]
     errors = check_listing(stranded)
     assert any("stranded" in e for e in errors)
-    assert any("backend/reticulummeshchatx.exe" in e for e in errors)
+    assert any("backend/columbadesktop.exe" in e for e in errors)
     assert any("backend/lib/" in e for e in errors)
 
 
@@ -41,8 +41,8 @@ def test_missing_shell_exe_fails():
 
 def test_backslashes_and_case_normalized():
     listing = [
-        "$INSTDIR\\MESHCHATX-DESKTOP.EXE",
-        "$INSTDIR\\BACKEND\\RETICULUMMESHCHATX.EXE",
+        "$INSTDIR\\COLUMBA-DESKTOP.EXE",
+        "$INSTDIR\\BACKEND\\COLUMBADESKTOP.EXE",
         "$INSTDIR\\Backend\\LIB\\python313.dll",
     ]
     assert check_listing(listing) == []

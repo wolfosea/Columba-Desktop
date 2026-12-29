@@ -59,7 +59,7 @@ EXTRACTORS = {
     ],
     "desktop/build/windows/info.json": _windows_info_json,
     "desktop/build/windows/wails.exe.manifest": lambda rel: [
-        _first(r'name="com\.meshchatx\.app" version="([^"]+)"', rel)
+        _first(r'name="io\.github\.wolfosea\.columba_desktop" version="([^"]+)"', rel)
     ],
     "desktop/build/windows/nsis/wails_tools.nsh": lambda rel: [
         _first(r'!define INFO_PRODUCTVERSION "([^"]+)"', rel)

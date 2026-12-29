@@ -23,6 +23,6 @@ pkgbase = reticulum-meshchatx-git
 	source = reticulum-meshchatx::git+https://github.com/Quad4-Software/MeshChatX.git
 	source = reticulum-meshchatx.desktop
 	sha256sums = SKIP
-	sha256sums = e0b1ad738415c2b6fbf5d042b240b8dc61d527ecbe2943f6c54b3eb902db2ac3
+	sha256sums = 92c417a269d05f0b89ea1ea83d9c795f0c948c69f24473b9e9f675be48febf9d
 
 pkgname = reticulum-meshchatx-git

@@ -1,0 +1,114 @@
+# Builds Columba Desktop for Linux and Windows on every push. Publishes nothing:
+# the installers are attached to the run for testers.
+name: Columba Desktop build
+
+on:
+    push:
+        branches: [columba-desktop]
+        paths-ignore: ["docs/**", "**/*.md"]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: columba-desktop-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    PYTHON_VERSION: "3.15"
+    NODE_VERSION: "26"
+    UV_VERSION: "0.14.0"
+    PNPM_VERSION: "12.30.1"
+
+jobs:
+    frontend:
+        uses: ./.github/workflows/frontend-build.yml
+        permissions:
+            contents: read
+        with:
+            artifact_name: columba-desktop-frontend-${{ github.run_id }}-${{ github.run_attempt }}
+            retention_days: 1
+
+    shell-tests:
+        name: Desktop shell tests
+        runs-on: ubuntu-24.04
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - run: bash scripts/ci/github-apt-linux-packaging.sh
+            - run: cd desktop && go test ./...
+
+    linux:
+        name: Linux
+        needs: frontend
+        runs-on: ubuntu-24.04
+        timeout-minutes: 90
+        env:
+            MESHCHATX_FRONTEND_PREBUILT: "1"
+            GITHUB_TOKEN: ${{ github.token }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: ./.github/actions/setup-python-uv
+              with:
+                  python-version: ${{ env.PYTHON_VERSION }}
+                  uv-version: ${{ env.UV_VERSION }}
+            - uses: ./.github/actions/setup-node-pnpm
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  pnpm-version: ${{ env.PNPM_VERSION }}
+            - run: bash scripts/ci/github-apt-linux-packaging.sh
+            - run: bash scripts/ci/github-install-deps.sh
+            - uses: ./.github/actions/fetch-frontend-artifact
+              with:
+                  artifact-name: ${{ needs.frontend.outputs.artifact_name }}
+            - run: sh scripts/ci/setup-task.sh
+            - run: bash scripts/ci/github-build-linux-release-assets.sh
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: columba-desktop-linux
+                  path: |
+                      release-assets/
+                  if-no-files-found: error
+                  retention-days: 14
+
+    windows:
+        name: Windows
+        needs: frontend
+        runs-on: windows-2025
+        timeout-minutes: 120
+        defaults:
+            run:
+                shell: bash
+        env:
+            MESHCHATX_FRONTEND_PREBUILT: "1"
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: ./.github/actions/setup-python-uv
+              with:
+                  python-version: ${{ env.PYTHON_VERSION }}
+                  uv-version: ${{ env.UV_VERSION }}
+            - uses: ./.github/actions/setup-node-pnpm
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  pnpm-version: ${{ env.PNPM_VERSION }}
+            - run: bash scripts/ci/github-install-deps.sh
+            - uses: ./.github/actions/fetch-frontend-artifact
+              with:
+                  artifact-name: ${{ needs.frontend.outputs.artifact_name }}
+            - run: bash scripts/ci/github-build-windows.sh
+            - run: uv run python scripts/ci/github-smoke-appcontainer.py --build-dir build/exe
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: columba-desktop-windows
+                  path: |
+                      desktop/bin/*installer.exe
+                      desktop/bin/*.zip
+                  if-no-files-found: error
+                  retention-days: 14

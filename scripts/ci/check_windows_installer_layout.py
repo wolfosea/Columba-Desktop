@@ -11,9 +11,9 @@ import shutil
 import subprocess
 import sys
 
-REQUIRED_BACKEND_EXE = "backend/reticulummeshchatx.exe"
+REQUIRED_BACKEND_EXE = "backend/columbadesktop.exe"
 SHELL_EXE = "columba-desktop.exe"
-STRANDED_BACKEND_EXE = "reticulummeshchatx.exe"
+STRANDED_BACKEND_EXE = "columbadesktop.exe"
 BACKEND_LIB_PREFIX = "backend/lib/"
 
 

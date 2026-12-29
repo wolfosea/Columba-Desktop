@@ -523,7 +523,10 @@ def test_disclosure_lists_mirrors_and_signers():
     assert len(d["signer_hashes"]) == 1
     s2 = UpdateSettings()
     d2 = T.disclosure_for(s2, "beta")
-    assert len(d2["mirrors"]) == 3
+    # Only this project's releases: MeshChatX's would replace the app.
+    assert d2["mirrors"] == [
+        {"name": "github", "url": "https://github.com/wolfosea/MeshChatX"}
+    ]
     assert d2["channel"] == "beta"
 
 

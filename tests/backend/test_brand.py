@@ -102,10 +102,10 @@ def test_check_brand_flags_drift(tmp_path: Path) -> None:
     assert any("SECURITY.md" in f for f in failures)
 
 
-def test_check_brand_flags_docker_image_drift(tmp_path: Path) -> None:
+def test_check_brand_flags_app_id_drift(tmp_path: Path) -> None:
     fake = tmp_path / "brand.json"
     data = json.loads((_REPO / "brand.json").read_text())
-    data["docker_hub_image"] = "somefork/meshchatx"
+    data["app_id"] = "org.example.other"
     fake.write_text(json.dumps(data))
     proc = subprocess.run(
         [
@@ -126,5 +126,5 @@ def test_check_brand_flags_docker_image_drift(tmp_path: Path) -> None:
     )
     assert proc.returncode == 0
     failures = json.loads(proc.stdout.strip())
-    assert any("docker-compose.yml" in f for f in failures)
-    assert any("helm/meshchatx/values.yaml" in f for f in failures)
+    assert any("desktop/build/config.yml" in f for f in failures)
+    assert any("metainfo.xml" in f for f in failures)

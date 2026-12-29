@@ -259,7 +259,7 @@ def test_downgrade_is_up_to_date(tmp_path, http_server, signer):
     name = "pkg.whl"
     payload = b"data"
     manifest = _manifest(
-        version="1.0.0",
+        version="0.0.1",
         artifacts=[
             {
                 "name": name,
