@@ -33,7 +33,7 @@ MANIFEST_MAX_BYTES = 256 * 1024
 BLOCKMAP_MAX_BYTES = 16 * 1024 * 1024
 BLOCKMAP_MAX_DECOMPRESSED = 32 * 1024 * 1024
 ARTIFACT_MAX_BYTES = 2 * 1024 * 1024 * 1024
-USER_AGENT = "MeshChatX-Updater"
+USER_AGENT = "ColumbaDesktop-Updater"
 PENDING_DIRNAME = "updates"
 PENDING_MARKER = "pending.json"
 STATE_FILENAME = "state.json"
@@ -230,19 +230,13 @@ def validate_https_url(url) -> str | None:
 
 
 def default_mirrors() -> list[dict]:
-    """Ordered default mirror list: GitHub Releases, Forgejo, CDN."""
+    """Columba Desktop's own releases. Never MeshChatX's, which would replace the app."""
     return [
         {
             "name": "github",
             "kind": "github",
-            "base": "https://github.com/Quad4-Software/MeshChatX",
+            "base": "https://github.com/wolfosea/MeshChatX",
         },
-        {
-            "name": "forgejo",
-            "kind": "forgejo",
-            "base": "https://git.quad4.io/reticulum/MeshChatX",
-        },
-        {"name": "cdn", "kind": "static", "base": "https://cdn.quad4.io"},
     ]
 
 

@@ -331,7 +331,7 @@ def register_reticulum_instance_routes(routes, app):
                 reticulum_config.pop("autoconnect_discovered_interfaces", None)
 
         # Interface discovery aging thresholds live in the reticulum config
-        # file as _days floats. RNS ignores unknown options, and MeshChatX
+        # file as _days floats. RNS ignores unknown options, and Columba Desktop
         # applies them to InterfaceDiscovery when RNS starts.
         for threshold_key in (
             "interface_discovery_unknown_after_days",
@@ -927,7 +927,7 @@ def register_reticulum_instance_routes(routes, app):
                     "Transport mode was saved to the Reticulum config, but the "
                     "RNS reload failed and this process is attached to a "
                     "shared Reticulum instance. Stop the other Reticulum "
-                    "program using this config, then restart MeshChatX.",
+                    "program using this config, then restart Columba Desktop.",
                     transport_enabled=False,
                     is_connected_to_shared_instance=True,
                 )
@@ -942,7 +942,7 @@ def register_reticulum_instance_routes(routes, app):
                     "Transport mode was saved to the Reticulum config, but "
                     "this process is attached to a shared Reticulum instance "
                     "that controls transport. Enable transport on that "
-                    "instance, or stop it and restart MeshChatX.",
+                    "instance, or stop it and restart Columba Desktop.",
                     code="transport_managed_by_shared_instance",
                     transport_enabled=False,
                     is_connected_to_shared_instance=True,

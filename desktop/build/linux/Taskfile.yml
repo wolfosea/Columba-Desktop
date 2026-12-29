@@ -99,7 +99,7 @@ tasks:
         if [ -d "{{.ROOT_DIR}}/bin/backend" ]; then
           cp -r {{.ROOT_DIR}}/bin/backend/. "$STAGE/backend/"
         fi
-        cd /tmp && zip -qr "{{.ROOT_DIR}}/{{.BIN_DIR}}/ReticulumMeshChatX-v{{.VERSION}}-linux-{{.ARCH}}.zip" {{.APP_NAME}}-portable
+        cd /tmp && zip -qr "{{.ROOT_DIR}}/{{.BIN_DIR}}/ColumbaDesktop-v{{.VERSION}}-linux-{{.ARCH}}.zip" {{.APP_NAME}}-portable
         rm -rf "$STAGE"
     vars:
       VERSION:
@@ -137,7 +137,7 @@ tasks:
       ROOT_DIR: '{{.ROOT_DIR}}'
       APP_NAME: '{{.APP_NAME}}'
       EXEC: '{{.APP_NAME}}'
-      ICON: 'meshchatx'
+      ICON: 'columba-desktop'
       CATEGORIES: 'Network;'
 
   run:

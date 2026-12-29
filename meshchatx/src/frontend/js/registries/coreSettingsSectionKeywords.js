@@ -306,8 +306,6 @@ export const CORE_SETTINGS_SECTION_KEYWORDS = {
         "Waiting Color",
         "app.live_preview",
         "app.realtime",
-        "app.app_sidebar_layout",
-        "app.app_sidebar_layout_description",
         "sidebar",
         "glass",
         "transparency",

@@ -205,7 +205,7 @@
 
         <RouterLink
             :to="{ name: 'interfaces.add' }"
-            class="sm:hidden fixed z-60 flex h-14 w-14 items-center justify-center rounded-full bg-sem-action-primary text-sem-action-primary-text shadow-lg ring-1 ring-sem-info transition active:scale-95 right-[max(1rem,env(safe-area-inset-right,0px))] bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))]"
+            class="sm:hidden fixed z-60 flex h-14 w-14 items-center justify-center rounded-2xl bg-sem-action-primary text-sem-action-primary-text shadow-lg ring-1 ring-sem-info transition active:scale-95 right-[max(1rem,env(safe-area-inset-right,0px))] bottom-[calc(5rem+env(safe-area-inset-bottom,0px))]"
             :title="$t('interfaces.add_interface')"
         >
             <MaterialDesignIcon icon-name="plus" class="w-7 h-7" />

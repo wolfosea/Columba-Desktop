@@ -248,18 +248,18 @@ def test_assert_migration_context_paths():
     ctx = {
         "show_choice": True,
         "legacy_path": "/a/.reticulum-meshchat",
-        "target_path": "/a/.reticulum-meshchatx",
+        "target_path": "/a/.columba-desktop",
     }
     assert_migration_context_paths(
         ctx,
         "/a/.reticulum-meshchat",
-        "/a/.reticulum-meshchatx",
+        "/a/.columba-desktop",
     )
     with pytest.raises(ValueError):
         assert_migration_context_paths(
             ctx,
             "/b/.reticulum-meshchat",
-            "/a/.reticulum-meshchatx",
+            "/a/.columba-desktop",
         )
 
 

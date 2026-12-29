@@ -25,10 +25,10 @@ const metaPath = path.join(root, "meshchatx", "src", "_build_meta_baked.py");
 const promptPath = path.join(root, "release", "channel_prompt.json");
 
 const DEFAULT_PROMPT = {
-    bug_report_lxmf: "f489752fbef161c64d65e385a4e9fc74",
-    bug_report_url: "",
+    bug_report_lxmf: "",
+    bug_report_url: "https://github.com/wolfosea/MeshChatX/issues",
     bug_report_steps: [
-        "Send an LXMF message to f489752fbef161c64d65e385a4e9fc74",
+        "Open an issue at https://github.com/wolfosea/MeshChatX/issues",
         "Include version, channel, and git commit from About",
         "Describe steps to reproduce and expected vs actual",
         "Attach logs and screenshots if needed",

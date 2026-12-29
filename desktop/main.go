@@ -1,5 +1,5 @@
-// MeshChatX desktop shell (Wails v3). Hosts the Python backend
-// (ReticulumMeshChatX) in a Wails window and bridges renderer IPC through
+// Columba Desktop desktop shell (Wails v3). Hosts the Python backend
+// (ColumbaDesktop) in a Wails window and bridges renderer IPC through
 // application.Options.RawMessageHandler. IPC channel names match the retired
 // Electron shell 1:1 for traceability.
 package main
@@ -39,8 +39,8 @@ import (
 var embedded embed.FS
 
 const (
-	appName         = "MeshChatX"
-	defaultUniqueID = "com.meshchatx.app"
+	appName         = "Columba Desktop"
+	defaultUniqueID = "io.github.wolfosea.columba_desktop"
 	wailsVersion    = "3.1.0"
 	backendBaseURL  = "127.0.0.1:9337"
 )
@@ -120,7 +120,7 @@ func main() {
 	logDir := filepath.Join(s.storageDir, "logs")
 	sysLog := logger.New(func() string { return logDir })
 	s.sysLog = sysLog
-	sysLog.Write("MeshChatX desktop shell starting")
+	sysLog.Write("Columba Desktop desktop shell starting")
 
 	// GPU/software-rasterizer disable flags must be applied before WebKit init.
 	gpuDisabled := system.HardwareAccelerationDisabled(s.storageDir, s.userArgs)
@@ -213,7 +213,7 @@ func main() {
 	notifSvc := notifications.New()
 	app := application.New(application.Options{
 		Name:        appName,
-		Description: "Reticulum MeshChatX desktop shell",
+		Description: "Columba Desktop desktop shell",
 		Icon:        appIconPNG,
 		Assets: application.AssetOptions{
 			Handler: application.BundledAssetFileServer(embedded),

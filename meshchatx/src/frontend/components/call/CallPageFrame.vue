@@ -3,7 +3,8 @@
 <template>
     <div class="flex min-w-0 h-full flex-1 flex-col">
         <div class="flex h-full w-full flex-col bg-sem-canvas">
-            <div class="w-full h-full overflow-y-auto">
+            <TextVoiceSwitch v-if="!$route?.meta?.isPopout" current="call" />
+            <div class="min-h-0 w-full flex-1 overflow-y-auto">
                 <CallPageShell
                     v-model:active-tab="activeTab"
                     v-model:call-history-search="callHistorySearch"
@@ -150,6 +151,7 @@
 <script setup>
 // SPDX-License-Identifier: 0BSD
 
+import TextVoiceSwitch from "../app/TextVoiceSwitch.vue";
 import CallPageShell from "./CallPageShell.vue";
 import CallContactModal from "./CallContactModal.vue";
 

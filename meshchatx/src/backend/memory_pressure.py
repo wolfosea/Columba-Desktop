@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Periodic and pressure-triggered memory cleanup for MeshChatX."""
+"""Periodic and pressure-triggered memory cleanup for Columba Desktop."""
 
 from __future__ import annotations
 

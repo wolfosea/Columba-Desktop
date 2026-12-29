@@ -3,7 +3,7 @@
 """RNode USB serial / Bluetooth / BLE support checks for desktop and Android.
 
 RNode over TCP ("RNode over IP") needs no native Android modules and works
-unconditionally. On Android, MeshChatX ships a Chaquopy jnius shim plus a
+unconditionally. On Android, Columba Desktop ships a Chaquopy jnius shim plus a
 patched usb4a context bridge so USB serial and classic Bluetooth can use
 usbserial4a. BLE (ble://) uses the bundled able package and org.able.BLE.
 Serial and classic-Bluetooth still need usbserial4a + jnius. BLE needs able.
@@ -49,7 +49,7 @@ def android_jnius_available() -> bool:
     """True when jnius (or the Chaquopy jnius shim) can be imported.
 
     RNS's Android-specific RNodeInterface needs jnius for USB serial and
-    classic Bluetooth (RFCOMM) access. MeshChatX ships a Chaquopy-backed
+    classic Bluetooth (RFCOMM) access. Columba Desktop ships a Chaquopy-backed
     shim under android/app/src/main/python/jnius so this resolves on device.
     """
     return _optional_module_available("jnius")
@@ -58,7 +58,7 @@ def android_jnius_available() -> bool:
 def android_able_available() -> bool:
     """True when able can be imported (BLE GATT support for RNode ble://).
 
-    MeshChatX ships a Chaquopy-compatible able package plus org.able.BLE.
+    Columba Desktop ships a Chaquopy-compatible able package plus org.able.BLE.
     """
     return _optional_module_available("able")
 

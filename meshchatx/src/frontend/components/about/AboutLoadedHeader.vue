@@ -127,15 +127,7 @@
             </div>
         </div>
 
-        <AboutContactSupportSection
-            v-model:show-contact-support="showContactSupport"
-            :app-info="appInfo"
-            :copy-value="copyValue"
-            :developer-lxmf-primary="developerLxmfPrimary"
-            :developer-lxmf-alternate="developerLxmfAlternate"
-            :monero-donate-address="moneroDonateAddress"
-            :format-bytes="formatBytes"
-        />
+        <AboutContactSupportSection :app-info="appInfo" :format-bytes="formatBytes" />
     </div>
 </template>
 
@@ -144,10 +136,6 @@
 
 import MaterialDesignIcon from "../MaterialDesignIcon.vue";
 import AboutContactSupportSection from "./AboutContactSupportSection.vue";
-
-const showContactSupport = defineModel("showContactSupport", {
-    validator: (value) => value == null || typeof value === "boolean",
-});
 
 defineProps({
     appInfo: {
@@ -202,18 +190,6 @@ defineProps({
         required: true,
         validator: (value) => value == null || (typeof value === "object" && !Array.isArray(value)),
     },
-    developerLxmfPrimary: {
-        required: true,
-        validator: (value) => value == null || typeof value === "string",
-    },
-    developerLxmfAlternate: {
-        required: true,
-        validator: (value) => value == null || typeof value === "string",
-    },
-    moneroDonateAddress: {
-        required: true,
-        validator: (value) => value == null || typeof value === "string",
-    },
     showTutorial: {
         type: Function,
         required: true,
@@ -235,10 +211,6 @@ defineProps({
         required: true,
     },
     onAboutBugReportAction: {
-        type: Function,
-        required: true,
-    },
-    copyValue: {
         type: Function,
         required: true,
     },

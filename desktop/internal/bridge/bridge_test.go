@@ -258,8 +258,8 @@ func TestRuntimeInfoMapRenderMode(t *testing.T) {
 		accel     bool
 		wantMode  string
 	}{
-		{name: "flatpak forces software", flatpakID: "com.meshchatx.app", accel: true, wantMode: "software"},
-		{name: "flatpak plus no gpu", flatpakID: "com.meshchatx.app", accel: false, wantMode: "software"},
+		{name: "flatpak forces software", flatpakID: "io.github.wolfosea.columba_desktop", accel: true, wantMode: "software"},
+		{name: "flatpak plus no gpu", flatpakID: "io.github.wolfosea.columba_desktop", accel: false, wantMode: "software"},
 		{name: "gpu disabled off flatpak", accel: false, wantMode: "software"},
 		{name: "hardware accel outside flatpak", accel: true, wantMode: "hardware"},
 		{name: "blank flatpak id ignored", flatpakID: "  ", accel: true, wantMode: "hardware"},

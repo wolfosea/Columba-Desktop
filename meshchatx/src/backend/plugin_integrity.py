@@ -6,7 +6,7 @@ import hashlib
 
 from meshchatx.src.backend.plugin_signature import canonical_dir_payload
 
-INTEGRITY_TAMPER_MESSAGE = "plugin files were modified outside MeshChatX"
+INTEGRITY_TAMPER_MESSAGE = "plugin files were modified outside Columba Desktop"
 
 
 def compute_dir_integrity_hash(dir_path: str) -> str:

@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def find_frozen_exe(build_dir: Path) -> Path | None:
     """Locate the frozen backend executable under build_dir."""
-    names = ("ReticulumMeshChatX.exe", "ReticulumMeshChatX")
+    names = ("ColumbaDesktop.exe", "ColumbaDesktop")
     for name in names:
         exe = build_dir / name
         if exe.exists():

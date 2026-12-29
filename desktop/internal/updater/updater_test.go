@@ -18,7 +18,7 @@ import (
 func stubPortableExe(t *testing.T, dir string) {
 	t.Helper()
 	old := osExecutable
-	osExecutable = func() (string, error) { return filepath.Join(dir, "MeshChatX"), nil }
+	osExecutable = func() (string, error) { return filepath.Join(dir, "Columba Desktop"), nil }
 	t.Cleanup(func() { osExecutable = old })
 }
 
@@ -84,7 +84,7 @@ func makeInstallDir(t *testing.T) string {
 		t.Fatal(err)
 	}
 	for name, content := range map[string]string{
-		"meshchatx-desktop":   "old-shell",
+		"columba-desktop":   "old-shell",
 		"backend/backend-bin": "old-backend",
 		updatableMarkerName:   "portable",
 	} {
@@ -334,8 +334,8 @@ func TestApplyPendingTarballDirSwap(t *testing.T) {
 	stubPortableExe(t, installDir)
 
 	payload := makeTarGz(t, map[string]string{
-		"meshchatx-desktop-portable/meshchatx-desktop":   "new-shell",
-		"meshchatx-desktop-portable/backend/backend-bin": "new-backend",
+		"columba-desktop-portable/columba-desktop":   "new-shell",
+		"columba-desktop-portable/backend/backend-bin": "new-backend",
 	})
 	staged, marker := stageFile(t, dir, "MeshChatX-linux.tar.gz", payload)
 	marker["kind"] = "tarball"
@@ -345,7 +345,7 @@ func TestApplyPendingTarballDirSwap(t *testing.T) {
 	if res["applied"] != true || res["mode"] != "relaunch" {
 		t.Fatalf("res: %v", res)
 	}
-	got, err := os.ReadFile(filepath.Join(installDir, "meshchatx-desktop"))
+	got, err := os.ReadFile(filepath.Join(installDir, "columba-desktop"))
 	if err != nil || string(got) != "new-shell" {
 		t.Fatalf("swapped shell: %q err=%v", got, err)
 	}
@@ -354,7 +354,7 @@ func TestApplyPendingTarballDirSwap(t *testing.T) {
 		t.Fatalf("swapped backend: %q err=%v", got, err)
 	}
 	// backup holds the old install
-	got, err = os.ReadFile(filepath.Join(installDir+".bak", "meshchatx-desktop"))
+	got, err = os.ReadFile(filepath.Join(installDir+".bak", "columba-desktop"))
 	if err != nil || string(got) != "old-shell" {
 		t.Fatalf("backup shell: %q err=%v", got, err)
 	}
@@ -376,7 +376,7 @@ func TestApplyPendingZipDirSwap(t *testing.T) {
 	stubPortableExe(t, installDir)
 
 	payload := makeZip(t, map[string]string{
-		"portable/meshchatx-desktop.exe":   "new-shell",
+		"portable/columba-desktop.exe":   "new-shell",
 		"portable/backend/backend-bin.exe": "new-backend",
 		"portable/" + updatableMarkerName:  "portable",
 	})
@@ -389,7 +389,7 @@ func TestApplyPendingZipDirSwap(t *testing.T) {
 	if res["applied"] != true {
 		t.Fatalf("res: %v", res)
 	}
-	got, err := os.ReadFile(filepath.Join(installDir, "meshchatx-desktop.exe"))
+	got, err := os.ReadFile(filepath.Join(installDir, "columba-desktop.exe"))
 	if err != nil || string(got) != "new-shell" {
 		t.Fatalf("swapped shell: %q err=%v", got, err)
 	}
@@ -407,7 +407,7 @@ func TestApplyPendingExeDirSwap(t *testing.T) {
 
 	// An "exe"-kind artifact whose payload is an archive gets the dir swap.
 	payload := makeZip(t, map[string]string{
-		"meshchatx-desktop.exe": "new-shell",
+		"columba-desktop.exe": "new-shell",
 	})
 	_, marker := stageFile(t, dir, "MeshChatX-update.exe", payload)
 	marker["kind"] = "exe"
@@ -417,7 +417,7 @@ func TestApplyPendingExeDirSwap(t *testing.T) {
 	if res["applied"] != true {
 		t.Fatalf("res: %v", res)
 	}
-	got, err := os.ReadFile(filepath.Join(installDir, "meshchatx-desktop.exe"))
+	got, err := os.ReadFile(filepath.Join(installDir, "columba-desktop.exe"))
 	if err != nil || string(got) != "new-shell" {
 		t.Fatalf("swapped shell: %q err=%v", got, err)
 	}
@@ -442,7 +442,7 @@ func TestApplyPendingPortableNotSelfUpdatable(t *testing.T) {
 	if res["applied"] != false || res["mode"] != "manual" || res["reason"] != "not_self_updatable" {
 		t.Fatalf("res: %v", res)
 	}
-	got, _ := os.ReadFile(filepath.Join(installDir, "meshchatx-desktop"))
+	got, _ := os.ReadFile(filepath.Join(installDir, "columba-desktop"))
 	if string(got) != "old-shell" {
 		t.Fatal("install dir modified without updatable marker")
 	}
@@ -502,7 +502,7 @@ func TestApplyPendingZipSlipRejected(t *testing.T) {
 		t.Fatalf("expected extract_failed, got %v", res)
 	}
 	// install dir untouched, no backup taken
-	got, _ := os.ReadFile(filepath.Join(installDir, "meshchatx-desktop"))
+	got, _ := os.ReadFile(filepath.Join(installDir, "columba-desktop"))
 	if string(got) != "old-shell" {
 		t.Fatal("install dir modified after rejected archive")
 	}

@@ -114,13 +114,13 @@ func TestFindBackendExecutable(t *testing.T) {
 	dir := t.TempDir()
 	backendDir := filepath.Join(dir, "backend")
 	mustMkdir(t, backendDir)
-	exeName := "ReticulumMeshChatX"
+	exeName := "ColumbaDesktop"
 	if runtime.GOOS == "windows" {
 		exeName += ".exe"
 	}
 	p := filepath.Join(backendDir, exeName)
 	mustWrite(t, p)
-	got, checked := FindBackendExecutable(filepath.Join(dir, "meshchatx-desktop"), "", "")
+	got, checked := FindBackendExecutable(filepath.Join(dir, "columba-desktop"), "", "")
 	if got != p {
 		t.Fatalf("found %q checked %v", got, checked)
 	}

@@ -156,9 +156,9 @@ export function buildRelayShareMessage({ hub, room = "", name = "", aspect = "" 
         return null;
     }
     if (room) {
-        return `MeshChatX relay room: ${uri}`;
+        return `Columba Desktop relay room: ${uri}`;
     }
-    return `MeshChatX relay: ${uri}`;
+    return `Columba Desktop relay: ${uri}`;
 }
 
 /**

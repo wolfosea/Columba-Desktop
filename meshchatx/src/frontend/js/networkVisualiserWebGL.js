@@ -1,5 +1,5 @@
 /**
- * WebGL2 canvas renderer for MeshChatX network visualiser.
+ * WebGL2 canvas renderer for Columba Desktop network visualiser.
  * Draws instanced circular sprites (textured when available) and line edges.
  */
 

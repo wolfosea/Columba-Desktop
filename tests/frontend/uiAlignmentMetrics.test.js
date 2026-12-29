@@ -136,8 +136,6 @@ describe("UI alignment metrics", () => {
     it("keeps min-w-0 on truncating flex children in shell and list rows", () => {
         const contracts = [
             ["components/SidebarLink.vue", "min-w-0 w-full items-center truncate"],
-            ["components/layout/AppSidebarNav.vue", "min-w-0 flex-1 truncate text-left"],
-            ["components/layout/AppSidebarClassicFooter.vue", "min-w-0 flex-1 truncate"],
             ["components/layout/AppSidebarAccountFooter.vue", "min-w-0 truncate text-sm font-semibold"],
             ["components/messages/MessagesSidebarFolders.vue", "min-w-0 truncate flex-1"],
             ["components/messages/SidebarFilterBar.vue", "min-w-0 flex-1 truncate text-left"],
@@ -200,9 +198,9 @@ describe("UI alignment metrics", () => {
         expect(toolbar).toContain("sm:flex-nowrap");
         expect(toolbar).toContain("min-w-0");
 
-        const shell = read("components/app/AppSidebarShell.vue");
+        const shell = read("components/app/ColumbaNavRail.vue");
         expect(shell).toContain("min-w-0 flex-1");
-        expect(shell).toContain("overflow-y-auto");
+        expect(shell).toContain("overflow-auto");
 
         const settings = read("components/settings/SettingsPage.vue");
         expect(settings).toContain("overflow-x-hidden");
@@ -247,8 +245,6 @@ describe("UI alignment metrics", () => {
         expect(hits).toEqual([]);
         expect(read("components/call/audio/RingtoneEditor.vue")).toContain("bg-sem-action-primary");
         expect(read("components/map/MapTileConnectivityBanner.vue")).toContain("text-sem-fg");
-        expect(read("components/layout/AppSidebarClassicFooter.vue")).toContain("text-sem-fg");
-        expect(read("components/layout/AppSidebarClassicFooter.vue")).not.toContain("dark:text-white");
         expect(read("components/interfaces/InterfacesPage.vue")).toContain("bg-sem-action-warning");
         expect(read("components/interfaces/AddInterfaceI2pFields.vue")).toContain("text-sem-info");
         expect(read("components/interfaces/AddInterfaceI2pFields.vue")).not.toContain("text-blue-800");

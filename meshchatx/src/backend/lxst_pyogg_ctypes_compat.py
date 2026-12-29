@@ -6,7 +6,7 @@ if PYOGG_OGG_AVAIL. When libopus loads but libogg does not, opus.py
 still references those names and raises NameError on import.
 
 Docker and Taskfile run a post-install disk patch. Plain pip install
-does not, so MeshChatX applies the same fix before importing LXST.
+does not, so Columba Desktop applies the same fix before importing LXST.
 """
 
 from __future__ import annotations

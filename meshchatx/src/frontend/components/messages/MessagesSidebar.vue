@@ -72,6 +72,7 @@
             </div>
         </div>
         <template v-else>
+            <TextVoiceSwitch current="messages" class="bg-sem-surface" />
             <!-- tabs (h-10 matches sidebar collapse row height) -->
             <div :class="['bg-sem-surface border-b border-sem-border', edgeBorderClass]">
                 <div class="-mb-px flex h-10 min-w-0 items-stretch" :class="{ 'flex-row-reverse': isRightSidebar }">
@@ -218,6 +219,7 @@ import { useIdentityStore } from "../../js/stores/identityStore";
 import { useNetworkStore } from "../../js/stores/networkStore";
 import Utils from "../../js/Utils";
 import DialogUtils from "../../js/DialogUtils";
+import TextVoiceSwitch from "../app/TextVoiceSwitch.vue";
 import MaterialDesignIcon from "../MaterialDesignIcon.vue";
 import LxmfUserIcon from "../LxmfUserIcon.vue";
 import GlobalEmitter from "../../js/GlobalEmitter";

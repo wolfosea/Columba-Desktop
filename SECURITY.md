@@ -2,19 +2,17 @@
 
 ## Reporting a vulnerability
 
-If you believe you have found a **security vulnerability** in MeshChatX, please report it privately so it can be fixed before wider disclosure.
+If you believe you have found a **security vulnerability** in Columba Desktop, please report it privately so it can be fixed before wider disclosure.
 
-**Preferred contact (in order):**
-
-1. **LXMF**: f489752fbef161c64d65e385a4e9fc74
+Use **Report a vulnerability** on the [Security tab](https://github.com/wolfosea/MeshChatX/security).
 
 Include enough detail to reproduce or understand the issue (what version or build you used, what you expected, what happened). Do not open a public issue for unfixed vulnerabilities.
 
-**Not security (legal, licensing, general questions):** legal@quad4.io or see [LEGAL.md](LEGAL.md).
+If the problem is also in the original app, please tell the [MeshChatX project](https://github.com/Quad4-Software/MeshChatX) as well.
 
 ---
 
-MeshChatX is meant to be used on **trusted networks** (for example at home, on a LAN, or over a VPN you control).
+Columba Desktop is meant to be used on **trusted networks** (for example at home, on a LAN, or over a VPN you control).
 
 If you still put the web interface on the **public internet**, you accept much higher risk (password guessing, misconfigured TLS or proxies, automated scanning, and overload of a single-node app). If you must expose it: **turn on authentication**, use **HTTPS** with a valid certificate for the public name, **restrict who can reach the port** (firewall, VPN, or a reverse proxy with sensible rules), and **keep the application updated**. /robots.txt with Disallow: / is only a hint to crawlers, not protection.
 

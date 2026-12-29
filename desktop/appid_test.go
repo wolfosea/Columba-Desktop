@@ -9,7 +9,7 @@ func TestLinuxApplicationID(t *testing.T) {
 		uniqueID string
 		want     string
 	}{
-		{name: "default is the packaged app id", want: "com.meshchatx.app"},
+		{name: "default is the packaged app id", want: "io.github.wolfosea.columba_desktop"},
 		{name: "flatpak id wins", flatpak: "io.example.Sandboxed", want: "io.example.Sandboxed"},
 		{name: "unique id applies off flatpak", uniqueID: "com.meshchatx.dev", want: "com.meshchatx.dev"},
 		{
@@ -19,7 +19,7 @@ func TestLinuxApplicationID(t *testing.T) {
 			want:     "io.example.Sandboxed",
 		},
 		{name: "blank flatpak id falls through", flatpak: "  ", uniqueID: "com.meshchatx.dev", want: "com.meshchatx.dev"},
-		{name: "blank unique id falls through", uniqueID: "  ", want: "com.meshchatx.app"},
+		{name: "blank unique id falls through", uniqueID: "  ", want: "io.github.wolfosea.columba_desktop"},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {

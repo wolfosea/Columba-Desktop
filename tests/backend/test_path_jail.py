@@ -64,7 +64,7 @@ def test_filesync_rejects_identity_root_and_reserved(tmp_path):
     ok = handler._resolve_sync_directory(str(storage / "filesync" / "custom"))
     assert ok is not None
     assert ok.endswith("filesync/custom") or ok.endswith("filesync\\custom")
-    shared = tmp_path / "Documents" / "MeshChatX" / "11111111" / "sync"
+    shared = tmp_path / "Documents" / "Columba Desktop" / "11111111" / "sync"
     shared.mkdir(parents=True)
     external = handler._resolve_sync_directory(str(shared))
     assert external == str(shared.resolve())

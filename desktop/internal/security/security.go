@@ -419,7 +419,7 @@ func isResolvedPathUnderRoot(resolvedCandidate, root string) bool {
 func pairedLegacyStorageDir(defaultStorageDir string) string {
 	abs := filepath.Clean(defaultStorageDir)
 	base := filepath.Base(abs)
-	if !strings.EqualFold(base, ".reticulum-meshchatx") {
+	if !strings.EqualFold(base, ".columba-desktop") {
 		return ""
 	}
 	return filepath.Join(filepath.Dir(abs), ".reticulum-meshchat")
@@ -457,9 +457,9 @@ func (r *PathGuardRoots) roots(broadRoots bool) []string {
 	add(pairedLegacyStorageDir(r.StorageDir))
 	add(r.ReticulumConfigDir)
 	add(r.UserDataDir)
-	add(filepath.Join(r.DownloadsDir, "MeshChatX"))
-	add(filepath.Join(r.DocumentsDir, "MeshChatX"))
-	add(filepath.Join(r.PicturesDir, "MeshChatX"))
+	add(filepath.Join(r.DownloadsDir, "Columba Desktop"))
+	add(filepath.Join(r.DocumentsDir, "Columba Desktop"))
+	add(filepath.Join(r.PicturesDir, "Columba Desktop"))
 	if broadRoots {
 		add(r.TempDir)
 		add(r.DownloadsDir)

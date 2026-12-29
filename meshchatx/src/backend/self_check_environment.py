@@ -250,7 +250,7 @@ def check_fs_sandbox() -> dict[str, str]:
     """Verify Landlock/AppContainer/Seccomp helpers import and report status.
 
     Does not enable sandboxes. Confirms modules load and exchange-folder
-    helpers create MeshChatX subdirs under a fake profile root.
+    helpers create Columba Desktop subdirs under a fake profile root.
     """
     try:
         from meshchatx.src.backend import appcontainer_sandbox as ac
@@ -276,7 +276,7 @@ def check_fs_sandbox() -> dict[str, str]:
         if not isinstance(value, bool):
             return _status(False, f"{name} returned non-bool: {type(value)!r}")
 
-    if ac.USER_EXCHANGE_DIR_NAME != "MeshChatX":
+    if ac.USER_EXCHANGE_DIR_NAME != "Columba Desktop":
         return _status(
             False,
             f"unexpected USER_EXCHANGE_DIR_NAME={ac.USER_EXCHANGE_DIR_NAME!r}",
@@ -302,9 +302,9 @@ def check_fs_sandbox() -> dict[str, str]:
                 ac._windows_known_folder = original_known  # type: ignore[assignment]
 
             expected = {
-                os.path.join(documents, "MeshChatX"),
-                os.path.join(downloads, "MeshChatX"),
-                os.path.join(pictures, "MeshChatX"),
+                os.path.join(documents, "Columba Desktop"),
+                os.path.join(downloads, "Columba Desktop"),
+                os.path.join(pictures, "Columba Desktop"),
             }
             if set(roots) != expected:
                 return _status(
@@ -601,7 +601,7 @@ def check_subprocess_spawn() -> dict[str, str]:
     """Spawn a short-lived child process (covers Windows CreateProcess / POSIX fork).
 
     Frozen desktop builds (AppImage / EXE / macOS) set sys.executable to
-    MeshChatX itself, which rejects Python -c. Those builds re-enter via
+    Columba Desktop itself, which rejects Python -c. Those builds re-enter via
     --meshchatx-run-module like bots and rnsh.
     """
     try:

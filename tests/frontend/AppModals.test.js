@@ -24,7 +24,7 @@ const i18n = createI18n({
     messages: {
         en: {
             app: {
-                name: "MeshChatX",
+                name: "Columba Desktop",
                 changelog_title: "What's New",
                 do_not_show_again: "Do not show again",
             },

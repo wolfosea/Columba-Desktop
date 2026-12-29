@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Validation and (de)serialization for MeshChatX sticker packs.
+"""Validation and (de)serialization for Columba Desktop sticker packs.
 
 A sticker pack is a named collection of stickers. Packs use the
 meshchatx-stickerpack JSON document format so they can be exported to a

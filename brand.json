@@ -1,14 +1,15 @@
 {
-    "name": "MeshChatX",
-    "product_name": "Reticulum MeshChatX",
-    "slug": "meshchatx",
-    "app_id": "com.meshchatx.app",
-    "repository": "Quad4-Software/MeshChatX",
-    "homepage": "https://meshchatx.com",
-    "issues_url": "https://github.com/Quad4-Software/MeshChatX/issues",
-    "container_image": "ghcr.io/quad4-software/meshchatx",
+    "name": "Columba Desktop",
+    "product_name": "Columba Desktop",
+    "slug": "columba-desktop",
+    "app_id": "io.github.wolfosea.columba_desktop",
+    "repository": "wolfosea/MeshChatX",
+    "homepage": "https://github.com/wolfosea/MeshChatX",
+    "community_url": "https://meshchatx.com",
+    "issues_url": "https://github.com/wolfosea/MeshChatX/issues",
+    "container_image": "ghcr.io/wolfosea/columba-desktop",
     "flatpak_repo_base_url": "",
-    "copyright_holder": "MeshChatX contributors",
-    "security_contact": "f489752fbef161c64d65e385a4e9fc74",
-    "docker_hub_image": "quad4io/meshchatx"
+    "copyright_holder": "MeshChatX and Columba Desktop contributors",
+    "security_contact": "https://github.com/wolfosea/MeshChatX/security",
+    "docker_hub_image": "wolfosea/columba-desktop"
 }

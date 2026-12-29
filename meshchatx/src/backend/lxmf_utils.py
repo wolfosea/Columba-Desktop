@@ -30,7 +30,7 @@ from meshchatx.src.backend.meshchat_utils import (
 )
 from meshchatx.src.backend.telemetry_utils import Telemeter
 
-# MeshChatX app extensions (field 16). not used for LXMF-standard reactions.
+# Columba Desktop app extensions (field 16). not used for LXMF-standard reactions.
 LXMF_APP_EXTENSIONS_FIELD = 16
 
 # LXMF reply / reaction field standards (see LXMF.py FIELD_REPLY_* / FIELD_REACTION)

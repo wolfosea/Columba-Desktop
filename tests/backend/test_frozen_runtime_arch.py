@@ -32,7 +32,7 @@ def _fake_darwin_bin(tmp_path: Path, *, uname_m: str = "arm64") -> Path:
 def _frozen_tree(root: Path) -> Path:
     root.mkdir(parents=True, exist_ok=True)
     _write_exec(
-        root / "ReticulumMeshChatX",
+        root / "ColumbaDesktop",
         "#!/bin/sh\necho frozen-freeze-probe ok\nexit 0\n",
     )
     email = root / "lib" / "email"
@@ -46,7 +46,7 @@ def test_thin_backend_find_includes_all_mach_o() -> None:
     assert 'find "$tree" -type f -print0' in text
     assert '-name "*.so"' not in text
     assert "MESHCHATX_THIN_ARM64_DIR" in text
-    assert "ReticulumMeshChatX stub" in text
+    assert "ColumbaDesktop stub" in text
 
 
 def test_thin_backend_thins_executable_not_only_dylibs(tmp_path: Path) -> None:
@@ -54,8 +54,8 @@ def test_thin_backend_thins_executable_not_only_dylibs(tmp_path: Path) -> None:
     x64 = tmp_path / "x64"
     for tree in (arm, x64):
         (tree / "lib").mkdir(parents=True)
-        (tree / "ReticulumMeshChatX").write_bytes(b"fat-exe")
-        (tree / "ReticulumMeshChatX").chmod(0o755)
+        (tree / "ColumbaDesktop").write_bytes(b"fat-exe")
+        (tree / "ColumbaDesktop").chmod(0o755)
         (tree / "lib" / "zlib.cpython-314-darwin.so").write_bytes(b"fat-so")
         (tree / "readme.txt").write_text("leave me", encoding="utf-8")
 
@@ -67,7 +67,7 @@ def test_thin_backend_thins_executable_not_only_dylibs(tmp_path: Path) -> None:
         'while [ "$#" -gt 0 ]; do f="$1"; shift; done\n'
         'base=$(basename "$f")\n'
         'case "$base" in\n'
-        "ReticulumMeshChatX|zlib.cpython-314-darwin.so)\n"
+        "ColumbaDesktop|zlib.cpython-314-darwin.so)\n"
         '  echo "Mach-O universal binary with 2 architectures: x86_64 arm64"\n'
         "  ;;\n"
         '*) echo "ASCII text" ;;\n'
@@ -101,8 +101,8 @@ def test_thin_backend_thins_executable_not_only_dylibs(tmp_path: Path) -> None:
         env=env,
     )
     assert result.returncode == 0, result.stderr
-    assert (arm / "ReticulumMeshChatX").read_text(encoding="utf-8") == "thinned-arm64\n"
-    assert (x64 / "ReticulumMeshChatX").read_text(
+    assert (arm / "ColumbaDesktop").read_text(encoding="utf-8") == "thinned-arm64\n"
+    assert (x64 / "ColumbaDesktop").read_text(
         encoding="utf-8",
     ) == "thinned-x86_64\n"
     assert (arm / "lib" / "zlib.cpython-314-darwin.so").read_text(

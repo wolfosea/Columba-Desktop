@@ -15,7 +15,7 @@ describe("ReticulumConfigChoicePrompt", () => {
                 data: {
                     required: true,
                     system_dir: "/home/u/.reticulum",
-                    private_dir: "/home/u/.reticulum-meshchatx/reticulum",
+                    private_dir: "/home/u/.columba-desktop/reticulum",
                     modes: ["private", "copy", "shared"],
                 },
             }),

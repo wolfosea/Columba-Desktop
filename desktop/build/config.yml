@@ -3,13 +3,13 @@
 version: '3'
 
 info:
-  companyName: "Quad4"
-  productName: "Reticulum MeshChatX"
-  productIdentifier: "com.meshchatx.app"
+  companyName: "Columba Desktop contributors"
+  productName: "Columba Desktop"
+  productIdentifier: "io.github.wolfosea.columba_desktop"
   description: "A simple mesh network communications app powered by the Reticulum Network Stack"
-  copyright: "(c) 2025, Quad4"
+  copyright: "(c) 2024 Liam Cottle, 2025-2026 Quad4, 2026 Columba Desktop contributors"
   comments: "Mesh networking chat client"
-  version: "5.0.0"
+  version: "0.1.0"
 
 dev_mode:
   root_path: .
@@ -35,10 +35,10 @@ dev_mode:
 
 protocols:
   - scheme: lxmf
-    description: MeshChatX LXMF message links
+    description: Columba Desktop LXMF message links
   - scheme: rns
-    description: MeshChatX Reticulum Network Suite links
+    description: Columba Desktop Reticulum Network Suite links
 
 other:
   - name: Backend
-    value: "ReticulumMeshChatX (Python backend, bundled under backend/ or Contents/Resources/backend)"
+    value: "ColumbaDesktop (Python backend, bundled under backend/ or Contents/Resources/backend)"

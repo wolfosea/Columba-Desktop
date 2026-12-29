@@ -73,7 +73,7 @@ func (s *shellState) askCloseDialog(trayEnabled bool) (action string, remember b
 	name := "close-dialog"
 	w := s.app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Name:             name,
-		Title:            "Close MeshChatX?",
+		Title:            "Close Columba Desktop?",
 		Width:            460,
 		Height:           320,
 		DisableResize:    true,

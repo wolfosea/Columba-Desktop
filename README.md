@@ -1,113 +1,46 @@
-# Reticulum MeshChatX
+<p align="center"><img src="logo/logo.png" width="128" alt="Columba Desktop icon"></p>
 
-[Русский](lang/README.ru.md) | [Deutsch](lang/README.de.md) | [Italiano](lang/README.it.md) | [中文](lang/README.zh.md) | [日本語](lang/README.ja.md)
+# Columba Desktop
 
-## Project status
+**Chats, teams, rooms and pages over Reticulum, on Linux and Windows.**
 
-After the v5.0 release, MeshChatX will be in maintenance only mode for the next 12 months. End of life is the 1st of January 2028.
+An unofficial desktop companion to [Columba Teams](https://github.com/wolfosea/columba-teams) for Android.
+It is a fork of [MeshChatX](https://github.com/Quad4-Software/MeshChatX) with Columba's look and menus.
+Neither MeshChatX nor [Columba](https://github.com/torlando-tech/columba) endorses it.
 
-## About
+> **Early work.** There is no release yet. Please don't rely on it for safety.
 
-Initially MeshChatX was a fork of Reticulum MeshChat by Liam Cottle. It has evolved to be very much different and focused on modern software development principles. It may be buggy due to many changes and adapted to make it more maintainable and end goal of improving stability.
+## Where it is up to
 
-There are many changes from MeshChat: LXST, [RRC](https://rrc.kc1awv.net/0) relay chat, a dedicated Map that is offline ready, raw SQL instead of an ORM, native fetch instead of Axios, Wails v3 desktop shell, wheels with bundled frontend, i18n, pnpm 12+ with supply chain security.
+| Part                                            | State          |
+| ----------------------------------------------- | -------------- |
+| Columba themes, icon, tabs and layout           | Done           |
+| Rooms (RRC), Nomad Net, map, voice calls, tools | From MeshChatX |
+| Group chats shared with Columba Teams phones    | Next           |
+| Individual, Team admin and Team member          | After groups   |
 
-MeshChatX is also focused on security and privacy, including usage of native OS sandboxing like AppContainer for windows and Landlock for linux.
+## Good to know
 
-**AI Disclaimer:** LLMs may be used to assist with development and maintaining the project, but all code is reviewed by humans and follows best practices.
+- Make a **new identity** on the computer. Don't copy the one from your phone: messages can go missing when two devices share an identity.
+- It keeps its own data in `.columba-desktop` in your home folder, so it can sit beside MeshChatX.
 
-- Website: [meshchatx.com](https://meshchatx.com)
-- Source: [github.com/Quad4-Software/MeshChatX](https://github.com/Quad4-Software/MeshChatX)
-- Mirror: [git.quad4.io](https://git.quad4.io/reticulum/MeshChatX)
-- PyPI: [reticulum-meshchatx](https://pypi.org/project/reticulum-meshchatx/)
-- Changelog: [CHANGELOG.md](CHANGELOG.md)
-- LXMF: `f489752fbef161c64d65e385a4e9fc74`
+## Run it from source
 
-<a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/Quad4-Software/MeshChatX"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="60" alt="Get it on Obtainium"></a>
-
-rngit NomadNet Node: `132f67e79d9b24aad014e93015fb858f:/page/index.mu`
-
-## Install/Usage Methods
-
-There are many ways you can use MeshChatX.
-
-### Docker
+Needs Python 3.11 to 3.13, Node 24, pnpm, uv, TinyGo 0.45 and the codec2 library.
 
 ```bash
-docker compose -f docker/docker-compose.yml up -d
-```
-
-```bash
-docker run -d --name reticulum-meshchatx \
-  -p 127.0.0.1:8000:8000 \
-  -v meshchatx-config:/config \
-  ghcr.io/quad4-software/meshchatx:latest
-```
-
-Container Images: `quad4io/meshchatx` (Docker Hub) and `ghcr.io/quad4-software/meshchatx`. Hardened and extra tags are in [Installation](docs/en/installation.md).
-
-### PyPI (pip, pipx, uv)
-
-```bash
-pip install reticulum-meshchatx
-# or
-pipx install reticulum-meshchatx
-# or
-uv pip install reticulum-meshchatx
-```
-
-```bash
-meshchatx --headless --host 127.0.0.1
-```
-
-meshchat is the same entry point. Release wheels from GitHub also work: pip install ./reticulum_meshchatx-*-py3-none-any.whl.
-
-### From source (git clone, make, task)
-
-HTTPS:
-
-```bash
-git clone https://github.com/Quad4-Software/MeshChatX.git
+git clone -b columba-desktop https://github.com/wolfosea/MeshChatX.git
 cd MeshChatX
-
-# Over Reticulum (rngit / git-remote-rns):
-
-git clone rns://06a54b505bb67b25ef3f8097e8001edc/public/MeshChatX
-cd MeshChatX
-```
-
-Then install and run with either Make or Task (same targets):
-
-```bash
-make install && make build && make run
-
-# or taskfile
-
-task install && task build && task run
-
-# Or through UV / pnpm yourself:
-
-corepack enable
 pnpm install --frozen-lockfile
 uv sync --group dev
 pnpm run build-frontend
-uv run python -m meshchatx.meshchat --headless --host 127.0.0.1
+uv run python -m meshchatx.meshchat --storage-dir ~/.columba-desktop
 ```
 
-AppImage, deb, rpm, Flatpak, desktop (Wails), and Android: [Installation](docs/en/installation.md) and [Building](docs/en/building.md).
+[Building installers](docs/en/building.md). The guides in `docs` are MeshChatX's and still use its name.
 
-## Docs
+## Licences and credits
 
-| Guide                                                       | Covers                                 |
-| ----------------------------------------------------------- | -------------------------------------- |
-| [Getting started](docs/en/getting-started.md)               | First-day flow                         |
-| [Installation](docs/en/installation.md)                     | Docker details, packages, CLI flags    |
-| [Building](docs/en/building.md)                             | Offline builds, packaging, Android APK |
-| [Development](docs/en/development.md)                       | task/make, versioning, locales         |
-| [Identities and security](docs/en/identity-and-security.md) | Backups, corruption recovery, wipe     |
-| [Platform guides](docs/en/platform-guides/)                 | Pi, Termux, Quest, Linux sandbox       |
-
-## Security, license, credits
-
-- Project-owned code is 0BSD. Upstream MeshChat portions remain MIT. Full text: [LICENSE](LICENSE).
-- Credits: [Liam Cottle](https://github.com/liamcottle) (original MeshChat), [RFnexus](https://github.com/RFnexus) (micron parser JS), [markqvist](https://github.com/markqvist) (Reticulum, LXMF, LXST).
+- MeshChatX by Quad4: [0BSD](LICENSE). Parts from Reticulum MeshChat by Liam Cottle: MIT.
+- Files taken from Columba by torlando-tech, marked `MPL-2.0`: [Mozilla Public License 2.0](LICENSE-MPL-2.0.md).
+- Reticulum, LXMF and LXST by markqvist.

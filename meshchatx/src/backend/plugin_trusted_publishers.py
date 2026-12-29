@@ -134,7 +134,7 @@ def verify_user_trusted_publishers_integrity(
         if stored != current:
             _user_tampered = True
             _user_tamper_reason = (
-                "trusted publisher list was modified outside MeshChatX"
+                "trusted publisher list was modified outside Columba Desktop"
             )
             return
         _user_tampered = False

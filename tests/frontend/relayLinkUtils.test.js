@@ -48,9 +48,9 @@ describe("relayLinkUtils", () => {
     });
 
     it("builds share message text", () => {
-        expect(buildRelayShareMessage({ hub: HUB })).toBe(`MeshChatX relay: meshchatx://relay?hub=${HUB}`);
+        expect(buildRelayShareMessage({ hub: HUB })).toBe(`Columba Desktop relay: meshchatx://relay?hub=${HUB}`);
         expect(buildRelayShareMessage({ hub: HUB, room: "lobby" })).toBe(
-            `MeshChatX relay room: meshchatx://relay?hub=${HUB}&room=lobby`
+            `Columba Desktop relay room: meshchatx://relay?hub=${HUB}&room=lobby`
         );
     });
 

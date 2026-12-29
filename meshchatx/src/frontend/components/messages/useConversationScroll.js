@@ -962,8 +962,8 @@ export function useConversationScroll(options = {}) {
                 const kind = mapLinkKindFromMessage(content, parsed);
                 let t = content.trim().replace(mapUri, "").trim();
                 t = t
-                    .replace(/^MeshChatX\s+map\s+ping:\s*/i, "")
-                    .replace(/^MeshChatX\s+map:\s*/i, "")
+                    .replace(/^Columba Desktop\s+map\s+ping:\s*/i, "")
+                    .replace(/^Columba Desktop\s+map:\s*/i, "")
                     .trim();
                 items.mapLink = { uri: mapUri, parsed, kind };
                 if (t === "") {
@@ -978,8 +978,8 @@ export function useConversationScroll(options = {}) {
             if (parsed) {
                 let t = content.trim().replace(relayUri, "").trim();
                 t = t
-                    .replace(/^MeshChatX\s+relay\s+room:\s*/i, "")
-                    .replace(/^MeshChatX\s+relay:\s*/i, "")
+                    .replace(/^Columba Desktop\s+relay\s+room:\s*/i, "")
+                    .replace(/^Columba Desktop\s+relay:\s*/i, "")
                     .trim();
                 items.relayLink = { uri: relayUri, parsed };
                 if (t === "") {

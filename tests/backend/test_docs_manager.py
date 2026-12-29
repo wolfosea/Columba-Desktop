@@ -452,7 +452,7 @@ def test_populate_meshchatx_docs_generates_index_html(tmp_path):
     index_path = os.path.join(dm.meshchatx_docs_dir, "index.html")
     assert os.path.exists(index_path)
     content = open(index_path, encoding="utf-8").read()
-    assert "MeshChatX Documentation" in content
+    assert "Columba Desktop Documentation" in content
     assert "en/intro.html" in content
     assert "Intro" in content
 
@@ -597,7 +597,7 @@ def test_search_finds_nested_meshchatx_docs(tmp_path):
     dm = DocsManager(config, str(public_dir))
 
     results = dm.search("unique-nested-token-alpha", "en")
-    assert any(r["source"] == "MeshChatX" for r in results)
+    assert any(r["source"] == "Columba Desktop" for r in results)
     assert any("en/guide.md" in r["path"] for r in results)
 
 

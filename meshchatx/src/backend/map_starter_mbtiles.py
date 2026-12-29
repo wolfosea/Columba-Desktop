@@ -13,7 +13,7 @@ import zlib
 from pathlib import Path
 
 STARTER_FILENAME = "starter_world.mbtiles"
-STARTER_NAME = "MeshChatX starter world (Natural Earth 110m land, z0-z4)"
+STARTER_NAME = "Columba Desktop starter world (Natural Earth 110m land, z0-z4)"
 STARTER_ATTRIBUTION = (
     "Land polygons: Natural Earth (public domain). "
     "Generated low-zoom basemap. Replace with OSM or other MBTiles for detail."

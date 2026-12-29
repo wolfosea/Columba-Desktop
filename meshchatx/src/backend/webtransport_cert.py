@@ -67,7 +67,7 @@ def generate_webtransport_certificate(
     private_key = ec.generate_private_key(ec.SECP256R1(), default_backend())
     subject = issuer = x509.Name(
         [
-            x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Reticulum MeshChatX"),
+            x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Columba Desktop"),
             x509.NameAttribute(NameOID.COMMON_NAME, "localhost"),
         ],
     )

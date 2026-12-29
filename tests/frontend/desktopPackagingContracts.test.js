@@ -12,13 +12,13 @@ const read = (p) => fs.readFileSync(path.join(DESKTOP, p), "utf8");
 describe("desktop packaging contracts", () => {
     it("build/config.yml identifies the app and info", () => {
         const y = read("build/config.yml");
-        expect(y).toContain("Reticulum MeshChatX");
-        expect(y).toContain("com.meshchatx.app");
+        expect(y).toContain("Columba Desktop");
+        expect(y).toContain("io.github.wolfosea.columba_desktop");
     });
 
     it("linux nfpm packages the binary, icon, desktop file and backend", () => {
         const nfpm = read("build/linux/nfpm/nfpm.yaml");
-        expect(nfpm).toContain("./bin/meshchatx-desktop");
+        expect(nfpm).toContain("./bin/columba-desktop");
         expect(nfpm).toContain("./bin/backend");
         expect(nfpm).toContain("libgtk-4-1");
         expect(nfpm).toContain("libwebkitgtk-6.0-4");
@@ -52,16 +52,16 @@ describe("desktop packaging contracts", () => {
         const plist = read("build/darwin/Info.plist");
         expect(plist).toContain("<string>lxmf</string>");
         expect(plist).toContain("<string>rns</string>");
-        expect(plist).toContain("com.meshchatx.app");
+        expect(plist).toContain("io.github.wolfosea.columba_desktop");
         const task = read("build/darwin/Taskfile.yml");
         expect(task).toContain("Contents/Resources/backend");
     });
 
     it("backend bundling lands beside the shell binary", () => {
-        // paths.go must keep resolving <exeDir>/backend/ReticulumMeshChatX.
+        // paths.go must keep resolving <exeDir>/backend/ColumbaDesktop.
         const paths = fs.readFileSync(path.join(DESKTOP, "internal", "paths", "paths.go"), "utf8");
         expect(paths).toContain(`"backend"`);
-        expect(paths).toContain("ReticulumMeshChatX");
+        expect(paths).toContain("ColumbaDesktop");
     });
 
     it("appimage build ships a real AppRun, pinned tools and sane exclusions", () => {
@@ -123,27 +123,30 @@ describe("desktop packaging contracts", () => {
         expect(fs.existsSync(path.join(dir, "patch-webkitgtk.py"))).toBe(true);
     });
 
-    it("linux GTK application id stays com.meshchatx.app across packaging", () => {
+    it("linux GTK application id stays io.github.wolfosea.columba_desktop across packaging", () => {
         // WebKit names the a11y bus "<app id>.Sandboxed.WebProcess-<uuid>"
         // and the flatpak portal refuses names outside the sandbox app id,
         // so the shell's GApplication id must equal the manifest app-id.
         const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "packaging/flatpak/manifest.json"), "utf8"));
-        expect(manifest["app-id"]).toBe("com.meshchatx.app");
+        expect(manifest["app-id"]).toBe("io.github.wolfosea.columba_desktop");
 
         // The WebKit sandbox stays enabled; the a11y fix is the correct id,
         // not WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS.
         expect(manifest["finish-args"]).toContain("--env=WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=0");
         expect(manifest["finish-args"].join(" ")).not.toContain("WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1");
-        expect(manifest["finish-args"]).toContain("--persist=.reticulum-meshchatx");
+        expect(manifest["finish-args"]).toContain("--persist=.columba-desktop");
         expect(manifest["finish-args"]).toContain("--persist=.reticulum");
         expect(manifest["finish-args"]).not.toContain("--talk-name=org.freedesktop.Flatpak");
 
         // StartupWMClass in every shipped desktop file matches the id so
         // windows group with the launcher on Wayland and X11.
-        const flatpakDesktop = fs.readFileSync(path.join(ROOT, "packaging/flatpak/com.meshchatx.app.desktop"), "utf8");
+        const flatpakDesktop = fs.readFileSync(
+            path.join(ROOT, "packaging/flatpak/io.github.wolfosea.columba_desktop.desktop"),
+            "utf8"
+        );
         const archDesktop = fs.readFileSync(path.join(ROOT, "packaging/arch/reticulum-meshchatx.desktop"), "utf8");
         for (const desktop of [flatpakDesktop, archDesktop]) {
-            expect(desktop).toContain("StartupWMClass=com.meshchatx.app");
+            expect(desktop).toContain("StartupWMClass=io.github.wolfosea.columba_desktop");
         }
 
         // main.go must pass the env-aware id to Wails, with FLATPAK_ID
@@ -151,7 +154,7 @@ describe("desktop packaging contracts", () => {
         const mainGo = read("main.go");
         expect(mainGo).toContain("ApplicationID: linuxApplicationID()");
         expect(mainGo).toContain('os.Getenv("FLATPAK_ID")');
-        expect(mainGo).toContain('defaultUniqueID = "com.meshchatx.app"');
+        expect(mainGo).toContain('defaultUniqueID = "io.github.wolfosea.columba_desktop"');
     });
 
     it("no electron packaging remains in package.json", () => {

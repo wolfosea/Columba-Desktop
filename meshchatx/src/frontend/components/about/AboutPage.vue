@@ -9,7 +9,6 @@
                 <div v-if="!appInfo" class="about-section h-[51rem] animate-pulse" aria-hidden="true" />
                 <AboutLoadedHeader
                     v-if="appInfo"
-                    v-model:show-contact-support="showContactSupport"
                     :app-info="appInfo"
                     :logo-url="logoUrl"
                     :about-display-version="aboutDisplayVersion"
@@ -23,16 +22,12 @@
                     :about-focus-areas="aboutFocusAreas"
                     :about-bug-report-steps="aboutBugReportSteps"
                     :about-bug-report-target="aboutBugReportTarget"
-                    :developer-lxmf-primary="developerLxmfPrimary"
-                    :developer-lxmf-alternate="developerLxmfAlternate"
-                    :monero-donate-address="moneroDonateAddress"
                     :show-tutorial="showTutorial"
                     :show-changelog="showChangelog"
                     :relaunch="relaunch"
                     :restart-rns="restartRns"
                     :shutdown="shutdown"
                     :on-about-bug-report-action="onAboutBugReportAction"
-                    :copy-value="copyValue"
                     :format-bytes="formatBytes"
                 />
 
@@ -325,11 +320,6 @@ const restoreFile = ref(null);
 const reloadingRns = ref(false);
 const shutdownInProgress = ref(false);
 const runtimeInfo = ref(null);
-const showContactSupport = ref(false);
-const developerLxmfPrimary = "f489752fbef161c64d65e385a4e9fc74";
-const developerLxmfAlternate = "43d3309adf27fc446556121b553b56a6";
-const moneroDonateAddress =
-    "85PCX2jZRpUhzwicwmB2t2ZWfNH1YR8gY3TtCPyv8b65i1nGSahDTp3BnkEkLax74qTfD1ZZk6Swk9vLmjmpCghW3kd18gi";
 const activeSessions = ref([]);
 const activeSessionCount = ref(0);
 let sessionsWsHandler = null;

@@ -525,7 +525,7 @@ def resolve_log_dir():
             candidates.append(os.path.join(appdata, "MeshChatX", "logs"))
 
     home_dir = os.path.expanduser("~")
-    candidates.append(os.path.join(home_dir, ".reticulum-meshchatx", "logs"))
+    candidates.append(os.path.join(home_dir, ".columba-desktop", "logs"))
     candidates.append(os.path.join(tempfile.gettempdir(), "meshchatx", "logs"))
 
     for path in candidates:

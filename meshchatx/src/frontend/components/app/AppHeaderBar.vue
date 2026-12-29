@@ -1,16 +1,15 @@
 <!-- SPDX-License-Identifier: 0BSD -->
 <template>
     <header
-        class="z-100 flex shrink-0 bg-sem-surface border-sem-border border-b min-h-12 sm:min-h-14 shadow-xs transition-colors pt-[env(safe-area-inset-top,0px)]"
+        class="z-100 flex shrink-0 bg-sem-primary-container text-sem-on-primary-container min-h-14 transition-colors pt-[env(safe-area-inset-top,0px)]"
     >
         <AppHeaderToolbar
-            v-model:is-sidebar-open="isSidebarOpen"
             :logo-url="logoUrl"
             :on-app-name-click="onAppNameClick"
             :theme-toggle-title="themeToggleTitle"
             :theme-toggle-icon="themeToggleIcon"
             :toggle-theme="toggleTheme"
-            :on-language-change="onLanguageChange"
+            :open-lxmf-qr="openLxmfQr"
             :command-palette-title="commandPaletteTitle"
             :open-command-palette="openCommandPalette"
             :top-nav-items="topNavItems"
@@ -23,6 +22,7 @@
             :inbound-delivery-count="inboundDeliveryCount"
             :cancel-inbound-deliveries="cancelInboundDeliveries"
             :compose-new-message="composeNewMessage"
+            @language-change="$emit('language-change', $event)"
         />
     </header>
 </template>
@@ -31,6 +31,8 @@
 // SPDX-License-Identifier: 0BSD
 
 import AppHeaderToolbar from "./AppHeaderToolbar.vue";
+
+defineEmits(["language-change"]);
 
 defineProps({
     logoUrl: {
@@ -53,7 +55,7 @@ defineProps({
         type: Function,
         required: true,
     },
-    onLanguageChange: {
+    openLxmfQr: {
         type: Function,
         required: true,
     },
@@ -104,9 +106,5 @@ defineProps({
         type: Function,
         required: true,
     },
-});
-
-const isSidebarOpen = defineModel("isSidebarOpen", {
-    validator: (value) => value == null || typeof value === "boolean",
 });
 </script>

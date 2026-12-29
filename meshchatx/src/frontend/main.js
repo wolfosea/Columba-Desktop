@@ -553,7 +553,7 @@ if (networkReady) {
         }
         const app = createApp(App);
         app.config.errorHandler = (err, _instance, info) => {
-            console.error("MeshChatX render error:", err, info);
+            console.error("Columba Desktop render error:", err, info);
             reportFatalError({
                 kind: "frontend",
                 message: err?.message || String(err),
@@ -562,7 +562,7 @@ if (networkReady) {
             });
         };
         router.onError((error) => {
-            console.error("MeshChatX router error:", error);
+            console.error("Columba Desktop router error:", error);
             reportFatalError({
                 kind: "frontend",
                 message: error?.message || String(error),
@@ -597,7 +597,7 @@ if (networkReady) {
         try {
             app.use(pinia).use(router).use(i18n).use(vClickOutside).mount("#app");
         } catch (e) {
-            console.error("MeshChatX bootstrap failed:", e);
+            console.error("Columba Desktop bootstrap failed:", e);
             showBootSplashFatalError({
                 kind: "frontend",
                 title: "Failed to start",
@@ -700,6 +700,7 @@ if (networkReady) {
         kind: "backend",
         title: "Backend unreachable",
         message: line,
-        details: "The local MeshChatX backend did not become ready during startup.\nStatus endpoint: /api/v1/status",
+        details:
+            "The local Columba Desktop backend did not become ready during startup.\nStatus endpoint: /api/v1/status",
     });
 }

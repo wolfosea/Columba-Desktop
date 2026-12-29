@@ -1,7 +1,7 @@
 # Flatpak packaging files
 
 This directory holds the AppStream metainfo, desktop entry, and icon for the
-Wails desktop shell (`com.meshchatx.app`).
+Wails desktop shell (`io.github.wolfosea.columba_desktop`).
 
 The release pipeline builds the `.flatpak` bundle with `flatpak-builder` via
 `scripts/ci/github-build-linux-flatpak.sh`, which expects a source manifest at

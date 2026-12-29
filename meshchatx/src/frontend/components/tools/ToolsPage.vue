@@ -6,7 +6,7 @@
             <div class="border-b border-sem-border px-4 py-4 md:px-6 md:py-5">
                 <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
                     <div class="space-y-2 min-w-0 flex-1">
-                        <div class="text-2xl md:text-3xl font-black text-sem-fg tracking-tight">
+                        <div class="sr-only">
                             {{ $t("tools.power_tools") }}
                         </div>
                         <div class="text-sm text-sem-fg-muted leading-relaxed max-w-xl">
@@ -25,11 +25,11 @@
                     <div
                         v-for="section in groupedToolSections"
                         :key="section.id"
-                        class="mb-6 rounded-lg overflow-hidden border border-sem-border bg-sem-surface"
+                        class="mb-6 rounded-2xl overflow-hidden border border-sem-border bg-sem-surface"
                     >
                         <button
                             type="button"
-                            class="flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-xs font-bold uppercase tracking-widest text-sem-fg-muted transition-colors hover:bg-sem-surface-muted/60"
+                            class="flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-sm font-semibold text-sem-accent transition-colors hover:bg-sem-surface-muted/60"
                             :aria-expanded="!isGroupCollapsed(section.id)"
                             @click="toggleGroup(section.id)"
                         >
@@ -100,7 +100,7 @@ import ToolListRow from "./ToolListRow.vue";
 import { listTools } from "../../js/registries/toolsRegistry";
 import { useTranslateUi } from "../../js/localeLoader.js";
 
-const TOOL_GROUP_ORDER = ["diagnostics", "transfer", "messaging", "network", "other"];
+const TOOL_GROUP_ORDER = ["network", "messaging", "transfer", "diagnostics", "other"];
 const COLLAPSED_GROUPS_KEY = "meshchatx.tools.collapsedGroups";
 
 function loadCollapsedGroups() {

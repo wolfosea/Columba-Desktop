@@ -79,7 +79,7 @@ if [[ -n "${GPG_FINGERPRINT:-}" ]]; then
     update_args=(--gpg-sign="${GPG_FINGERPRINT}")
 fi
 
-appid="com.meshchatx.app"
+appid="io.github.wolfosea.columba_desktop"
 case "$(uname -m)" in
     x86_64 | amd64) arch="x86_64" ;;
     aarch64 | arm64) arch="aarch64" ;;
@@ -148,7 +148,7 @@ write_flatpakref() {
     local ref_branch="$2"
     cat >"$dest" <<EOF
 [Flatpak Ref]
-Title=Reticulum MeshChatX
+Title=Columba Desktop
 Name=${appid}
 Branch=${ref_branch}
 Url=${repo_url}
@@ -184,7 +184,7 @@ cat >"${OUT}/meshchatx.flatpakrepo" <<EOF
 Version=1
 Title=MeshChatX
 Homepage=https://meshchatx.com
-Comment=Reticulum MeshChatX Flatpak repository
+Comment=Columba Desktop Flatpak repository
 Description=Mesh networking chat client powered by the Reticulum Network Stack
 Icon=${appid}
 Url=${repo_url}

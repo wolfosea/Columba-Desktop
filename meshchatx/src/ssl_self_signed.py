@@ -124,7 +124,7 @@ def generate_ssl_certificate(cert_path: str, key_path: str):
             x509.NameAttribute(NameOID.COUNTRY_NAME, "US"),
             x509.NameAttribute(NameOID.STATE_OR_PROVINCE_NAME, "Local"),
             x509.NameAttribute(NameOID.LOCALITY_NAME, "Local"),
-            x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Reticulum MeshChatX"),
+            x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Columba Desktop"),
             x509.NameAttribute(NameOID.COMMON_NAME, "localhost"),
         ],
     )

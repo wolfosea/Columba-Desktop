@@ -113,18 +113,18 @@ def test_collect_user_exchange_roots_creates_meshchatx_subdirs(tmp_path, monkeyp
     monkeypatch.setattr(ac, "_user_profile_dir", lambda: str(tmp_path))
     monkeypatch.setattr(ac, "_windows_known_folder", lambda _fid: None)
     roots = ac.collect_user_exchange_roots(create=True)
-    assert str(documents / "MeshChatX") in roots
-    assert str(downloads / "MeshChatX") in roots
-    assert str(pictures / "MeshChatX") in roots
-    assert (documents / "MeshChatX").is_dir()
-    assert (downloads / "MeshChatX").is_dir()
-    assert (pictures / "MeshChatX").is_dir()
+    assert str(documents / "Columba Desktop") in roots
+    assert str(downloads / "Columba Desktop") in roots
+    assert str(pictures / "Columba Desktop") in roots
+    assert (documents / "Columba Desktop").is_dir()
+    assert (downloads / "Columba Desktop").is_dir()
+    assert (pictures / "Columba Desktop").is_dir()
 
 
 def test_collect_rw_roots_includes_exchange_dirs(tmp_path, monkeypatch):
     storage = tmp_path / "storage"
     storage.mkdir()
-    exchange = tmp_path / "Downloads" / "MeshChatX"
+    exchange = tmp_path / "Downloads" / "Columba Desktop"
     monkeypatch.setattr(ac.tempfile, "gettempdir", lambda: str(tmp_path / "tmp"))
     (tmp_path / "tmp").mkdir()
     monkeypatch.setattr(
@@ -181,14 +181,14 @@ def test_launcher_success_path(monkeypatch, tmp_path):
     monkeypatch.setattr(
         launcher.sys,
         "executable",
-        str(tmp_path / "ReticulumMeshChatX.exe"),
+        str(tmp_path / "ColumbaDesktop.exe"),
     )
     monkeypatch.setattr(launcher, "is_appcontainer_child", lambda: False)
     monkeypatch.setattr(launcher, "appcontainer_supported", lambda: True)
     monkeypatch.setattr(launcher, "appcontainer_forced", lambda: False)
 
     def fake_launch(exe, args, **kwargs):
-        assert exe.endswith("ReticulumMeshChatX.exe")
+        assert exe.endswith("ColumbaDesktop.exe")
         assert "--headless" in args
         return ac.LaunchResult(ok=True, exit_code=0, used_appcontainer=True)
 
@@ -246,7 +246,7 @@ def test_launcher_reports_launch_failure(monkeypatch, tmp_path):
     monkeypatch.setattr(
         launcher.sys,
         "executable",
-        str(tmp_path / "ReticulumMeshChatX.exe"),
+        str(tmp_path / "ColumbaDesktop.exe"),
     )
     monkeypatch.setattr(launcher, "is_appcontainer_child", lambda: False)
     monkeypatch.setattr(launcher, "appcontainer_supported", lambda: True)

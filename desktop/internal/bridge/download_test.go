@@ -172,7 +172,7 @@ func TestSymlinkDirRefused(t *testing.T) {
 	base := t.TempDir()
 	real := filepath.Join(base, "real")
 	_ = os.MkdirAll(real, 0o755)
-	link := filepath.Join(base, "MeshChatX")
+	link := filepath.Join(base, "Columba Desktop")
 	_ = os.Symlink(real, link)
 	d := NewDownloadManager(func() string { return base })
 	if got := d.Dir(); got != "" {
@@ -249,7 +249,7 @@ func TestBeginConcurrentCap(t *testing.T) {
 	if ok != maxConcurrentDownloads || active != maxConcurrentDownloads {
 		t.Fatalf("cap bypassed: ok=%d active=%d", ok, active)
 	}
-	entries, err := os.ReadDir(filepath.Join(dir, "MeshChatX"))
+	entries, err := os.ReadDir(filepath.Join(dir, "Columba Desktop"))
 	if err != nil {
 		t.Fatal(err)
 	}

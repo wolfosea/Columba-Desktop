@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Reticulum Signature (.rsg) verification for MeshChatX plugins."""
+"""Reticulum Signature (.rsg) verification for Columba Desktop plugins."""
 
 from __future__ import annotations
 

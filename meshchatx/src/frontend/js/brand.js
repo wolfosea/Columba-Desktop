@@ -4,17 +4,19 @@
 // fallback so tests and partial builds still work.
 
 const DEFAULT_BRAND = {
-    name: "MeshChatX",
-    product_name: "Reticulum MeshChatX",
+    name: "Columba Desktop",
+    product_name: "Columba Desktop",
     slug: "meshchatx",
-    app_id: "com.meshchatx.app",
+    app_id: "io.github.wolfosea.columba_desktop",
     repository: "Quad4-Software/MeshChatX",
     homepage: "https://meshchatx.com",
+    // Service that lists public servers. Run by MeshChatX, so it does not follow the fork.
+    community_url: "https://meshchatx.com",
     issues_url: "https://github.com/Quad4-Software/MeshChatX/issues",
     container_image: "ghcr.io/quad4-software/meshchatx",
     docker_hub_image: "quad4io/meshchatx",
     flatpak_repo_base_url: "",
-    copyright_holder: "MeshChatX contributors",
+    copyright_holder: "Columba Desktop contributors",
     security_contact: "f489752fbef161c64d65e385a4e9fc74",
 };
 

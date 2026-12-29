@@ -6,7 +6,7 @@
             <div class="max-w-5xl mx-auto w-full shrink-0 space-y-0 border-b border-sem-border pb-6">
                 <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                     <div>
-                        <h1 class="text-2xl font-bold text-sem-fg">{{ $t("contacts.title") }}</h1>
+                        <h1 class="sr-only">{{ $t("contacts.title") }}</h1>
                         <p class="text-sm text-sem-fg-muted">
                             {{ $t("contacts.description") }}
                         </p>
@@ -272,7 +272,7 @@
 
         <button
             type="button"
-            class="sm:hidden fixed z-180 flex h-14 w-14 items-center justify-center rounded-full bg-sem-action-primary text-sem-action-primary-text shadow-lg ring-1 ring-sem-border transition active:scale-95 hover:bg-sem-action-primary-hover right-[max(1rem,env(safe-area-inset-right,0px))] bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))]"
+            class="sm:hidden fixed z-180 flex h-14 w-14 items-center justify-center rounded-2xl bg-sem-action-primary text-sem-action-primary-text shadow-lg ring-1 ring-sem-border transition active:scale-95 hover:bg-sem-action-primary-hover right-[max(1rem,env(safe-area-inset-right,0px))] bottom-[calc(5rem+env(safe-area-inset-bottom,0px))]"
             :title="$t('contacts.add_contact')"
             @click="openAddDialog"
         >

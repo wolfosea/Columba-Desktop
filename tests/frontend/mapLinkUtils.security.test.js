@@ -42,10 +42,10 @@ describe("mapLinkUtils security and XSS-related parsing", () => {
 
     it("classifies ping only from line-start prefix or label=ping", () => {
         const uri = "meshchatx://map?lat=0&lon=0&z=3&label=ping";
-        expect(mapLinkKindFromMessage("<script>MeshChatX map ping:</script> " + uri, null)).toBe("view");
-        expect(mapLinkKindFromMessage("not a ping MeshChatX map ping: " + uri, null)).toBe("view");
-        expect(mapLinkKindFromMessage("MeshChatX map ping: " + uri, parseMeshchatMapUri(uri))).toBe("ping");
-        expect(mapLinkKindFromMessage("<b>MeshChatX map ping:</b> fake", null)).toBe("view");
+        expect(mapLinkKindFromMessage("<script>Columba Desktop map ping:</script> " + uri, null)).toBe("view");
+        expect(mapLinkKindFromMessage("not a ping Columba Desktop map ping: " + uri, null)).toBe("view");
+        expect(mapLinkKindFromMessage("Columba Desktop map ping: " + uri, parseMeshchatMapUri(uri))).toBe("ping");
+        expect(mapLinkKindFromMessage("<b>Columba Desktop map ping:</b> fake", null)).toBe("view");
         expect(mapLinkKindFromMessage("hello", parseMeshchatMapUri(uri))).toBe("ping");
         expect(mapLinkKindFromMessage("hello", { label: "not-ping" })).toBe("view");
     });

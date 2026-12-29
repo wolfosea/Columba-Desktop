@@ -1,30 +1,30 @@
-# nfpm configuration for MeshChatX desktop shell (deb/rpm/arch).
+# nfpm configuration for Columba Desktop desktop shell (deb/rpm/arch).
 # Backend payload is staged into staging/backend before packaging; see
 # build/linux/Taskfile.yml stage:backend task.
 
-name: "meshchatx-desktop"
+name: "columba-desktop"
 arch: ${GOARCH}
 platform: "linux"
-version: "5.0.0"
+version: "0.1.0"
 section: "default"
 priority: "extra"
-maintainer: "Quad4 <quad4@proton.me>"
+maintainer: "Columba Desktop contributors <wolfosea@users.noreply.github.com>"
 description: "A simple mesh network communications app powered by the Reticulum Network Stack"
-vendor: "Quad4"
-homepage: "https://github.com/Quad4-Software/MeshChatX"
-license: "0BSD AND MIT"
+vendor: "Columba Desktop contributors"
+homepage: "https://github.com/wolfosea/MeshChatX"
+license: "0BSD AND MIT AND MPL-2.0"
 release: "1"
 
 contents:
-  - src: "./bin/meshchatx-desktop"
-    dst: "/usr/local/bin/meshchatx-desktop"
+  - src: "./bin/columba-desktop"
+    dst: "/usr/local/bin/columba-desktop"
   - src: "./build/appicon.png"
-    dst: "/usr/share/icons/hicolor/128x128/apps/meshchatx.png"
-  - src: "./build/linux/meshchatx-desktop.desktop"
-    dst: "/usr/share/applications/meshchatx-desktop.desktop"
-  # Frozen Python backend resolved via <exe>/../lib/reticulum-meshchatx/backend
+    dst: "/usr/share/icons/hicolor/128x128/apps/columba-desktop.png"
+  - src: "./build/linux/columba-desktop.desktop"
+    dst: "/usr/share/applications/columba-desktop.desktop"
+  # Frozen Python backend resolved via <exe>/../lib/columba-desktop/backend
   - src: "./bin/backend"
-    dst: "/usr/local/lib/reticulum-meshchatx/backend"
+    dst: "/usr/local/lib/columba-desktop/backend"
     packager: "tree"
 
 depends:

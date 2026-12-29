@@ -122,7 +122,7 @@ def _write_client_config(
     )
 
 
-_PAGE_CONTENT = b"# MeshChatX live page\nThis page was served over a real network\n"
+_PAGE_CONTENT = b"# Columba Desktop live page\nThis page was served over a real network\n"
 
 _SERVER_SCRIPT = textwrap.dedent(
     f"""\

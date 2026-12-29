@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: 0BSD
 
 /**
- * Local datetime helpers for MeshChatX.
+ * Local datetime helpers for Columba Desktop.
  * formatDate supports a frozen token subset. fromNow uses a frozen English golden table.
  */
 

@@ -179,6 +179,13 @@ class ReticulumMeshChatConfigUpdateMixin:
             if preset == "hister":
                 preset = "neo_brutalist"
             if preset not in (
+                "columba_vibrant",
+                "columba_ocean",
+                "columba_forest",
+                "columba_sunset",
+                "columba_monochrome",
+                "columba_oled",
+                "columba_expressive",
                 "default",
                 "high_contrast",
                 "oled",
@@ -198,7 +205,7 @@ class ReticulumMeshChatConfigUpdateMixin:
                 "void",
                 "custom",
             ):
-                preset = "void"
+                preset = "columba_vibrant"
             self.config.theme_preset.set(preset)
 
         if "ui_font_family" in data:

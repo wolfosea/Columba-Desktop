@@ -11,16 +11,14 @@ import GlobalEmitter from "@/js/GlobalEmitter";
 const src = (rel) => readFileSync(resolve(__dirname, "../../meshchatx/src/frontend", rel), "utf8");
 
 describe("layout UX reference-light", () => {
-    it("App shell drawer sits in middle pane without fake pt-16 header gap", () => {
+    it("App shell rail sits in middle pane without fake pt-16 header gap", () => {
         const app =
             src("components/App.vue") +
-            src("components/app/AppSidebarShell.vue") +
-            src("components/app/AppSidebarBackdrop.vue") +
+            src("components/app/ColumbaNavRail.vue") +
             src("components/app/AppMainContent.vue") +
             src("components/app/AppHeaderBar.vue");
-        expect(app).toContain('class="relative flex flex-1 w-full overflow-hidden');
-        expect(app).toContain("absolute inset-y-0 left-0 z-70");
-        expect(app).toContain("absolute inset-0 z-65");
+        expect(app).toContain('class="relative flex min-h-0 flex-1 w-full overflow-hidden');
+        expect(app).toContain("max-sm:order-last");
         expect(app).not.toContain("pt-16 sm:pt-0");
         expect(app).toContain("pt-[env(safe-area-inset-top,0px)]");
     });
@@ -49,7 +47,7 @@ describe("layout UX reference-light", () => {
             src("components/messages/useMessagesPage.js") +
             src("components/messages/MessagesMobileComposeButton.vue");
         const modal = src("components/AppModal.vue");
-        expect(page).toContain("bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))]");
+        expect(page).toContain("bottom-[calc(5rem+env(safe-area-inset-bottom,0px))]");
         expect(page).toContain(':fullscreen="isMobileComposeFullscreen"');
         expect(page).toContain("windowWidth.value < 640");
         expect(modal).toContain("min(90dvh, 100%)");
@@ -61,7 +59,7 @@ describe("layout UX reference-light", () => {
         const contacts = src("components/contacts/ContactsPage.vue");
         const interfaces = src("components/interfaces/InterfacesPage.vue");
         const fabPos =
-            "right-[max(1rem,env(safe-area-inset-right,0px))] bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))]";
+            "right-[max(1rem,env(safe-area-inset-right,0px))] bottom-[calc(5rem+env(safe-area-inset-bottom,0px))]";
         expect(contacts).toContain(fabPos);
         expect(contacts).not.toMatch(/sm:hidden fixed bottom-5 right-4/);
         expect(interfaces).toContain(fabPos);

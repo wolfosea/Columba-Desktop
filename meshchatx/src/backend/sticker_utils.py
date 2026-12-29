@@ -2,7 +2,7 @@
 
 """Validation, hashing, and metadata extraction for user sticker payloads.
 
-MeshChatX aligns with the Telegram sticker specification while keeping the
+Columba Desktop aligns with the Telegram sticker specification while keeping the
 historical "saved image" formats supported as a separate legacy class so
 existing libraries continue to work after migration.
 
@@ -485,7 +485,7 @@ def validate_sticker_payload(
     """Validate a sticker payload against the legacy or strict Telegram rules.
 
     When strict is False the validator preserves the historical behaviour
-    of the MeshChatX library (PNG/JPEG/GIF/WebP/BMP up to 512 KB, no dimension
+    of the Columba Desktop library (PNG/JPEG/GIF/WebP/BMP up to 512 KB, no dimension
     enforcement). When strict is True the validator additionally enforces
     Telegram-aligned size, dimension, FPS and duration limits per format.
 

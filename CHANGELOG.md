@@ -1,3 +1,20 @@
+## [0.1.0] - unreleased
+
+First build of Columba Desktop, an unofficial fork of MeshChatX that looks and works like Columba Teams on Android. MeshChatX's own history follows below.
+
+### Added
+
+- Columba's themes, light and dark: Vibrant, Ocean, Forest, Sunset, Monochrome, OLED Black and Expressive.
+- Columba's tabs down the left side: Chats, Contacts, Rooms, Nomad Net, Map, Tools and Settings. They move to the bottom in a narrow window.
+- The Text and Voice switch at the top of Chats.
+
+### Changed
+
+- Relay Chat is now called Rooms. It is still RRC and works with the same hubs.
+- Interfaces, Network Visualiser and Archives have moved to Tools.
+- Own data folder, app ID and program name, so it installs beside MeshChatX without sharing identities or messages.
+- Updates and problem reports point to this project, not MeshChatX.
+
 ## [5.0.0] - unreleased
 
 ### Added

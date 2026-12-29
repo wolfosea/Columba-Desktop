@@ -28,23 +28,12 @@ export function checkBrand(brand, brandPath = path.join(root, "brand.json")) {
     const checks = [
         ["desktop/build/config.yml", brand.app_id, "app_id"],
         ["package.json", brand.name, "name"],
-        ["packaging/flatpak/com.meshchatx.app.metainfo.xml", brand.app_id, "app_id"],
-        ["packaging/flatpak/com.meshchatx.app.desktop", brand.slug, "slug"],
-        ["packaging/arch/PKGBUILD", "reticulum-meshchatx", "slug"],
+        ["packaging/flatpak/io.github.wolfosea.columba_desktop.metainfo.xml", brand.app_id, "app_id"],
+        ["packaging/flatpak/io.github.wolfosea.columba_desktop.desktop", brand.slug, "slug"],
         ["pyproject.toml", `https://github.com/${brand.repository}`, "repository"],
         ["meshchatx/src/frontend/public/manifest.json", brand.name, "name"],
         ["meshchatx/src/frontend/index.html", brand.name, "name"],
-        ["helm/meshchatx/Chart.yaml", brand.slug, "slug"],
-        ["android/app/build.gradle", "com.meshchatx", "slug"],
         ["SECURITY.md", brand.security_contact, "security_contact"],
-        ["docker/docker-compose.yml", brand.docker_hub_image, "docker_hub_image"],
-        ["docker/docker-compose.coolify.yml", brand.docker_hub_image, "docker_hub_image"],
-        ["docker/docker-compose.demo.yml", brand.docker_hub_image, "docker_hub_image"],
-        ["helm/meshchatx/values.yaml", brand.docker_hub_image, "docker_hub_image"],
-        ["ansible/meshchatx/defaults/main.yml", brand.docker_hub_image, "docker_hub_image"],
-        ["proxmox/build-vm-template.sh", brand.docker_hub_image, "docker_hub_image"],
-        ["proxmox/build-lxc.sh", brand.docker_hub_image, "docker_hub_image"],
-        ["helm/meshchatx/Chart.yaml", `https://github.com/${brand.repository}`, "repository"],
     ];
     for (const [rel, needle, field] of checks) {
         if (fs.existsSync(path.join(root, rel))) {

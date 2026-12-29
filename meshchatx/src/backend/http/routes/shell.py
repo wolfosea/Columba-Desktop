@@ -19,10 +19,10 @@ def register_shell_routes(routes, app):
             return web.Response(
                 text="""
                     <html>
-                        <head><title>MeshChatX - Frontend Missing</title></head>
+                        <head><title>Columba Desktop - Frontend Missing</title></head>
                         <body style="font-family: sans-serif; padding: 2rem; line-height: 1.5; background: #0f172a; color: #f8fafc;">
                             <h1 style="color: #38bdf8;">Frontend Missing</h1>
-                            <p>The MeshChatX web interface files were not found.</p>
+                            <p>The Columba Desktop web interface files were not found.</p>
                             <p>If you are running from source, you must build the frontend first:</p>
                             <pre style="background: #1e293b; padding: 1rem; border-radius: 4px; color: #e2e8f0; border: 1px solid #334155;">pnpm install && pnpm run build-frontend</pre>
                             <p>For more information, see the <a href="{brand_repo_url}" style="color: #38bdf8;">README</a>.</p>

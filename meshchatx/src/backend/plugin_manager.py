@@ -95,7 +95,7 @@ class PluginManager(
     PluginManagerStorageMixin,
     PluginManagerCapabilitiesMixin,
 ):
-    """Discover, install, and execute MeshChatX plugins."""
+    """Discover, install, and execute Columba Desktop plugins."""
 
     def __init__(self, storage_dir: str, app: Any | None = None):
         self.storage_dir = os.path.join(storage_dir, "plugins")

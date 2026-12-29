@@ -101,7 +101,7 @@
             combined.includes("eaddrinuse") ||
             combined.includes("only one usage of each socket")
         ) {
-            hints.push("End any ReticulumMeshChatX.exe process in Task Manager, then relaunch.");
+            hints.push("End any ColumbaDesktop.exe process in Task Manager, then relaunch.");
             return {
                 category: "port-conflict",
                 summary: "Port 9337 is already in use.",
@@ -115,7 +115,7 @@
             combined.includes("permission denied") ||
             combined.includes("access is denied")
         ) {
-            hints.push("Ensure the MeshChatX data folder is writable.");
+            hints.push("Ensure the Columba Desktop data folder is writable.");
             return {
                 category: "permission",
                 summary: "The backend could not access a required file or folder.",
@@ -230,7 +230,7 @@
                 return {
                     reason: "starting",
                     headline: "Waiting for backend startup.",
-                    detail: "MeshChatX is still initializing services.",
+                    detail: "Columba Desktop is still initializing services.",
                 };
             }
             return {
@@ -247,7 +247,7 @@
             return {
                 reason: "backend-http-error",
                 headline: "Backend is running but reported an internal error.",
-                detail: "MeshChatX will keep retrying while the backend finishes startup.",
+                detail: "Columba Desktop will keep retrying while the backend finishes startup.",
             };
         }
 
@@ -256,14 +256,14 @@
             return {
                 reason: "backend-invalid-response",
                 headline: "Backend responded with invalid startup data.",
-                detail: "MeshChatX will continue retrying while the backend stabilizes.",
+                detail: "Columba Desktop will continue retrying while the backend stabilizes.",
             };
         }
 
         return {
             reason: "starting",
             headline: "Waiting for backend startup.",
-            detail: "MeshChatX is still initializing services.",
+            detail: "Columba Desktop is still initializing services.",
         };
     }
 

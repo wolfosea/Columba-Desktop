@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Supervisor that launches the MeshChatX backend inside an AppContainer.
+"""Supervisor that launches the Columba Desktop backend inside an AppContainer.
 
 Invoked as:
 
-  ReticulumMeshChatX.exe --meshchatx-run-module meshchatx.src.backend.appcontainer_launcher --headless ...
+  ColumbaDesktop.exe --meshchatx-run-module meshchatx.src.backend.appcontainer_launcher --headless ...
 
 After --meshchatx-run-module stripping, argv is the real backend argv.
 """

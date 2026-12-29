@@ -14,7 +14,7 @@
         </div>
         <div class="space-y-2">
             <h1 class="text-4xl font-black leading-tight tracking-tight text-sem-fg sm:text-5xl">
-                {{ $t("tutorial.welcome") }} <span class="text-sem-accent">MeshChatX</span>
+                {{ $t("tutorial.welcome") }} <span class="text-sem-accent">Columba Desktop</span>
             </h1>
             <p class="mx-auto max-w-xl text-base text-sem-fg-muted sm:text-lg">
                 {{ $t("tutorial.welcome_desc") }}

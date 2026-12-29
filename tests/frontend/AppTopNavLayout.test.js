@@ -19,9 +19,9 @@ beforeEach(() => {
 });
 
 describe("appTopNavLayout", () => {
-    it("defaults to relay chat, calls, and nomadnet", () => {
-        expect(resolveTopNavItemIds(null)).toEqual(["sync-messages", "relay-chat", "call", "nomadnetwork", "settings"]);
-        expect(DEFAULT_TOP_NAV_ITEM_IDS).toContain("nomadnetwork");
+    it("leaves page buttons to the rail", () => {
+        expect(resolveTopNavItemIds(null)).toEqual(["sync-messages"]);
+        expect(DEFAULT_TOP_NAV_ITEM_IDS).toEqual(["sync-messages"]);
     });
 
     it("persists a custom set and order", () => {

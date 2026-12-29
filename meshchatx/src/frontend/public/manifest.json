@@ -1,6 +1,6 @@
 {
-    "name": "MeshChatX",
-    "short_name": "MeshChatX",
+    "name": "Columba Desktop",
+    "short_name": "Columba Desktop",
     "description": "A local-first mesh network communications app powered by the Reticulum Network Stack.",
     "scope": "/",
     "start_url": "/",

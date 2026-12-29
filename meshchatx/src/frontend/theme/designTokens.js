@@ -1,5 +1,5 @@
 /**
- * Semantic design tokens for MeshChatX. CSS custom properties (--mc-*) are the
+ * Semantic design tokens for Columba Desktop. CSS custom properties (--mc-*) are the
  * single source of truth for colors shared by Tailwind (`sem-*`), global CSS in
  * style.css, and Tailwind semantic colors.
  */
@@ -8,6 +8,11 @@ const MESHCHAT_THEME_STYLE_ID = "meshchat-design-tokens";
 
 /** @type {Record<string, string>} */
 export const MESHCHAT_THEME_VARIABLES_LIGHT = {
+    "--mc-primary-container": "var(--mc-surface-muted)",
+    "--mc-on-primary-container": "var(--mc-text)",
+    "--mc-secondary-container": "var(--mc-surface-muted)",
+    "--mc-on-secondary-container": "var(--mc-text)",
+    "--mc-bubble-inbound": "var(--mc-surface)",
     "--mc-canvas": "#f8fafc",
     "--mc-surface": "#ffffff",
     "--mc-border": "#e5e7eb",
@@ -83,6 +88,11 @@ export const MESHCHAT_THEME_VARIABLES_LIGHT = {
 
 /** @type {Record<string, string>} */
 export const MESHCHAT_THEME_VARIABLES_DARK = {
+    "--mc-primary-container": "var(--mc-surface-muted)",
+    "--mc-on-primary-container": "var(--mc-text)",
+    "--mc-secondary-container": "var(--mc-surface-muted)",
+    "--mc-on-secondary-container": "var(--mc-text)",
+    "--mc-bubble-inbound": "var(--mc-surface)",
     "--mc-canvas": "#09090b",
     "--mc-surface": "#09090b",
     "--mc-border": "#27272a",

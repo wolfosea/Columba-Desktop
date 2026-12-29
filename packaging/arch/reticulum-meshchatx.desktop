@@ -1,10 +1,10 @@
 [Desktop Entry]
-Name=Reticulum MeshChatX
+Name=Columba Desktop
 Comment=A simple mesh network communications app powered by the Reticulum Network Stack
 Exec=reticulum-meshchatx
 Icon=reticulum-meshchatx
 Terminal=false
 Type=Application
 Categories=Network;
-StartupWMClass=com.meshchatx.app
+StartupWMClass=io.github.wolfosea.columba_desktop
 

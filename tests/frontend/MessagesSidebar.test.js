@@ -182,9 +182,8 @@ describe("MessagesSidebar UI", () => {
         expect(empty.props("plain")).toBe(true);
         expect(empty.classes().join(" ")).not.toMatch(/\bborder\b/);
         expect(wrapper.find(".my-auto").exists()).toBe(false);
-        const addContact = wrapper.findComponent({ name: "RouterLink" });
-        expect(addContact.exists()).toBe(true);
-        expect(addContact.props("to")).toEqual({ name: "contacts" });
+        const targets = wrapper.findAllComponents({ name: "RouterLink" }).map((link) => link.props("to")?.name);
+        expect(targets).toEqual(["messages", "call", "contacts"]);
     });
 
     it("see announces switches the sidebar to the announces tab", async () => {

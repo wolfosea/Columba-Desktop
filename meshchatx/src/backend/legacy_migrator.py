@@ -9,7 +9,7 @@ import RNS
 from meshchatx.src.env_utils import env_bool
 
 LEGACY_DIR = ".reticulum-meshchat"
-CURRENT_DIR = ".reticulum-meshchatx"
+CURRENT_DIR = ".columba-desktop"
 UPSTREAM_DIR = "reticulum-meshchat"
 UPSTREAM_X_DIR = "reticulum-meshchatx"
 

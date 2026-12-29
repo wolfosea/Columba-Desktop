@@ -112,7 +112,7 @@ def test_render_third_party_notices_contains_sections_and_rows():
         "meta": {"generated_at": "2026-01-01T00:00:00Z", "frontend_source": "pnpm"},
     }
     rendered = render_third_party_notices(payload)
-    assert "Reticulum MeshChatX - Third-party notices" in rendered
+    assert "Columba Desktop - Third-party notices" in rendered
     assert "Python dependencies" in rendered
     assert "Node dependencies" in rendered
     assert "rns 1.0" in rendered
@@ -139,7 +139,7 @@ def test_write_embedded_license_artifacts_writes_files(tmp_path):
     assert notices_path.exists()
     assert '"name": "vue"' in frontend_path.read_text(encoding="utf-8")
     assert '"name": "rns"' in backend_path.read_text(encoding="utf-8")
-    assert "Reticulum MeshChatX - Third-party notices" in notices_path.read_text(
+    assert "Columba Desktop - Third-party notices" in notices_path.read_text(
         encoding="utf-8",
     )
 

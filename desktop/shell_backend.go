@@ -106,7 +106,7 @@ func (s *shellState) shutdownBackend(sysLog *logger.Logger) {
 	if appServer != nil {
 		appServer.Stop()
 	}
-	sysLog.Write("MeshChatX desktop shell exiting")
+	sysLog.Write("Columba Desktop desktop shell exiting")
 	sysLog.Close()
 }
 

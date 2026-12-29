@@ -15,11 +15,13 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 
 _DEFAULTS = {
     "name": "MeshChatX",
-    "product_name": "Reticulum MeshChatX",
+    "product_name": "Columba Desktop",
     "slug": "meshchatx",
-    "app_id": "com.meshchatx.app",
+    "app_id": "io.github.wolfosea.columba_desktop",
     "repository": "Quad4-Software/MeshChatX",
     "homepage": "https://meshchatx.com",
+    # Lists public servers. Run by MeshChatX, so it does not follow the fork.
+    "community_url": "https://meshchatx.com",
     "issues_url": "",
     "container_image": "ghcr.io/quad4-software/meshchatx",
     "docker_hub_image": "quad4io/meshchatx",

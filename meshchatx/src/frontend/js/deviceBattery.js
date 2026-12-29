@@ -263,7 +263,7 @@ export function formatProcessUptime(createTime, nowMs = Date.now()) {
  */
 
 /**
- * Primary label for estimated MeshChatX battery drain.
+ * Primary label for estimated Columba Desktop battery drain.
  *
  * @param {AppBatteryUsage|null|undefined} usage
  * @param {(key: string, values?: object) => string} t
@@ -291,7 +291,7 @@ export function formatAppBatteryUsageLabel(usage, t) {
 }
 
 /**
- * Secondary label for MeshChatX share of device CPU capacity.
+ * Secondary label for Columba Desktop share of device CPU capacity.
  *
  * @param {AppBatteryUsage|null|undefined} usage
  * @param {(key: string, values?: object) => string} t

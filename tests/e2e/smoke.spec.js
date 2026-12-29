@@ -3,7 +3,7 @@ const { test, expect } = require("@playwright/test");
 const E2E_BACKEND_PORT = process.env.E2E_BACKEND_PORT || "18079";
 const E2E_BACKEND_ORIGIN = `http://127.0.0.1:${E2E_BACKEND_PORT}`;
 
-test.describe("MeshChatX E2E (Vite + Python backend)", () => {
+test.describe("Columba Desktop E2E (Vite + Python backend)", () => {
     test("backend /api/v1/status is OK (via Vite proxy)", async ({ request }) => {
         const res = await request.get("/api/v1/status");
         expect(res.ok()).toBeTruthy();
@@ -92,8 +92,8 @@ test.describe("MeshChatX E2E (Vite + Python backend)", () => {
 
     test("document title, shell, and app name in header", async ({ page }) => {
         await page.goto("/");
-        await expect(page).toHaveTitle(/Reticulum MeshChatX/);
-        await expect(page.getByText("Reticulum MeshChatX", { exact: true }).first()).toBeVisible({
+        await expect(page).toHaveTitle(/Columba Desktop/);
+        await expect(page.getByText("Columba Desktop", { exact: true }).first()).toBeVisible({
             timeout: 30000,
         });
         const root = page.locator("#app");
@@ -101,10 +101,10 @@ test.describe("MeshChatX E2E (Vite + Python backend)", () => {
         await expect(root.locator("div").first()).toBeVisible({ timeout: 30000 });
     });
 
-    test("about page shows MeshChatX and version", async ({ page }) => {
+    test("about page shows Columba Desktop and version", async ({ page }) => {
         await page.goto("/#/about");
         await expect(page).toHaveURL(/#\/about/);
-        await expect(page.getByText("MeshChatX", { exact: true }).first()).toBeVisible({ timeout: 30000 });
+        await expect(page.getByText("Columba Desktop", { exact: true }).first()).toBeVisible({ timeout: 30000 });
         await expect(page.locator("#app")).toBeVisible();
         await expect(page.getByText("Active sessions", { exact: true }).first()).toBeVisible({
             timeout: 30000,

@@ -500,7 +500,7 @@ class TelephoneManager:
 
         _patch_lxst_linksource_samplerate()
 
-        # Never enable LXST auto_answer. MeshChatX answers only via explicit
+        # Never enable LXST auto_answer. Columba Desktop answers only via explicit
         # user action or the separate voicemail timer after RINGING.
         self.telephone = _telephone_class()(self.identity, auto_answer=None)
         self.telephone.auto_answer = None
@@ -551,14 +551,14 @@ class TelephoneManager:
         if callable(self._caller_allowed):
             self.telephone.set_allowed(self._caller_allowed)
         else:
-            # Fail closed until MeshChatX installs sync_telephone_call_policy.
+            # Fail closed until Columba Desktop installs sync_telephone_call_policy.
             self.telephone.set_allowed(_telephone_class().ALLOW_NONE)
 
     def _install_link_table_cleanup(self):
         """Ensure closed inbound links are removed from Telephone.links.
 
         Older LXST builds never popped self.links on close. Patch the bound
-        handler so MeshChatX stays safe even before the LXST bump is installed.
+        handler so Columba Desktop stays safe even before the LXST bump is installed.
         """
         phone = self.telephone
         if phone is None:

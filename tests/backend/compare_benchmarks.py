@@ -225,7 +225,7 @@ def compare(
             )
 
     lines = [
-        "MeshChatX Backend Benchmark Gate",
+        "Columba Desktop Backend Benchmark Gate",
         f"Current:  {current_path}",
         f"Previous: {previous_path or '(none)'}",
         f"Noise floor: {noise_floor_ms} ms | Min abs delta: {min_abs_delta_ms} ms",
@@ -282,7 +282,7 @@ def compare(
 def update_baseline(
     current_path,
     baseline_path,
-    suite_name="MeshChatX Backend Benchmarks",
+    suite_name="Columba Desktop Backend Benchmarks",
 ):
     """Write/merge current results into github-action-benchmark external-data JSON."""
     current_entries = _load_entries(current_path)
@@ -346,7 +346,7 @@ def main(argv=None):
     parser.add_argument("--summary", default=None, help="Write text summary to PATH")
     parser.add_argument(
         "--suite-name",
-        default="MeshChatX Backend Benchmarks",
+        default="Columba Desktop Backend Benchmarks",
         help="Suite key inside external-data JSON",
     )
     args = parser.parse_args(argv)

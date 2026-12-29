@@ -170,7 +170,7 @@ export function useConversationOutboundChrome(options = {}) {
         if (!usesThemeOutboundBubbleColor.value) {
             return "shadow-xs";
         }
-        return "shadow-xs bg-sem-bubble-outbound/10 text-sem-fg border border-sem-bubble-outbound/25 dark:bg-sem-bubble-outbound/15";
+        return "bg-sem-bubble-own text-sem-bubble-own-text";
     }
 
     function outboundBubbleFooterTimeClass(chatItem) {

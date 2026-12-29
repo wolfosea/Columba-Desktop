@@ -59,13 +59,12 @@
 
             <template v-if="!isPopoutMode">
                 <AppHeaderBar
-                    v-model:is-sidebar-open="isSidebarOpen"
                     :logo-url="logoUrl"
                     :on-app-name-click="onAppNameClick"
                     :theme-toggle-title="themeToggleTitle"
                     :theme-toggle-icon="themeToggleIcon"
                     :toggle-theme="toggleTheme"
-                    :on-language-change="onLanguageChange"
+                    :open-lxmf-qr="openLxmfQr"
                     :command-palette-title="commandPaletteTitle"
                     :open-command-palette="openCommandPalette"
                     :top-nav-items="topNavItems"
@@ -78,51 +77,33 @@
                     :inbound-delivery-count="inboundDeliveryCount"
                     :cancel-inbound-deliveries="cancelInboundDeliveries"
                     :compose-new-message="composeNewMessage"
+                    @language-change="onLanguageChange"
                 />
 
                 <!-- middle -->
                 <div
                     ref="middle"
-                    class="relative flex flex-1 w-full overflow-hidden transition-colors"
+                    class="relative flex min-h-0 flex-1 w-full overflow-hidden transition-colors max-sm:flex-col"
                     :style="shellCanvasStyle"
                 >
-                    <AppSidebarBackdrop v-model:is-sidebar-open="isSidebarOpen" />
-
-                    <AppSidebarShell
-                        v-model:is-sidebar-collapsed="isSidebarCollapsed"
-                        :is-sidebar-open="isSidebarOpen"
-                        :is-sidebar-nav-editing="isSidebarNavEditing"
-                        :save-sidebar-nav-layout="saveSidebarNavLayout"
-                        :theme-toggle-title="themeToggleTitle"
-                        :toggle-theme="toggleTheme"
-                        :theme-toggle-icon="themeToggleIcon"
-                        :on-language-change="onLanguageChange"
-                        :use-grouped-app-sidebar="useGroupedAppSidebar"
-                        :primary-nav-groups="primaryNavGroups"
-                        :more-nav-items="moreNavItems"
-                        :is-showing-more-nav="isShowingMoreNav"
-                        :unread-conversations-count="unreadConversationsCount"
-                        :relay-chat-unread-count="relayChatUnreadCount"
-                        :missed-calls-count="missedCallsCount"
-                        :on-more-nav-toggle="onMoreNavToggle"
-                        :enter-sidebar-nav-edit="enterSidebarNavEdit"
-                        :on-sidebar-nav-reorder="onSidebarNavReorder"
-                        :visible-nav-items="visibleNavItems"
+                    <ColumbaNavRail
+                        class="max-sm:order-last"
+                        :items="railNavItems"
+                        :nav-badge-count="navBadgeCount"
+                        :nav-badge-text="navBadgeText"
                         :config="config"
                         :display-name="displayName"
                         :identity-sidebar-label="identitySidebarLabel"
                         :last-announced-sidebar-label="lastAnnouncedSidebarLabel"
+                        :sidebar-version-title="sidebarVersionTitle"
+                        :sidebar-version-label="sidebarVersionLabel"
                         :on-display-name-update="onDisplayNameUpdate"
                         :flush-identity-save="flushIdentitySave"
                         :send-announce="sendAnnounce"
                         :on-announce-interval-change="onAnnounceIntervalChange"
+                        :on-language-change="onLanguageChange"
                         :copy-value="copyValue"
                         :open-lxmf-qr="openLxmfQr"
-                        :app-info="appInfo"
-                        :sidebar-version-title="sidebarVersionTitle"
-                        :sidebar-version-label="sidebarVersionLabel"
-                        :sidebar-channel-label="sidebarChannelLabel"
-                        :sidebar-channel-badge-class="sidebarChannelBadgeClass"
                     />
 
                     <AppMainContent />
@@ -245,8 +226,7 @@ import AppLxmfQrModal from "./app/AppLxmfQrModal.vue";
 import AppHeaderBar from "./app/AppHeaderBar.vue";
 import AppMainContent from "./app/AppMainContent.vue";
 import AppPopoutMain from "./app/AppPopoutMain.vue";
-import AppSidebarBackdrop from "./app/AppSidebarBackdrop.vue";
-import AppSidebarShell from "./app/AppSidebarShell.vue";
+import ColumbaNavRail from "./app/ColumbaNavRail.vue";
 import { formatSecondsAgo } from "./app/appFormat.js";
 import { useAppShellLifecycle } from "./app/useAppShellLifecycle.js";
 import { useAppShellTelephony } from "./app/useAppShellTelephony.js";
@@ -573,6 +553,7 @@ const {
     rawVisibleNavItems,
     rawTopNavItems,
     topNavItems,
+    railNavItems,
     activeNavLayout,
     navLayoutView,
     visibleNavItems,

@@ -97,7 +97,7 @@ describe("TutorialModal getting started migration", () => {
             discoveryApiHandlers({
                 show_choice: true,
                 legacy_path: "/home/x/.reticulum-meshchat",
-                target_path: "/home/x/.reticulum-meshchatx",
+                target_path: "/home/x/.columba-desktop",
                 mode: "redirect_to_legacy",
             })
         );
@@ -122,7 +122,7 @@ describe("TutorialModal getting started migration", () => {
             expect.objectContaining({
                 show_choice: true,
                 legacy_path: "/home/x/.reticulum-meshchat",
-                target_path: "/home/x/.reticulum-meshchatx",
+                target_path: "/home/x/.columba-desktop",
             })
         );
         await vi.waitFor(
@@ -145,7 +145,7 @@ describe("TutorialModal getting started migration", () => {
             discoveryApiHandlers({
                 show_choice: true,
                 legacy_path: "/a/.reticulum-meshchat",
-                target_path: "/a/.reticulum-meshchatx",
+                target_path: "/a/.columba-desktop",
             })
         );
         axiosMock.post.mockImplementation((url, body) => {
@@ -188,7 +188,7 @@ describe("TutorialModal getting started migration", () => {
             discoveryApiHandlers({
                 show_choice: true,
                 legacy_path: "/a/.reticulum-meshchat",
-                target_path: "/a/.reticulum-meshchatx",
+                target_path: "/a/.columba-desktop",
             })
         );
         axiosMock.post.mockResolvedValue({ data: { ok: true, restart_required: true } });
@@ -223,7 +223,7 @@ describe("TutorialModal getting started migration", () => {
             discoveryApiHandlers({
                 show_choice: true,
                 legacy_path: "/a/.reticulum-meshchat",
-                target_path: "/a/.reticulum-meshchatx",
+                target_path: "/a/.columba-desktop",
             })
         );
         axiosMock.post.mockRejectedValue({
@@ -309,7 +309,7 @@ describe("TutorialModal getting started migration", () => {
             discoveryApiHandlers({
                 show_choice: true,
                 legacy_path: "/z/.reticulum-meshchat",
-                target_path: "/z/.reticulum-meshchatx",
+                target_path: "/z/.columba-desktop",
             })
         );
 

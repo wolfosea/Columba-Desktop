@@ -5,45 +5,38 @@
     >
         <button
             type="button"
-            class="sm:hidden shrink-0 mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-sem-fg-muted hover:text-sem-fg"
-            @click="isSidebarOpen = !isSidebarOpen"
+            class="flex min-w-0 flex-1 items-center gap-3 text-left focus-ring-inset sm:flex-initial"
+            :title="$t('app.name')"
+            data-testid="header-title"
+            @click="onAppNameClick"
         >
-            <MaterialDesignIcon :icon-name="isSidebarOpen ? 'close' : 'menu'" class="size-6" />
+            <span class="flex shrink-0 justify-center sm:w-20">
+                <img class="size-9 object-contain" :src="logoUrl" alt="" />
+            </span>
+            <span class="truncate text-xl font-bold tracking-tight">{{ pageTitle }}</span>
         </button>
-        <div class="flex min-w-0 flex-1 items-center gap-2 sm:flex-initial sm:gap-3">
-            <div class="hidden shrink-0 justify-start sm:flex sm:w-12 sm:justify-center">
-                <div
-                    class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl sm:h-12 sm:w-12"
-                    @click="onAppNameClick"
-                >
-                    <img class="h-9 w-9 max-h-full max-w-full object-contain sm:h-11 sm:w-11" :src="logoUrl" alt="" />
-                </div>
-            </div>
-            <div class="hidden min-w-0 leading-tight sm:block">
-                <div
-                    class="font-semibold cursor-pointer text-sem-fg hover:text-sem-accent transition-colors tracking-tight text-base"
-                    @click="onAppNameClick"
-                >
-                    {{ $t("app.name") }}
-                </div>
-                <div class="text-xs text-sem-fg-muted">
-                    {{ $t("app.tagline") }}
-                </div>
-            </div>
-        </div>
         <div class="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1 mr-0 sm:mr-2">
             <button
                 type="button"
-                class="relative hidden sm:inline-flex items-center justify-center rounded-full p-1.5 text-sem-fg-muted hover:bg-sem-surface-muted transition-colors"
+                class="relative hidden sm:inline-flex items-center justify-center rounded-full p-1.5 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                 :title="themeToggleTitle"
                 @click="toggleTheme"
             >
                 <MaterialDesignIcon :icon-name="themeToggleIcon" class="size-5 shrink-0" />
             </button>
-            <LanguageSelector class="hidden sm:block" @language-change="onLanguageChange" />
             <button
                 type="button"
-                class="hidden sm:inline-flex items-center justify-center rounded-full p-1.5 text-sem-fg-muted hover:bg-sem-surface-muted transition-colors"
+                class="inline-flex items-center justify-center rounded-full p-1.5 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                :title="$t('app.show_qr')"
+                :aria-label="$t('app.show_qr')"
+                data-testid="header-show-qr"
+                @click="openLxmfQr"
+            >
+                <MaterialDesignIcon icon-name="qrcode" class="size-5 shrink-0" />
+            </button>
+            <button
+                type="button"
+                class="hidden sm:inline-flex items-center justify-center rounded-full p-1.5 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                 :title="commandPaletteTitle"
                 :aria-label="commandPaletteTitle"
                 data-testid="header-command-palette"
@@ -55,12 +48,12 @@
                 <LanguageSelector
                     v-if="item.action === 'languageSelector'"
                     :data-testid="`header-nav-${item.id}`"
-                    @language-change="onLanguageChange"
+                    @language-change="$emit('language-change', $event)"
                 />
                 <button
                     v-else
                     type="button"
-                    class="relative inline-flex rounded-full p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1.5 items-center justify-center text-sem-fg-muted hover:bg-sem-surface-muted transition-colors"
+                    class="relative inline-flex rounded-full p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1.5 items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                     :class="{ 'text-sem-accent': $route.name === item.route?.name }"
                     :title="
                         item.action === 'syncMessages'
@@ -134,9 +127,9 @@
                 @click="composeNewMessage"
             >
                 <span
-                    class="flex items-center gap-1.5 rounded-full border border-sem-action-primary bg-sem-action-primary px-2.5 py-1.5 text-sem-action-primary-text shadow-xs transition hover:bg-sem-action-primary-hover"
+                    class="flex items-center gap-1.5 rounded-2xl bg-sem-action-primary px-3.5 py-2 text-sem-action-primary-text transition hover:bg-sem-action-primary-hover"
                 >
-                    <MaterialDesignIcon icon-name="email" class="size-5 shrink-0" />
+                    <MaterialDesignIcon icon-name="plus" class="size-5 shrink-0" />
                     <span class="hidden sm:inline-block text-sm font-semibold">{{ $t("app.compose") }}</span>
                 </span>
             </button>
@@ -149,6 +142,23 @@
 
 import MaterialDesignIcon from "../MaterialDesignIcon.vue";
 import LanguageSelector from "../LanguageSelector.vue";
+import { computed } from "vue";
+import { useRoute } from "vue-router";
+import { useI18n } from "vue-i18n";
+import { listNavItems } from "../../js/registries/navRegistry";
+import { activeRailId } from "../../js/columbaNav.js";
+
+const route = useRoute();
+const { t } = useI18n({ useScope: "global" });
+
+/** Columba titles each screen with its tab name. */
+const pageTitle = computed(() => {
+    const items = listNavItems().filter((item) => item.route);
+    const item = items.find((entry) => entry.id === activeRailId(route?.name, items));
+    return item ? item.label || t(item.labelKey) : t("app.name");
+});
+
+defineEmits(["language-change"]);
 
 defineProps({
     logoUrl: {
@@ -171,7 +181,7 @@ defineProps({
         type: Function,
         required: true,
     },
-    onLanguageChange: {
+    openLxmfQr: {
         type: Function,
         required: true,
     },
@@ -222,10 +232,5 @@ defineProps({
         type: Function,
         required: true,
     },
-});
-
-const isSidebarOpen = defineModel("isSidebarOpen", {
-    type: Boolean,
-    required: true,
 });
 </script>

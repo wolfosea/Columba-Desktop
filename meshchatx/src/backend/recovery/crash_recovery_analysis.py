@@ -73,7 +73,7 @@ class CrashRecoveryAnalysisMixin:
                 "reasoning": "A background thread attempted to access an in-memory database that was not initialized in its local context.",
                 "suggestions": [
                     "Ensure the application is using a shared connection for :memory: databases.",
-                    "Update to the latest version of MeshChatX which includes a fix for this.",
+                    "Update to the latest version of Columba Desktop which includes a fix for this.",
                 ],
             },
             "DB_CORRUPTION": {

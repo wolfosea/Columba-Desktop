@@ -231,13 +231,13 @@ func DiagnoseBackendCrash(stderr, stdout string, exitCode *int, exitSignal strin
 
 	if containsAny(combined, "eacces", "eperm", "permission denied", "access is denied") {
 		hints = append(hints,
-			"Check that MeshChatX can write to its data folder.",
+			"Check that Columba Desktop can write to its data folder.",
 			"Avoid running from protected locations; portable installs should stay on a writable drive.")
 		return Diagnosis{"permission", "The backend could not read or write a required file or folder.", hints}
 	}
 
 	if containsAny(combined, "address already in use", "eaddrinuse", "only one usage of each socket", "port 9337") {
-		hints = append(hints, "Another backend copy may still be running. End ReticulumMeshChatX.exe in Task Manager, then relaunch.")
+		hints = append(hints, "Another backend copy may still be running. End ColumbaDesktop.exe in Task Manager, then relaunch.")
 		return Diagnosis{"port-conflict", "Port 9337 is already in use by another process.", hints}
 	}
 
@@ -250,7 +250,7 @@ func DiagnoseBackendCrash(stderr, stdout string, exitCode *int, exitSignal strin
 		hints = append(hints,
 			"Use Restore latest backup on the crash screen if automatic backups are listed.",
 			"Try auto-repair on the crash screen to run SQLite recovery on the next launch.",
-			"Copy reset instructions from the crash screen to remove MeshChatX and Reticulum data folders and start fresh.",
+			"Copy reset instructions from the crash screen to remove Columba Desktop and Reticulum data folders and start fresh.",
 			"Emergency Mode can still open the app without the database so you can download backups from About.")
 		return Diagnosis{"database", "The local database may be corrupted.", hints}
 	}
@@ -268,7 +268,7 @@ func DiagnoseBackendCrash(stderr, stdout string, exitCode *int, exitSignal strin
 	if exitSignal != "" {
 		hints = append(hints, "Open the logs folder below and send meshchatx.log plus the crash report when asking for support.")
 		if strings.ToUpper(exitSignal) == "SIGPIPE" {
-			hints = append(hints, "SIGPIPE usually means a peer socket closed mid-write (for example I2P/SAM). MeshChatX ignores SIGPIPE at startup so this should not kill modern builds.")
+			hints = append(hints, "SIGPIPE usually means a peer socket closed mid-write (for example I2P/SAM). Columba Desktop ignores SIGPIPE at startup so this should not kill modern builds.")
 		}
 		return Diagnosis{"exit-signal", fmt.Sprintf("The backend was terminated by %s.", exitSignal), hints}
 	}
@@ -377,20 +377,20 @@ func PickPreferredRestoreBackup(backups []RecoveryBackup) *RecoveryBackup {
 // BuildDataCleanupGuide renders the manual data-removal instructions.
 func BuildDataCleanupGuide(storageDir, reticulumConfigDir, platform, portableExecutableDir string) string {
 	if storageDir == "" {
-		storageDir = "~/.reticulum-meshchatx"
+		storageDir = "~/.columba-desktop"
 	}
 	if reticulumConfigDir == "" {
 		reticulumConfigDir = "~/.reticulum"
 	}
-	legacyDir := regexp.MustCompile(`(?i)MeshChatX$`).ReplaceAllString(storageDir, "meshchat")
+	legacyDir := regexp.MustCompile(`(?i)Columba Desktop$`).ReplaceAllString(storageDir, "meshchat")
 
 	var lines []string
 	lines = append(lines,
-		"Complete MeshChatX / Reticulum data reset",
+		"Complete Columba Desktop / Reticulum data reset",
 		"",
-		"Quit MeshChatX completely before deleting anything. On Windows, also end ReticulumMeshChatX.exe in Task Manager if it is still running.",
+		"Quit Columba Desktop completely before deleting anything. On Windows, also end ColumbaDesktop.exe in Task Manager if it is still running.",
 		"",
-		"MeshChatX storage (database, identities, automatic backups, logs):",
+		"Columba Desktop storage (database, identities, automatic backups, logs):",
 		"  "+storageDir,
 		"",
 		"Reticulum network stack (config, ratchets, path table, interface state):",
@@ -406,25 +406,25 @@ func BuildDataCleanupGuide(storageDir, reticulumConfigDir, platform, portableExe
 	}
 	if platform == "windows" && portableExecutableDir != "" {
 		lines = append(lines,
-			"Portable Windows install: the folders above are next to MeshChatX.exe, not in your user profile.",
+			"Portable Windows install: the folders above are next to Columba Desktop.exe, not in your user profile.",
 			"  Portable app folder: "+portableExecutableDir,
 			"",
 		)
 	}
 	lines = append(lines,
 		"Linux / macOS default locations:",
-		"  ~/.reticulum-meshchatx/",
+		"  ~/.columba-desktop/",
 		"  ~/.reticulum/",
 		"  ~/.reticulum-meshchat/ (legacy, if present)",
 		"",
 		"Windows default locations:",
-		"  %USERPROFILE%\\.reticulum-meshchatx\\",
+		"  %USERPROFILE%\\.columba-desktop\\",
 		"  %USERPROFILE%\\.reticulum\\",
 		"  %USERPROFILE%\\.reticulum-meshchat\\ (legacy, if present)",
 		"",
 		"Removing these folders deletes your local identity, messages, contacts, and network path cache. You will get a new identity on the next launch unless you restore from a backup zip first.",
 		"",
-		"Automatic database backups are kept under database-backups/ inside the MeshChatX storage folder when the app has run successfully before.",
+		"Automatic database backups are kept under database-backups/ inside the Columba Desktop storage folder when the app has run successfully before.",
 	)
 	return strings.Join(lines, "\n")
 }

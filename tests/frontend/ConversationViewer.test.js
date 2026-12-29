@@ -1605,7 +1605,7 @@ describe("ConversationViewer.vue", () => {
         };
         const styles = wrapper.vm.bubbleStyles(chatItem);
         expect(styles["background-color"]).toBeUndefined();
-        expect(wrapper.vm.outboundBubbleSurfaceClass(chatItem)).toContain("bg-sem-bubble-outbound/10");
+        expect(wrapper.vm.outboundBubbleSurfaceClass(chatItem)).toBe("bg-sem-bubble-own text-sem-bubble-own-text");
         expect(wrapper.vm.isThemeOutboundBubble(chatItem)).toBe(true);
     });
 

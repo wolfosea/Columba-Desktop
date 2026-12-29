@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: 0BSD
 
 /**
- * Native Android GPS bridge for MeshChatX.
+ * Native Android GPS bridge for Columba Desktop.
  *
  * The WebView geolocation API depends on Google Play Services fused location
  * which fails on devices without it. This module talks to the

@@ -281,6 +281,8 @@ export function useAppShellChrome(options) {
         return listNavItems().filter((item) => isNavItemVisible(item));
     });
 
+    const railNavItems = computed(() => rawVisibleNavItems.value);
+
     const topNavItems = computed(() => {
         void topNavLayoutState.itemIds;
         return orderedTopNavItems(rawTopNavItems.value, topNavLayoutState.itemIds);
@@ -502,6 +504,7 @@ export function useAppShellChrome(options) {
         rawVisibleNavItems,
         rawTopNavItems,
         topNavItems,
+        railNavItems,
         activeNavLayout,
         navLayoutView,
         visibleNavItems,

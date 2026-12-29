@@ -24,7 +24,7 @@ const i18n = createI18n({
                 name_and_hash_required: "Name and hash required",
             },
             app: {
-                name: "MeshChatX",
+                name: "Columba Desktop",
                 changelog_title: "What's New",
                 do_not_show_again: "Do not show again",
             },

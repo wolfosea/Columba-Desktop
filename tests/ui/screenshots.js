@@ -89,7 +89,7 @@ const SCREENSHOT_PAGES = [
         id: "documentation",
         path: "/documentation",
         readyKind: "heading",
-        ready: "Getting started with MeshChatX",
+        ready: "Getting started with Columba Desktop",
         mobile: true,
         settleMs: 800,
     },

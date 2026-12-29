@@ -4,7 +4,7 @@
     <button
         v-if="!isPopoutMode && !destinationHash"
         type="button"
-        class="sm:hidden fixed z-40 flex h-14 w-14 items-center justify-center rounded-full bg-sem-fg text-sem-canvas shadow-lg ring-1 ring-white/10 transition active:scale-95 right-[max(1rem,env(safe-area-inset-right,0px))] bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))]"
+        class="sm:hidden fixed z-40 flex h-14 w-14 items-center justify-center rounded-2xl bg-sem-action-primary text-sem-action-primary-text shadow-lg ring-1 ring-white/10 transition active:scale-95 right-[max(1rem,env(safe-area-inset-right,0px))] bottom-[calc(5rem+env(safe-area-inset-bottom,0px))]"
         :title="$t('app.compose')"
         @click="openMobileCompose"
     >

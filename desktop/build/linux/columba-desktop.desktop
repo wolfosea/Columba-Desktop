@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
-Name=meshchatx-desktop
-Exec=meshchatx-desktop
-Icon=meshchatx
+Name=Columba Desktop
+Exec=columba-desktop
+Icon=columba-desktop
 Categories=Network;
 MimeType=x-scheme-handler/lxmf;x-scheme-handler/rns;
 Terminal=false
-Keywords=wails
+Keywords=reticulum;lxmf;mesh;chat;
 Version=1.0
 StartupNotify=false
-StartupWMClass=com.meshchatx.app
+StartupWMClass=io.github.wolfosea.columba_desktop

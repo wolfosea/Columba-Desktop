@@ -93,7 +93,7 @@ class DownloadUtils {
     }
 
     // Desktop WebKit drops anchor downloads. Stream the bytes through the
-    // shell bridge into Downloads/MeshChatX and return the saved path.
+    // shell bridge into Downloads/Columba Desktop and return the saved path.
     static async _desktopSaveBlob(safeName, blob) {
         const desktop = window.desktop;
         const begin = await desktop.downloadBegin(safeName, blob.size || 0);

@@ -10,7 +10,7 @@
         />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
         <meta name="color-scheme" content="light dark" />
-        <title>MeshChatX - Crash Report</title>
+        <title>Columba Desktop - Crash Report</title>
         <style>
             html {
                 background-color: #f8fafc;
@@ -93,7 +93,7 @@
                             </div>
                             <div class="space-y-0.5">
                                 <div class="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-                                    MeshChatX Crashed
+                                    Columba Desktop Crashed
                                 </div>
                                 <div class="text-xs text-slate-600 dark:text-zinc-400">
                                     The backend process exited unexpectedly.
@@ -313,7 +313,7 @@
                 const stderr = document.getElementById("stderr").innerText;
                 const exitCode = document.getElementById("exit-code").innerText;
 
-                const fullReport = `MeshChatX Crash Report\nExit Code: ${exitCode}\nLog file: ${logPath}\nCrash report: ${crashReportPath}\n\n--- STDOUT ---\n${stdout}\n\n--- STDERR ---\n${stderr}`;
+                const fullReport = `Columba Desktop Crash Report\nExit Code: ${exitCode}\nLog file: ${logPath}\nCrash report: ${crashReportPath}\n\n--- STDOUT ---\n${stdout}\n\n--- STDERR ---\n${stderr}`;
 
                 navigator.clipboard.writeText(fullReport).then(() => {
                     const btn = event && event.currentTarget ? event.currentTarget : null;

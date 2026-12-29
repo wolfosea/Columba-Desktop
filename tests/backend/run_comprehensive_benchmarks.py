@@ -798,7 +798,7 @@ class BackendBenchmarker:
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="MeshChatX Backend Benchmarker")
+    parser = argparse.ArgumentParser(description="Columba Desktop Backend Benchmarker")
     parser.add_argument(
         "--extreme",
         action="store_true",

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: 0BSD
-"""Pure-Python audio decode/encode helpers used across MeshChatX.
+"""Pure-Python audio decode/encode helpers used across Columba Desktop.
 
 This module replaces the previous ffmpeg subprocess pipelines used for
 voicemail greetings, ringtones and browser-recorded voice messages. It

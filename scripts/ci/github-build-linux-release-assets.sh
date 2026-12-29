@@ -187,7 +187,7 @@ if [ "${SKIP_DESKTOP:-0}" != 1 ]; then
             _desktop_backend "$NATIVE_ARCH"
             # shellcheck disable=SC2086
             run_desktop_package $_tasks ARCH="$_goarch"
-            # wails3 tool package emits arch-agnostic names (meshchatx-desktop.deb);
+            # wails3 tool package emits arch-agnostic names (columba-desktop.deb);
             # suffix the arch so x64/arm64 artifacts do not overwrite each other
             # when both legs download into the same release directory.
             for _pkg in desktop/bin/*.deb desktop/bin/*.rpm; do

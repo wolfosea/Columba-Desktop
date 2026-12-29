@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: 0BSD
 
 import { MESHCHAT_THEME_VARIABLES_DARK, MESHCHAT_THEME_VARIABLES_LIGHT } from "./designTokens.js";
+import { COLUMBA_DEFAULT_PRESET, COLUMBA_PRESET_CATALOG, COLUMBA_PRESETS } from "./columbaThemes.js";
 
 export const THEME_PRESET_IDS = [
+    ...Object.keys(COLUMBA_PRESETS),
     "default",
     "high_contrast",
     "oled",
@@ -23,27 +25,11 @@ export const THEME_PRESET_IDS = [
     "custom",
 ];
 
-/** Settings UI order and i18n keys for color presets. */
-export const THEME_PRESET_CATALOG = [
-    { id: "default", labelKey: "app.theme_preset_default" },
-    { id: "high_contrast", labelKey: "app.theme_preset_high_contrast" },
-    { id: "oled", labelKey: "app.theme_preset_oled" },
-    { id: "solarized", labelKey: "app.theme_preset_solarized" },
-    { id: "nord", labelKey: "app.theme_preset_nord" },
-    { id: "gruvbox", labelKey: "app.theme_preset_gruvbox" },
-    { id: "catppuccin", labelKey: "app.theme_preset_catppuccin" },
-    { id: "dracula", labelKey: "app.theme_preset_dracula" },
-    { id: "rose_pine", labelKey: "app.theme_preset_rose_pine" },
-    { id: "forest", labelKey: "app.theme_preset_forest" },
-    { id: "midnight", labelKey: "app.theme_preset_midnight" },
-    { id: "warm_paper", labelKey: "app.theme_preset_warm_paper" },
-    { id: "tokyo", labelKey: "app.theme_preset_tokyo" },
-    { id: "atom_one", labelKey: "app.theme_preset_atom_one" },
-    { id: "neo_brutalist", labelKey: "app.theme_preset_neo_brutalist" },
-    { id: "glass", labelKey: "app.theme_preset_glass" },
-    { id: "void", labelKey: "app.theme_preset_void" },
-    { id: "custom", labelKey: "app.theme_preset_custom" },
-];
+/**
+ * Presets offered in Settings: Columba's own, then custom colours. MeshChatX's
+ * other presets stay valid for anyone whose saved settings name one.
+ */
+export const THEME_PRESET_CATALOG = [...COLUMBA_PRESET_CATALOG, { id: "custom", labelKey: "app.theme_preset_custom" }];
 
 const MESHCHAT_THEME_OVERRIDES_STYLE_ID = "meshchat-theme-overrides";
 const MESHCHAT_THEME_COLOR_META_ID = "meshchat-theme-color-meta";
@@ -72,7 +58,7 @@ export function normalizeThemePreset(value) {
     if (typeof value === "string" && THEME_PRESET_IDS.includes(value)) {
         return value;
     }
-    return "void";
+    return COLUMBA_DEFAULT_PRESET;
 }
 
 /**
@@ -224,6 +210,7 @@ export function accentDerivativeVars(accentHex, isDark) {
 
 /** @type {Record<string, { light: Record<string, string>, dark: Record<string, string> }>} */
 export const THEME_PRESETS = {
+    ...COLUMBA_PRESETS,
     default: {
         light: {},
         dark: {},
@@ -883,6 +870,12 @@ export function buildThemeVariableOverrides(config, effectiveMode) {
     // Message bubble colors follow the theme unless the preset sets its own.
     if (overrides["--mc-bubble-outbound"] == null) {
         overrides["--mc-bubble-outbound"] = overrides["--mc-accent"] ?? resolved["--mc-info"];
+    }
+    if (overrides["--mc-bubble-own"] == null || accent) {
+        const outbound = accent ? overrides["--mc-accent"] : overrides["--mc-bubble-outbound"];
+        overrides["--mc-bubble-outbound"] = outbound;
+        overrides["--mc-bubble-own"] = `color-mix(in srgb, ${outbound} 15%, transparent)`;
+        overrides["--mc-bubble-own-text"] = resolved["--mc-text"];
     }
     if (overrides["--mc-bubble-failed"] == null) {
         overrides["--mc-bubble-failed"] = resolved["--mc-error"];

@@ -210,7 +210,7 @@ export function useDocsPage() {
             if (isUnmounted || seq !== docsListSeq) {
                 return;
             }
-            console.error("Failed to fetch MeshChatX docs list:", error);
+            console.error("Failed to fetch Columba Desktop docs list:", error);
             meshchatxDocs.value = [];
             docSections.value = [];
             meshchatxListError.value = error.response?.data?.error || t("docs.load_list_failed");

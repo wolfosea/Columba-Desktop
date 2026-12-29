@@ -225,9 +225,9 @@ export function useAddInterfacePage() {
 
     const brandHost = computed(() => {
         try {
-            return new URL(brand.homepage).hostname;
+            return new URL(brand.community_url).hostname;
         } catch {
-            return brand.homepage;
+            return brand.community_url;
         }
     });
     const communityTypeFilterOptions = computed(() => {

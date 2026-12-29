@@ -35,7 +35,7 @@ def test_bencode_scalars_and_sorted_dict(torrent: ModuleType) -> None:
 
 
 def test_include_name_keeps_installers(torrent: ModuleType) -> None:
-    assert torrent.include_name("ReticulumMeshChatX-v1-linux-x86_64.AppImage")
+    assert torrent.include_name("ColumbaDesktop-v1-linux-x86_64.AppImage")
     assert torrent.include_name("meshchatx-py314-linux-x64.pyz")
     assert not torrent.include_name("latest.yml")
     assert not torrent.include_name("file.cosign.bundle")

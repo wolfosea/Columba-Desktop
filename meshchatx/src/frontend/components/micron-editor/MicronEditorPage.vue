@@ -927,7 +927,7 @@ ${b}f
 
 ${b}!Welcome to Micron Editor${b}!
 -
-Micron is a lightweight, terminal-friendly monospace markup format used in Reticulum applications such as ${b}!MeshChatX${b}! and ${b}!NomadNet${b}!.
+Micron is a lightweight, terminal-friendly monospace markup format used in Reticulum applications such as ${b}!Columba Desktop${b}! and ${b}!NomadNet${b}!.
 
 Micron supports sections, dividers, links, partials, anchors, tables, folding headings, and dynamic input fields for low-bandwidth mesh pages.
 

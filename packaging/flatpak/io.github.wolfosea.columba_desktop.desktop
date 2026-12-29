@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: 0BSD
 
 [Desktop Entry]
-Name=Reticulum MeshChatX
+Name=Columba Desktop
 Comment=A simple mesh network communications app powered by the Reticulum Network Stack
-Exec=meshchatx-desktop
-Icon=com.meshchatx.app
+Exec=columba-desktop
+Icon=io.github.wolfosea.columba_desktop
 Terminal=false
 Type=Application
 Categories=Network;InstantMessaging;Chat;
 MimeType=x-scheme-handler/lxmf;x-scheme-handler/rns;
-StartupWMClass=com.meshchatx.app
+StartupWMClass=io.github.wolfosea.columba_desktop

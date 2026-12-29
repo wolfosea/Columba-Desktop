@@ -514,7 +514,7 @@ describe("AboutPage.vue", () => {
         expect(wrapper.text()).toContain("about.path_unknown");
     });
 
-    it("shows MeshChatX usage insights from app info", async () => {
+    it("shows Columba Desktop usage insights from app info", async () => {
         axiosMock.get.mockImplementation((url) => {
             if (url === "/api/v1/app/info") {
                 return Promise.resolve({

@@ -1,4 +1,4 @@
-# AppImage excludelist for MeshChatX.
+# AppImage excludelist for Columba Desktop.
 # Libraries matching these patterns are NOT copied into the bundle: they are
 # assumed present on the host. Based on the AppImage/pkg2appimage reference
 # excludelist (https://github.com/AppImage/pkg2appimage/blob/master/excludelist)

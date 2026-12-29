@@ -320,9 +320,9 @@ class ReticulumMeshChatLxmfPolicyMixin:
                 getattr(self, "reticulum", None), "blackhole_identity"
             ):
                 reason = (
-                    f"Blocked in MeshChatX (from {destination_hash})"
+                    f"Blocked in Columba Desktop (from {destination_hash})"
                     if identity_hash
-                    else "Blocked in MeshChatX"
+                    else "Blocked in Columba Desktop"
                 )
                 self.reticulum.blackhole_identity(dest_bytes, reason=reason)
             else:

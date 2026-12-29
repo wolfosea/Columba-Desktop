@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""RNSh session manager for MeshChatX.
+"""RNSh session manager for Columba Desktop.
 
 Tracks multiple rnsh subprocess sessions, keeps them running in the background
 while the app is active, and persists session definitions plus output history.
@@ -54,7 +54,7 @@ _LISTEN_ADDRESS_RE = re.compile(
 )
 
 _RNSH_MODULE = "RNS.Utilities.rnsh.rnsh"
-# cx_Freeze / AppImage bundles set sys.executable to MeshChatX itself, which
+# cx_Freeze / AppImage bundles set sys.executable to Columba Desktop itself, which
 # does not accept Python's -m. meshchat.main() dispatches this flag to
 # runpy.run_module before argparse (see meshchatx/meshchat.py).
 _MESHCHATX_RUN_MODULE_FLAG = "--meshchatx-run-module"
@@ -159,7 +159,7 @@ class RNSHSession:
         """The Reticulum config directory rnsh is launched against.
 
         A per-session config_path override wins. Otherwise the manager's
-        shared directory (the MeshChatX app's Reticulum instance) is used so
+        shared directory (the Columba Desktop app's Reticulum instance) is used so
         rnsh attaches to the same shared instance.
         """
         configured = (self.config.get("config_path") or "").strip()
@@ -276,7 +276,7 @@ class RNSHSession:
         read roots (for example ~/.local/bin/rnsh).
 
         Frozen desktop builds (Windows EXE, AppImage, macOS) set
-        sys.executable to MeshChatX itself, which rejects -m. Those
+        sys.executable to Columba Desktop itself, which rejects -m. Those
         builds re-enter via --meshchatx-run-module instead.
         """
         if RNSHSession._rnsh_module_available():
@@ -300,7 +300,7 @@ class RNSHSession:
         command = list(self._resolve_rnsh_launcher())
 
         # Attach rnsh to the same Reticulum config directory (and therefore the
-        # same shared instance and rpc_key) as the MeshChatX app. Without this
+        # same shared instance and rpc_key) as the Columba Desktop app. Without this
         # rnsh bootstraps its own default config, becomes a mismatched shared
         # instance client and fails RPC auth with "digest sent was rejected".
         # RNS 1.4.0+: --rnsconfig is the Reticulum config dir. -c/--config is
@@ -390,7 +390,7 @@ class RNSHSession:
         """Directory used as HOME for the rnsh subprocess.
 
         Upstream rnsh always creates or opens ~/.rnsh (see ensure_config_directory).
-        Under Landlock the real home is not writable, so MeshChatX points HOME at
+        Under Landlock the real home is not writable, so Columba Desktop points HOME at
         an identity-scoped path under storage that the sandbox already allows.
         """
         storage = getattr(self.manager, "storage_dir", None)

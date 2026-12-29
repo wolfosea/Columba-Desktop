@@ -92,7 +92,7 @@ class StorageLock:
                 self._handle.close()
                 self._handle = None
             raise StorageLockError(
-                f"Another MeshChatX instance is already using storage at {self.storage_dir} "
+                f"Another Columba Desktop instance is already using storage at {self.storage_dir} "
                 f"(lock file {self.lock_path})",
             ) from exc
         self._write_pid()
@@ -113,7 +113,7 @@ class StorageLock:
             self._handle.close()
             self._handle = None
             raise StorageLockError(
-                f"Another MeshChatX instance is already using storage at {self.storage_dir} "
+                f"Another Columba Desktop instance is already using storage at {self.storage_dir} "
                 f"(lock file {self.lock_path})",
             )
         self._write_pid()

@@ -24,7 +24,7 @@ describe("networkRecovery", () => {
 
     it("detects database recovery errors and routes to About backups", () => {
         const msg =
-            "Database version 55 is newer than this MeshChatX build supports (54). Restore a backup or upgrade the application.";
+            "Database version 55 is newer than this Columba Desktop build supports (54). Restore a backup or upgrade the application.";
         expect(isDatabaseRecoveryError(msg)).toBe(true);
         expect(isLikelyInterfaceRecoveryError(msg)).toBe(false);
         expect(recoveryLocationForNetworkError(msg)).toEqual({

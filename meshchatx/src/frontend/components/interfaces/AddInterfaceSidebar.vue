@@ -151,7 +151,7 @@
                             >rns.recipes</a
                         >
                         <a
-                            :href="brand.homepage + '/interfaces'"
+                            :href="brand.community_url + '/interfaces'"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="secondary-chip py-1! px-2! text-[9px]!"

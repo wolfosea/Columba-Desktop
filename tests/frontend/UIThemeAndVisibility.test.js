@@ -582,7 +582,7 @@ describe("Conditional Rendering", () => {
         expect(wrapper.text()).not.toContain("app.emergency_mode_active");
     });
 
-    it("App shows sidebar toggle on mobile", async () => {
+    it("App shows the Columba tabs", async () => {
         const wrapper = mountTracked(App, {
             global: {
                 stubs: {
@@ -603,8 +603,8 @@ describe("Conditional Rendering", () => {
             },
         });
 
-        const sidebarButton = wrapper.find("button.sm\\:hidden");
-        expect(sidebarButton.exists()).toBe(true);
+        expect(wrapper.find("[data-testid='columba-nav']").exists()).toBe(true);
+        expect(wrapper.text()).toContain("Rooms");
     });
 
     it("App shows propagation sync refresh icon on mobile", async () => {
@@ -634,50 +634,7 @@ describe("Conditional Rendering", () => {
         expect(navSyncButtons.length).toBe(1);
     });
 
-    it("App header shows relay chat and telephone icons next to compose and sync", async () => {
-        const routerPush = vi.spyOn(appTestRouter, "push");
-        const wrapper = mountTracked(App, {
-            global: {
-                stubs: {
-                    RouterView: { template: "<div>Router View</div>" },
-                    RouterLink: appShellRouterLinkStub(),
-                    MaterialDesignIcon: { template: '<div data-icon-name="{{ iconName }}"></div>' },
-                    LanguageSelector: { template: "<div></div>" },
-                    SidebarLink: {
-                        template: '<div><slot name="icon"></slot><slot name="text"></slot></div>',
-                        props: ["to", "isCollapsed"],
-                    },
-                },
-                mocks: {
-                    $route: { name: "messages", meta: {}, query: {} },
-                    $t: (key) => key,
-                },
-            },
-        });
-
-        const relay = wrapper.find('[data-testid="header-nav-relay-chat"]');
-        const telephone = wrapper.find('[data-testid="header-nav-call"]');
-        const nomad = wrapper.find('[data-testid="header-nav-nomadnetwork"]');
-        const compose = wrapper.find('[data-testid="header-compose"]');
-        expect(relay.exists()).toBe(true);
-        expect(telephone.exists()).toBe(true);
-        expect(nomad.exists()).toBe(true);
-        expect(compose.exists()).toBe(true);
-        expect(relay.classes().join(" ")).not.toContain("hidden");
-        expect(telephone.classes().join(" ")).not.toContain("hidden");
-        expect(relay.attributes("title")).toBe("app.relay_chat");
-        expect(telephone.attributes("title")).toBe("app.audio_calls");
-        expect(nomad.attributes("title")).toBe("app.nomad_network");
-
-        await relay.trigger("click");
-        expect(routerPush).toHaveBeenCalledWith({ name: "relay-chat" });
-        await telephone.trigger("click");
-        expect(routerPush).toHaveBeenCalledWith({ name: "call" });
-        await nomad.trigger("click");
-        expect(routerPush).toHaveBeenCalledWith({ name: "nomadnetwork" });
-    });
-
-    it("App header omits relay chat when RRC is disabled", async () => {
+    it("App hides Rooms when RRC is disabled", async () => {
         useConfigStore().config.rrc_enabled = false;
         try {
             const wrapper = mountTracked(App, {
@@ -700,8 +657,8 @@ describe("Conditional Rendering", () => {
                 },
             });
 
-            expect(wrapper.find('[data-testid="header-nav-relay-chat"]').exists()).toBe(false);
-            expect(wrapper.find('[data-testid="header-nav-call"]').exists()).toBe(true);
+            expect(wrapper.find('[data-testid="columba-nav"]').text()).not.toContain("Rooms");
+            expect(wrapper.find('[data-testid="columba-nav"]').text()).toContain("Contacts");
         } finally {
             delete useConfigStore().config.rrc_enabled;
         }
@@ -738,7 +695,7 @@ describe("Conditional Rendering", () => {
 
         resetTopNavItemIds();
         await wrapper.vm.$nextTick();
-        expect(wrapper.find('[data-testid="header-nav-nomadnetwork"]').exists()).toBe(true);
+        expect(wrapper.find('[data-testid="header-nav-sync-messages"]').exists()).toBe(true);
     });
 });
 

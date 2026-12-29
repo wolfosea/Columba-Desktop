@@ -178,7 +178,7 @@ func extractAndSwap(installDir, stagedPath, arch string) error {
 		return fmt.Errorf("extract_failed: %s", err.Error())
 	}
 	// Archives usually wrap the payload in a single root directory
-	// (e.g. meshchatx-desktop-portable/); unwrap exactly one such level.
+	// (e.g. columba-desktop-portable/); unwrap exactly one such level.
 	payload := staging
 	if entries, err := os.ReadDir(staging); err == nil {
 		if len(entries) == 1 && entries[0].IsDir() {

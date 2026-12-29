@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AppRun for the MeshChatX AppImage.
+# AppRun for the Columba Desktop AppImage.
 #
 # The bundled libwebkitgtk-6.0.so.4 has its helper-process directory
 # patched to the relative path "usr/lib/webkitgtk-6.0/" (see
@@ -100,4 +100,4 @@ if ! compgen -G '/dev/dri/renderD*' >/dev/null; then
     fi
 fi
 
-exec "$APPDIR/usr/bin/meshchatx-desktop" "$@"
+exec "$APPDIR/usr/bin/columba-desktop" "$@"

@@ -31,7 +31,7 @@ ManifestDPIAware true
 !insertmacro MUI_LANGUAGE "English"
 
 Name "${INFO_PRODUCTNAME}"
-OutFile "..\..\..\bin\ReticulumMeshChatX-v${INFO_PRODUCTVERSION}-win32-${ARCH}-installer.exe"
+OutFile "..\..\..\bin\ColumbaDesktop-v${INFO_PRODUCTVERSION}-win32-${ARCH}-installer.exe"
 !if "${WAILS_INSTALL_SCOPE}" == "user"
     InstallDir "$LOCALAPPDATA\Programs\${INFO_PRODUCTNAME}"
 !else
@@ -77,7 +77,7 @@ Section
 
     ; 4.12.0 and 4.12.1 extracted the backend into the install root. Clear
     ; that payload so it does not sit next to the real backend\ directory.
-    IfFileExists "$INSTDIR\ReticulumMeshChatX.exe" 0 +2
+    IfFileExists "$INSTDIR\ColumbaDesktop.exe" 0 +2
     Call CleanStrandedBackend
 
     !insertmacro wails.files
@@ -91,11 +91,11 @@ Section
 
     ; URL scheme handlers: lxmf:// and rns://
     DeleteRegKey HKCR "lxmf"
-    WriteRegStr HKCR "lxmf" "" "URL:MeshChatX LXMF link"
+    WriteRegStr HKCR "lxmf" "" "URL:Columba Desktop LXMF link"
     WriteRegStr HKCR "lxmf" "URL Protocol" ""
     WriteRegStr HKCR "lxmf\shell\open\command" "" '"$INSTDIR\${PRODUCT_EXECUTABLE}" "%1"'
     DeleteRegKey HKCR "rns"
-    WriteRegStr HKCR "rns" "" "URL:MeshChatX RNS link"
+    WriteRegStr HKCR "rns" "" "URL:Columba Desktop RNS link"
     WriteRegStr HKCR "rns" "URL Protocol" ""
     WriteRegStr HKCR "rns\shell\open\command" "" '"$INSTDIR\${PRODUCT_EXECUTABLE}" "%1"'
 

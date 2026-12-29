@@ -5,7 +5,7 @@ import AuthPage from "../../meshchatx/src/frontend/components/auth/AuthPage.vue"
 const authI18n = {
     "auth.setup_title": "Initial Setup",
     "auth.login_title": "Authentication Required",
-    "auth.setup_subtitle": "Set an admin password to secure your MeshChatX instance",
+    "auth.setup_subtitle": "Set an admin password to secure your Columba Desktop instance",
     "auth.login_subtitle": "Please enter your password to continue",
     "auth.password_label": "Password",
     "auth.password_placeholder": "Enter password",

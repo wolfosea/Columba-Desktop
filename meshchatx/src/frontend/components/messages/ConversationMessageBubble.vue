@@ -20,7 +20,7 @@
                         ? 'shadow-xs'
                         : chatItem.is_outbound
                           ? cv.outboundBubbleSurfaceClass(chatItem)
-                          : 'bg-sem-surface text-sem-fg border border-sem-border shadow-xs',
+                          : 'bg-sem-bubble-inbound text-sem-fg',
             ]"
             :style="cv.bubbleStyles(chatItem)"
             @click="cv.onChatItemClick(chatItem)"

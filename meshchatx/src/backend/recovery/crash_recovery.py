@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Crash recovery and adaptive diagnostics for MeshChatX.
+"""Crash recovery and adaptive diagnostics for Columba Desktop.
 
 Uses entropy, KL-divergence, and Bayesian weight learning. Crash history is
 persisted. Priors refine over time (conjugate Beta-Binomial model).
@@ -761,7 +761,7 @@ class CrashRecovery(CrashRecoveryAnalysisMixin):
             )
 
         out.write(
-            "  *. If the issue persists, report it to Ivan over another LXMF client: f489752fbef161c64d65e385a4e9fc74\n",
+            "  *. If the issue persists, report it at https://github.com/wolfosea/MeshChatX/issues\n",
         )
         out.write("=" * 70 + "\n\n")
         out.flush()

@@ -61,7 +61,7 @@ function circleRadiusFromSimpleSize(markerSize) {
 }
 
 /**
- * Build an OpenLayers Style from MeshChatX / simplestyle-ish feature properties.
+ * Build an OpenLayers Style from Columba Desktop / simplestyle-ish feature properties.
  * Used when the feature has no per-feature style (e.g. GeoJSON import).
  * @param {import("ol/Feature").default} feature
  * @returns {import("ol/style/Style").default|null}

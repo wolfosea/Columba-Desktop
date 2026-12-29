@@ -80,7 +80,7 @@ _rns_bridge_logger = logging.getLogger("meshchatx.rns")
 
 
 def _rns_log_to_python_logging(logstring: str) -> None:
-    """Forward already-formatted RNS log lines into the MeshChatX logger."""
+    """Forward already-formatted RNS log lines into the Columba Desktop logger."""
     try:
         _rns_bridge_logger.info("%s", logstring)
     except Exception:
@@ -201,7 +201,7 @@ def _create_reticulum_instance(
     On failure, progressively disables risky interfaces (I2P, unsupported RNode,
     AutoInterface, etc.) and retries so Android/desktop can recover without
     wiping app data or the whole .reticulum tree. RNS.panic is contained
-    so it cannot os._exit the MeshChatX process.
+    so it cannot os._exit the Columba Desktop process.
     """
     kwargs = {}
     if loglevel is not None:

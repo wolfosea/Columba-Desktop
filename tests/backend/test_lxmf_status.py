@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: 0BSD
 """Reference tests for LXMF state and method reporting.
 
-Guarantee: MeshChatX API state and method strings match LXMF.LXMessage
+Guarantee: Columba Desktop API state and method strings match LXMF.LXMessage
 constants. Propagation is a delivery method, never a lifecycle state.
 """
 
@@ -19,7 +19,7 @@ from meshchatx.src.backend.lxmf_utils import (
     convert_lxmf_state_to_string,
 )
 
-# Independent contract: derived from LXMF constant names, not from MeshChatX
+# Independent contract: derived from LXMF constant names, not from Columba Desktop
 # if/elif branches. If LXMF adds a state, this table must be updated deliberately.
 LXMF_STATE_ORACLE = {
     LXMF.LXMessage.GENERATING: "generating",

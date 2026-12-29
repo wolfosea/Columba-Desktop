@@ -5,7 +5,7 @@
 Spins up a TCPServerInterface peer and a TCPClientInterface peer on
 127.0.0.1, announces lxmf.delivery, finds a path, and delivers real
 LXMF messages across the link. Parent process can feed received
-payloads into MeshChatX on_lxmf_delivery for store/reject references.
+payloads into Columba Desktop on_lxmf_delivery for store/reject references.
 
 Covers text, images, voice notes, file attachments, Sideband/bot
 commands, telemetry, icon appearance, and reactions.
@@ -343,7 +343,7 @@ def _write_pair(server_dir: Path, client_dir: Path, port: int) -> None:
     )
 
 
-# Same receiver as _BOB_SCRIPT, but the real MeshChatX inbound resource
+# Same receiver as _BOB_SCRIPT, but the real Columba Desktop inbound resource
 # policy is installed with lookups that always fail. The advertise-time
 # verdict must stay fail-open: a transient blocklist/contact error is a
 # live-caught REJECTED regression (issue-94 class) if it rejects here.

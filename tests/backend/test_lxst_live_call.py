@@ -2,7 +2,7 @@
 """Live two-peer LXST call over local TCP interfaces.
 
 Two isolated Reticulum subprocesses connect over a loopback TCP server/client
-interface pair. The callee runs the headless MeshChatX audio stack
+interface pair. The callee runs the headless Columba Desktop audio stack
 (HostlessAudioSource/HostlessAudioSink via install_hostless_lxst_audio), answers
 an incoming call, plays a timed Opus greeting into the transmit mixer, and
 records caller audio through a Tee fan-out into OpusFileSink on the real

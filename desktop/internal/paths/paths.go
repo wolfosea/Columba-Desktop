@@ -145,7 +145,7 @@ func ResolvePortableStorageRoots(argv []string, env map[string]string, homeDir s
 
 	if isWindows && portableExecutableDir != "" {
 		if storageDir == "" {
-			storageDir = filepath.Join(portableExecutableDir, ".reticulum-meshchatx")
+			storageDir = filepath.Join(portableExecutableDir, ".columba-desktop")
 		}
 		if reticulumConfigDir == "" {
 			reticulumConfigDir = filepath.Join(portableExecutableDir, ".reticulum")
@@ -153,7 +153,7 @@ func ResolvePortableStorageRoots(argv []string, env map[string]string, homeDir s
 	}
 
 	if storageDir == "" {
-		storageDir = filepath.Join(homeDir, ".reticulum-meshchatx")
+		storageDir = filepath.Join(homeDir, ".columba-desktop")
 	}
 	if reticulumConfigDir == "" {
 		reticulumConfigDir = filepath.Join(homeDir, ".reticulum")
@@ -260,10 +260,10 @@ func PlatformFolder() string {
 	}
 }
 
-// FindBackendExecutable locates ReticulumMeshChatX next to candidate roots.
+// FindBackendExecutable locates ColumbaDesktop next to candidate roots.
 // devRepoRoot may be empty; when set it enables <repo>/build/exe lookups.
 func FindBackendExecutable(exePath, resourcesPath, devRepoRoot string) (string, []string) {
-	exeName := "ReticulumMeshChatX"
+	exeName := "ColumbaDesktop"
 	if runtime.GOOS == "windows" {
 		exeName += ".exe"
 	}
@@ -286,7 +286,7 @@ func FindBackendExecutable(exePath, resourcesPath, devRepoRoot string) (string, 
 	}
 	if selfDir != "" {
 		add(filepath.Join(selfDir, "backend", exeName))
-		add(filepath.Join(selfDir, "..", "lib", "reticulum-meshchatx", "backend", exeName))
+		add(filepath.Join(selfDir, "..", "lib", "columba-desktop", "backend", exeName))
 	}
 	if resourcesPath != "" {
 		add(filepath.Join(resourcesPath, "backend", exeName))

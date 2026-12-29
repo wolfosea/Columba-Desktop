@@ -7,10 +7,10 @@ includes:
     linux: ./build/linux/Taskfile.yml
 
 vars:
-    APP_NAME: "meshchatx-desktop"
+    APP_NAME: "columba-desktop"
     BIN_DIR: "bin"
     # Backend bundle root produced by `task build-backend` at the repo root
-    # (build/exe/<platform>-<arch>/ReticulumMeshChatX[.exe]).
+    # (build/exe/<platform>-<arch>/ColumbaDesktop[.exe]).
     BACKEND_SRC: "../build/exe"
 
 tasks:
@@ -62,7 +62,7 @@ tasks:
         cmds:
             - |
                 set -e
-                SRC="{{.BACKEND_SRC}}/{{.PLATFORM_FOLDER}}-{{.ARCH_SEG}}/ReticulumMeshChatX"
+                SRC="{{.BACKEND_SRC}}/{{.PLATFORM_FOLDER}}-{{.ARCH_SEG}}/ColumbaDesktop"
                 [ "{{OS}}" = "windows" ] && SRC="${SRC}.exe"
                 mkdir -p bin/backend
                 if [ -f "$SRC" ]; then

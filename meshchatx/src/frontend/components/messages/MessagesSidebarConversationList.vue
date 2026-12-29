@@ -98,10 +98,10 @@
                                 isRightSidebar,
                             ]"
                             :class="[
-                                'flex cursor-pointer px-2 py-2 relative group conversation-item',
+                                'flex cursor-pointer px-3 py-2.5 relative group conversation-item columba-row',
                                 selectionEdgeBorderClass,
                                 conversation.destination_hash === selectedDestinationHash
-                                    ? 'bg-sem-accent/10 border-sem-accent'
+                                    ? 'bg-sem-primary-container border-transparent'
                                     : 'bg-sem-surface border-transparent hover:bg-sem-surface-muted/80',
                                 selectedHashes.has(conversation.destination_hash) ? 'bg-sem-surface-muted/80' : '',
                             ]"
@@ -226,10 +226,10 @@
                             isRightSidebar,
                         ]"
                         :class="[
-                            'flex cursor-pointer px-2 py-2 relative group conversation-item',
+                            'flex cursor-pointer px-3 py-2.5 relative group conversation-item columba-row',
                             selectionEdgeBorderClass,
                             conversation.destination_hash === selectedDestinationHash
-                                ? 'bg-sem-accent/10 border-sem-accent'
+                                ? 'bg-sem-primary-container border-transparent'
                                 : 'bg-sem-surface border-transparent hover:bg-sem-surface-muted/80',
                             selectedHashes.has(conversation.destination_hash) ? 'bg-sem-surface-muted/80' : '',
                         ]"

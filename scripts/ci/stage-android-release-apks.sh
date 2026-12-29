@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: 0BSD
 # Copy signed Android APKs into DEST, renaming
-# ReticulumMeshChatX-vVERSION-android-universal-signed.apk
-# to ReticulumMeshChatX-vVERSION-android-universal.apk for GitHub release assets.
+# ColumbaDesktop-vVERSION-android-universal-signed.apk
+# to ColumbaDesktop-vVERSION-android-universal.apk for GitHub release assets.
 set -euo pipefail
 
 SRC="${1:-android/app/build/outputs/apk/release}"
@@ -32,8 +32,8 @@ for src in "${signed[@]}"; do
         echo "Could not strip -signed suffix from ${base}" >&2
         exit 1
     fi
-    if [[ ! "${dest_name}" =~ ^ReticulumMeshChatX-v.+-android-(universal|arm64-v8a|armeabi-v7a|x86_64)\.apk$ ]]; then
-        echo "Release APK name ${dest_name} does not match ReticulumMeshChatX-v*-android-universal.apk" >&2
+    if [[ ! "${dest_name}" =~ ^ColumbaDesktop-v.+-android-(universal|arm64-v8a|armeabi-v7a|x86_64)\.apk$ ]]; then
+        echo "Release APK name ${dest_name} does not match ColumbaDesktop-v*-android-universal.apk" >&2
         exit 1
     fi
     cp -v "${src}" "${DEST}/${dest_name}"

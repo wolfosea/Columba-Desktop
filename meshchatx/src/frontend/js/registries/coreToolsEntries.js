@@ -22,6 +22,33 @@
 /** @type {ToolEntry[]} */
 export const CORE_TOOLS_ENTRIES = [
     {
+        name: "interfaces",
+        route: { name: "interfaces" },
+        icon: "router",
+        iconBg: "tool-card__icon bg-sem-primary-container text-sem-on-primary-container",
+        titleKey: "interfaces.title",
+        descriptionKey: "interfaces.description",
+        group: "network",
+    },
+    {
+        name: "network-visualiser",
+        route: { name: "network-visualiser" },
+        icon: "hub",
+        iconBg: "tool-card__icon bg-sem-primary-container text-sem-on-primary-container",
+        titleKey: "visualiser.title",
+        descriptionKey: "visualiser.description",
+        group: "network",
+    },
+    {
+        name: "archives",
+        route: { name: "archives" },
+        icon: "archive",
+        iconBg: "tool-card__icon bg-sem-primary-container text-sem-on-primary-container",
+        titleKey: "archives.title",
+        descriptionKey: "archives.description",
+        group: "network",
+    },
+    {
         name: "ping",
         route: { name: "ping" },
         icon: "radar",

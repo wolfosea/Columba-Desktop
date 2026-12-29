@@ -67,7 +67,7 @@ export function formatFatalErrorReport(record) {
         return "";
     }
     const lines = [
-        "MeshChatX error report",
+        "Columba Desktop error report",
         `Kind: ${record.kind}`,
         `Time: ${new Date(record.timestamp).toISOString()}`,
     ];

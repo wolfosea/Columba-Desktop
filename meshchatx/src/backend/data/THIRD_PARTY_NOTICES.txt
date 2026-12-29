@@ -1,4 +1,4 @@
-Reticulum MeshChatX - Third-party notices
+Columba Desktop - Third-party notices
 Generated at: 2026-12-26T12:49:53.959065Z
 Frontend source: node_modules
 
@@ -109,7 +109,7 @@ pyOpenSSL 26.5.1
 pyserial 3.5
   License: BSD
   Author: Chris Liechti
-reticulum-meshchatx 5.0.0
+reticulum-meshchatx 0.1.0
   License: 0BSD AND MIT
   Author: Quad4
 rns 1.6.2
