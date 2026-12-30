@@ -9,7 +9,7 @@ info:
   description: "A simple mesh network communications app powered by the Reticulum Network Stack"
   copyright: "(c) 2024 Liam Cottle, 2025-2026 Quad4, 2026 Columba Desktop contributors"
   comments: "Mesh networking chat client"
-  version: "0.1.0"
+  version: "0.1.1"
 
 dev_mode:
   root_path: .

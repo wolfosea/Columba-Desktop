@@ -5,7 +5,7 @@
 <p align="center"><b>Private chats, rooms and pages over Reticulum, on Windows and Linux.</b><br>
 No phone number, no central server. Works over the internet, Wi-Fi or LoRa radio.</p>
 
-<p align="center"><a href="https://github.com/wolfosea/MeshChatX/releases/latest"><b>Download the latest release</b></a></p>
+<p align="center"><a href="https://github.com/wolfosea/Columba-Desktop/releases/latest"><b>Download the latest release</b></a></p>
 
 ![A chat in Columba Desktop](screenshots/columba/chats.webp)
 
@@ -19,13 +19,13 @@ an unofficial fork of [MeshChatX](https://github.com/Quad4-Software/MeshChatX) w
 
 | Your computer | File |
 |---|---|
-| Windows, 64-bit | [Installer (.exe)](https://github.com/wolfosea/MeshChatX/releases/download/v0.1.0/ColumbaDesktop-0.1.0-windows-installer.exe) |
-| Windows, no install | [Portable (.zip)](https://github.com/wolfosea/MeshChatX/releases/download/v0.1.0/ColumbaDesktop-0.1.0-windows-portable.zip) |
-| Ubuntu or Debian, 64-bit | [Package (.deb)](https://github.com/wolfosea/MeshChatX/releases/download/v0.1.0/ColumbaDesktop-0.1.0-linux-amd64.deb) |
-| Other Linux, 64-bit | [AppImage](https://github.com/wolfosea/MeshChatX/releases/download/v0.1.0/ColumbaDesktop-0.1.0-linux-x86_64.AppImage) |
+| Windows, 64-bit | [Installer (.exe)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.0/ColumbaDesktop-0.1.0-windows-installer.exe) |
+| Windows, no install | [Portable (.zip)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.0/ColumbaDesktop-0.1.0-windows-portable.zip) |
+| Linux, 64-bit | [AppImage](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.0/ColumbaDesktop-0.1.0-linux-x86_64.AppImage) |
 
-[All releases and checksums](https://github.com/wolfosea/MeshChatX/releases). The Linux files are built on
-Ubuntu 24.04, so older systems may not run them.
+[All releases and checksums](https://github.com/wolfosea/Columba-Desktop/releases). The Linux file is built on
+Ubuntu 24.04, so older systems may not run it. Skip the `.deb` in 0.1.0: it is missing part of the app and
+will not run. It is fixed in the next release.
 
 ## Get started
 
@@ -63,13 +63,13 @@ Ubuntu 24.04, so older systems may not run them.
 ## Known limits
 
 - **No group chats or team roles yet.** They are the next step. For now this works for one to one chats, Rooms, Nomad Net pages, the map and calls.
-- Not tried yet: the installed apps on real computers, radios, real calls, public Rooms hubs, and messaging with the Columba Teams phone app.
+- Not tried yet: Windows, real computers, radios, real calls, public Rooms hubs, and messaging with the Columba Teams phone app.
 - The installers are not signed, so Windows may warn you before running them.
 - The guides inside the app are MeshChatX's and still use its name.
 
 Rooms are not end to end encrypted: whoever runs the hub can read them.
 
-[Report a problem](https://github.com/wolfosea/MeshChatX/issues)
+[Report a problem](https://github.com/wolfosea/Columba-Desktop/issues)
 
 ## Side by side with MeshChatX
 
@@ -81,8 +81,8 @@ MeshChatX without sharing identities or messages.
 Needs Python 3.11 or newer, Node 24, pnpm, uv, TinyGo 0.45 and the codec2 library.
 
 ```bash
-git clone -b columba-desktop https://github.com/wolfosea/MeshChatX.git
-cd MeshChatX
+git clone -b columba-desktop https://github.com/wolfosea/Columba-Desktop.git
+cd Columba-Desktop
 pnpm install --frozen-lockfile
 uv sync --group dev
 pnpm run build-frontend

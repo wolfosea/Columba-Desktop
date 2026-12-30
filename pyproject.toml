@@ -1,6 +1,6 @@
 [project]
 name = "reticulum-meshchatx"
-version = "0.1.0"
+version = "0.1.1"
 description = "A simple mesh network communications app powered by the Reticulum Network Stack"
 authors = [
   {name = "Quad4"}
@@ -54,7 +54,7 @@ lxmfy = "lxmfy.cli:main"
 rns-filesync = "rns_filesync.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/wolfosea/MeshChatX"
+Homepage = "https://github.com/wolfosea/Columba-Desktop"
 
 [tool.uv]
 constraint-dependencies = [

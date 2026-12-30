@@ -525,7 +525,7 @@ def test_disclosure_lists_mirrors_and_signers():
     d2 = T.disclosure_for(s2, "beta")
     # Only this project's releases: MeshChatX's would replace the app.
     assert d2["mirrors"] == [
-        {"name": "github", "url": "https://github.com/wolfosea/MeshChatX"}
+        {"name": "github", "url": "https://github.com/wolfosea/Columba-Desktop"}
     ]
     assert d2["channel"] == "beta"
 

@@ -235,7 +235,7 @@ def default_mirrors() -> list[dict]:
         {
             "name": "github",
             "kind": "github",
-            "base": "https://github.com/wolfosea/MeshChatX",
+            "base": "https://github.com/wolfosea/Columba-Desktop",
         },
     ]
 

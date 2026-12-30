@@ -4,7 +4,7 @@
 
 If you believe you have found a **security vulnerability** in Columba Desktop, please report it privately so it can be fixed before wider disclosure.
 
-Use **Report a vulnerability** on the [Security tab](https://github.com/wolfosea/MeshChatX/security).
+Use **Report a vulnerability** on the [Security tab](https://github.com/wolfosea/Columba-Desktop/security).
 
 Include enough detail to reproduce or understand the issue (what version or build you used, what you expected, what happened). Do not open a public issue for unfixed vulnerabilities.
 

@@ -5,13 +5,13 @@
 name: "columba-desktop"
 arch: ${GOARCH}
 platform: "linux"
-version: "0.1.0"
+version: "0.1.1"
 section: "default"
 priority: "extra"
 maintainer: "Columba Desktop contributors <wolfosea@users.noreply.github.com>"
 description: "A simple mesh network communications app powered by the Reticulum Network Stack"
 vendor: "Columba Desktop contributors"
-homepage: "https://github.com/wolfosea/MeshChatX"
+homepage: "https://github.com/wolfosea/Columba-Desktop"
 license: "0BSD AND MIT AND MPL-2.0"
 release: "1"
 
@@ -25,7 +25,7 @@ contents:
   # Frozen Python backend resolved via <exe>/../lib/columba-desktop/backend
   - src: "./bin/backend"
     dst: "/usr/local/lib/columba-desktop/backend"
-    packager: "tree"
+    type: "tree"
 
 depends:
   - libgtk-4-1

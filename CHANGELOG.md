@@ -1,3 +1,14 @@
+## [0.1.1] - 2026-12-30
+
+### Fixed
+
+- The Ubuntu and Debian package was missing most of the app and could not start.
+- The Linux menu entry is called Columba Desktop.
+
+### Changed
+
+- Links follow the project's new address, github.com/wolfosea/Columba-Desktop.
+
 ## [0.1.0] - 2026-12-30
 
 First build of Columba Desktop, an unofficial fork of MeshChatX that looks and works like Columba Teams on Android. MeshChatX's own history follows below.

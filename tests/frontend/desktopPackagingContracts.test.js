@@ -19,15 +19,18 @@ describe("desktop packaging contracts", () => {
     it("linux nfpm packages the binary, icon, desktop file and backend", () => {
         const nfpm = read("build/linux/nfpm/nfpm.yaml");
         expect(nfpm).toContain("./bin/columba-desktop");
-        expect(nfpm).toContain("./bin/backend");
+        // "packager: tree" is accepted but skips the folder, leaving an app that cannot start.
+        expect(nfpm).toMatch(/src: "\.\/bin\/backend"\n\s+dst: [^\n]+\n\s+type: "tree"/);
         expect(nfpm).toContain("libgtk-4-1");
         expect(nfpm).toContain("libwebkitgtk-6.0-4");
         const task = read("build/linux/Taskfile.yml");
         expect(task).toContain("create:appimage");
         expect(task).toContain("create:deb");
         expect(task).toContain("create:zip");
-        expect(task).toContain("x-scheme-handler/lxmf");
-        expect(task).toContain("x-scheme-handler/rns");
+        const entry = read("build/linux/columba-desktop.desktop");
+        expect(entry).toContain("Name=Columba Desktop");
+        expect(entry).toContain("x-scheme-handler/lxmf");
+        expect(entry).toContain("x-scheme-handler/rns");
     });
 
     it("windows nsis registers lxmf/rns protocol handlers", () => {
