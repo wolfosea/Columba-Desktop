@@ -1,35 +1,18 @@
 #!/usr/bin/env bash
-# Build a Flatpak of the Wails desktop shell + frozen backend.
+# SPDX-License-Identifier: 0BSD
+# Pack the app from a built .deb into a single-file Flatpak under dist/.
+# Usage: github-build-linux-flatpak.sh <package.deb>
 #
-# Expects meshchatx/public/ to already contain a prebuilt frontend bundle
-# (downloaded from the reusable Frontend build workflow), so this script only
-# rebuilds the cx_Freeze backend before invoking flatpak-builder.
-#
-# Required system packages (installed by the workflow):
-#   - flatpak, flatpak-builder, elfutils (for eu-strip)
-#   - org.gnome.Platform/Sdk//49
-# A Flatpak manifest covering the Go shell + backend must exist under
-# packaging/flatpak/ (manifest.json); packaging files live there.
+# Taking the files from the .deb means both packages hold the same tested build.
+# Needs flatpak, flatpak-builder, dpkg-deb and ImageMagick.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+deb="$(realpath "${1:?usage: $0 <package.deb>}")"
 cd "$ROOT"
 
-if [[ ! -f "meshchatx/public/index.html" ]]; then
-    echo "meshchatx/public/index.html is missing; download the prebuilt frontend artifact first." >&2
-    exit 1
-fi
-
-export PLATFORM=linux
-export MESHCHATX_FRONTEND_PREBUILT=1
-
-if [[ -n "${FLATPAK_BRANCH:-}" ]]; then
-    branch="${FLATPAK_BRANCH}"
-elif [[ -n "${GITHUB_REF_NAME:-}" ]]; then
-    branch="$(python3 "${ROOT}/scripts/ci/github_flatpak_channel.py" "${GITHUB_REF_NAME}")"
-else
-    branch="stable"
-fi
+id=io.github.wolfosea.columba_desktop
+branch="${FLATPAK_BRANCH:-stable}"
 case "$branch" in
     testing | beta | stable) ;;
     *)
@@ -37,29 +20,19 @@ case "$branch" in
         exit 1
         ;;
 esac
-echo "Building Flatpak with branch=${branch}"
+
+payload=build/flatpak-payload
+unpacked="$(mktemp -d)"
+trap 'rm -rf "$unpacked"' EXIT
+dpkg-deb -x "$deb" "$unpacked"
+rm -rf "$payload"
+mkdir -p "$payload/bin" "$payload/share" dist
+cp "$unpacked/usr/local/bin/columba-desktop" "$payload/bin/"
+cp -a "$unpacked/usr/local/lib/columba-desktop/backend" "$payload/backend"
+cp packaging/flatpak/$id.desktop packaging/flatpak/$id.metainfo.xml "$payload/share/"
+convert logo/logo.png -resize 512x512 "$payload/share/$id.png"
 
 bash scripts/ensure-flatpak-flathub-remote.sh
-
-pnpm run version:sync
-pnpm run build-backend
-
-# Build the Wails shell on the host (GTK4/WebKitGTK dev packages are
-# installed by the workflow); the flatpak manifest installs the
-# prebuilt binary and frozen backend.
-. scripts/ci/setup-wails3.sh
-( cd desktop && task linux:build PRODUCTION=true )
-
-manifest="packaging/flatpak/manifest.json"
-if [[ ! -f "$manifest" ]]; then
-    echo "packaging/flatpak/manifest.json is missing; the Wails flatpak manifest has not been authored yet." >&2
-    exit 1
-fi
-
-# The OSTree branch is part of the exported ref and of the ref-binding in
-# each commit. Leaving it unset makes flatpak-builder export master, which
-# the publish step rejects for testing, beta and stable channels.
-flatpak-builder --repo=repo --force-clean --default-branch="${branch}" build-dir "$manifest"
-flatpak build-bundle repo "reticulum-meshchatx-${branch}.flatpak" io.github.wolfosea.columba_desktop "${branch}"
-mkdir -p dist
-mv -f "reticulum-meshchatx-${branch}.flatpak" dist/
+flatpak-builder --user --install-deps-from=flathub --repo=repo --force-clean --default-branch="${branch}" build-dir packaging/flatpak/manifest.json
+flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo repo dist/columba-desktop.flatpak "$id" "${branch}"
+ls -l dist/columba-desktop.flatpak

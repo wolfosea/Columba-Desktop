@@ -3,16 +3,17 @@
 <component type="desktop-application">
     <id>io.github.wolfosea.columba_desktop</id>
     <metadata_license>0BSD</metadata_license>
-    <project_license>0BSD AND MIT</project_license>
+    <project_license>0BSD AND MIT AND MPL-2.0</project_license>
     <name>Columba Desktop</name>
-    <summary>Mesh networking chat client</summary>
+    <summary>Private chats, rooms and pages over Reticulum</summary>
     <description>
-        <p>Columba Desktop is a local-first mesh communications app built on the Reticulum Network Stack. It supports LXMF messaging, LXST voice calls, RRC relay chat, NomadNet page browsing, map overlays, and plugins.</p>
+        <p>Columba Desktop is a private messenger for the Reticulum network. It has encrypted chats, voice calls, chat rooms, Nomad Net pages and an offline map, and works over the internet, Wi-Fi or LoRa radio with no central server.</p>
+        <p>It is an unofficial fork of MeshChatX with the look and menus of Columba.</p>
     </description>
     <launchable type="desktop-id">io.github.wolfosea.columba_desktop.desktop</launchable>
     <icon type="stock">io.github.wolfosea.columba_desktop</icon>
-    <developer id="com.quad4">
-        <name>Quad4</name>
+    <developer id="io.github.wolfosea">
+        <name>Columba Desktop contributors</name>
     </developer>
     <categories>
         <category>Network</category>
@@ -20,17 +21,14 @@
         <category>Chat</category>
     </categories>
     <url type="homepage">https://github.com/wolfosea/Columba-Desktop</url>
-    <url type="bugtracker">https://github.com/Quad4-Software/MeshChatX/issues</url>
-    <url type="help">https://github.com/Quad4-Software/MeshChatX/discussions</url>
-    <url type="vcs-browser">https://github.com/Quad4-Software/MeshChatX</url>
+    <url type="bugtracker">https://github.com/wolfosea/Columba-Desktop/issues</url>
+    <url type="vcs-browser">https://github.com/wolfosea/Columba-Desktop</url>
     <content_rating type="oars-1.1">
         <content_attribute id="social-chat">intense</content_attribute>
         <content_attribute id="social-audio">intense</content_attribute>
     </content_rating>
     <releases>
-        <release version="4.12.2" date="2026-11-27"/>
-        <release version="4.12.1" date="2026-11-27"/>
-        <release version="4.12.0" date="2026-11-21"/>
-        <release version="4.8.6" date="2026-09-06"/>
+        <release version="0.1.1" date="2026-12-31"/>
+        <release version="0.1.0" date="2026-12-30"/>
     </releases>
 </component>

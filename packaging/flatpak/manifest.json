@@ -1,94 +1,43 @@
 {
-  "app-id": "io.github.wolfosea.columba_desktop",
-  "runtime": "org.gnome.Platform",
-  "runtime-version": "49",
-  "sdk": "org.gnome.Sdk",
-  "command": "columba-desktop",
-  "finish-args": [
-    "--share=ipc",
-    "--share=network",
-    "--socket=wayland",
-    "--socket=fallback-x11",
-    "--socket=pulseaudio",
-    "--device=dri",
-    "--device=all",
-    "--allow=bluetooth",
-    "--talk-name=org.freedesktop.Notifications",
-    "--talk-name=org.kde.StatusNotifierWatcher",
-    "--talk-name=org.freedesktop.login1",
-    "--talk-name=org.freedesktop.portal.Desktop",
-    "--filesystem=xdg-download/MeshChatX:create",
-    "--persist=.columba-desktop",
-    "--persist=.reticulum",
-    "--env=TMPDIR=/var/tmp",
-    "--env=XDG_DATA_HOME=/var/data",
-    "--env=WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=0"
-  ],
-  "modules": [
-    {
-      "name": "meshchatx-app",
-      "buildsystem": "simple",
-      "builddir": true,
-      "build-commands": [
-        "set -e",
-        "install -Dm755 payload/bin/columba-desktop /app/bin/columba-desktop",
-        "mkdir -p /app/lib/columba-desktop",
-        "cp -a payload/backend /app/lib/columba-desktop/backend",
-        "install -Dm644 payload/share/io.github.wolfosea.columba_desktop.desktop /app/share/applications/io.github.wolfosea.columba_desktop.desktop",
-        "install -Dm644 payload/share/io.github.wolfosea.columba_desktop.metainfo.xml /app/share/metainfo/io.github.wolfosea.columba_desktop.metainfo.xml",
-        "install -Dm644 payload/share/io.github.wolfosea.columba_desktop.png /app/share/icons/hicolor/512x512/apps/io.github.wolfosea.columba_desktop.png"
-      ],
-      "sources": [
+    "app-id": "io.github.wolfosea.columba_desktop",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "50",
+    "sdk": "org.gnome.Sdk",
+    "command": "columba-desktop",
+    "finish-args": [
+        "--share=ipc",
+        "--share=network",
+        "--socket=wayland",
+        "--socket=fallback-x11",
+        "--socket=pulseaudio",
+        "--device=all",
+        "--allow=bluetooth",
+        "--system-talk-name=org.bluez",
+        "--system-talk-name=org.freedesktop.login1",
+        "--talk-name=org.freedesktop.Notifications",
+        "--talk-name=org.kde.StatusNotifierWatcher",
+        "--filesystem=xdg-download/Columba Desktop:create",
+        "--persist=.columba-desktop",
+        "--persist=.reticulum",
+        "--env=TMPDIR=/var/tmp"
+    ],
+    "build-options": {
+        "strip": false,
+        "no-debuginfo": true
+    },
+    "modules": [
         {
-          "type": "file",
-          "path": "../../desktop/bin/columba-desktop",
-          "dest": "payload/bin"
-        },
-        {
-          "type": "dir",
-          "path": "../../build/exe/linux-x64",
-          "dest": "payload/backend"
-        },
-        {
-          "type": "file",
-          "path": "io.github.wolfosea.columba_desktop.desktop",
-          "dest": "payload/share"
-        },
-        {
-          "type": "file",
-          "path": "io.github.wolfosea.columba_desktop.metainfo.xml",
-          "dest": "payload/share"
-        },
-        {
-          "type": "file",
-          "path": "io.github.wolfosea.columba_desktop.png",
-          "dest": "payload/share"
+            "name": "columba-desktop",
+            "buildsystem": "simple",
+            "build-commands": [
+                "install -Dm755 bin/columba-desktop /app/bin/columba-desktop",
+                "mkdir -p /app/lib/columba-desktop",
+                "cp -a backend /app/lib/columba-desktop/backend",
+                "install -Dm644 -t /app/share/applications share/io.github.wolfosea.columba_desktop.desktop",
+                "install -Dm644 -t /app/share/metainfo share/io.github.wolfosea.columba_desktop.metainfo.xml",
+                "install -Dm644 -t /app/share/icons/hicolor/512x512/apps share/io.github.wolfosea.columba_desktop.png"
+            ],
+            "sources": [{ "type": "dir", "path": "../../build/flatpak-payload" }]
         }
-      ]
-    }
-  ],
-  "build-options": {
-    "append-path": "/usr/bin",
-    "env": {}
-  },
-  "cleanup": [
-    "/include",
-    "/lib/pkgconfig",
-    "/share/pkgconfig",
-    "*.a"
-  ],
-  "desktop-file-name-suffix": "",
-  "finish-args-extra": [],
-  "add-extensions": {},
-  "cleanup-commands": [],
-  "run-commands": [],
-  "sdk-extensions": [],
-  "separate-locales": false,
-  "remove-static-libraries": true,
-  "remove-docs": true,
-  "remove-patents": true,
-  "remove-licenses": false,
-  "patches": [],
-  "post-install": [],
-  "sources": []
+    ]
 }

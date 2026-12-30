@@ -79,6 +79,40 @@ jobs:
                   if-no-files-found: error
                   retention-days: 14
 
+    flatpak:
+        name: Flatpak
+        needs: linux
+        runs-on: ubuntu-24.04
+        timeout-minutes: 45
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: columba-desktop-linux
+                  path: release-assets
+            - run: |
+                  sudo apt-get update -qq
+                  sudo apt-get install -y --no-install-recommends flatpak flatpak-builder elfutils appstream \
+                      xvfb dbus-x11 imagemagick xdg-desktop-portal-gtk
+            - run: bash scripts/ci/github-build-linux-flatpak.sh release-assets/*.deb
+            - run: bash scripts/ci/smoke-flatpak.sh dist/columba-desktop.flatpak flatpak-window.png
+            - if: always()
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: flatpak-test
+                  path: |
+                      flatpak-window.png
+                      flatpak-run.log
+                  retention-days: 14
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: columba-desktop-flatpak
+                  path: dist/columba-desktop.flatpak
+                  if-no-files-found: error
+                  retention-days: 14
+
     windows:
         name: Windows
         needs: frontend
@@ -122,7 +156,7 @@ jobs:
     release:
         name: Release
         if: startsWith(github.ref, 'refs/tags/v')
-        needs: [shell-tests, linux, windows]
+        needs: [shell-tests, linux, flatpak, windows]
         runs-on: ubuntu-24.04
         timeout-minutes: 20
         permissions:
@@ -133,7 +167,7 @@ jobs:
                   persist-credentials: false
             - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
               with:
-                  pattern: columba-desktop-{linux,windows}
+                  pattern: columba-desktop-{linux,flatpak,windows}
                   path: dl
             - name: Publish
               env:
@@ -153,6 +187,7 @@ jobs:
                   put '*win32*.zip' "ColumbaDesktop-$version-windows-portable.zip"
                   put '*.AppImage' "ColumbaDesktop-$version-linux-x86_64.AppImage"
                   put '*.deb' "ColumbaDesktop-$version-linux-amd64.deb"
+                  put '*.flatpak' "ColumbaDesktop-$version-linux-x86_64.flatpak"
                   (cd out && sha256sum * > SHA256SUMS.txt)
                   # The release is usually published on GitHub first, which makes the tag.
                   gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||

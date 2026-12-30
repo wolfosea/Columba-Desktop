@@ -2,8 +2,8 @@
 
 [Desktop Entry]
 Name=Columba Desktop
-Comment=A simple mesh network communications app powered by the Reticulum Network Stack
-Exec=columba-desktop
+Comment=Private chats, rooms and pages over Reticulum
+Exec=columba-desktop %u
 Icon=io.github.wolfosea.columba_desktop
 Terminal=false
 Type=Application
