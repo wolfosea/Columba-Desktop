@@ -1,6 +1,6 @@
 # Builds Columba Desktop for Linux and Windows on every push and attaches the
-# installers to the run. Pushing a tag such as v0.1.0 also publishes a release,
-# with notes from release/notes.md.
+# installers to the run. Publishing a release with a tag such as v0.1.0 adds the
+# installers to it, with notes from release/notes.md.
 name: Columba Desktop build
 
 on:
@@ -153,5 +153,9 @@ jobs:
                   put '*.AppImage' "ColumbaDesktop-$version-linux-x86_64.AppImage"
                   put '*.deb' "ColumbaDesktop-$version-linux-amd64.deb"
                   (cd out && sha256sum * > SHA256SUMS.txt)
-                  gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+                  # The release is usually published on GitHub first, which makes the tag.
+                  gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+                      gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --notes ""
+                  gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
+                  gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --latest \
                       --title "Columba Desktop $version" --notes-file release/notes.md
