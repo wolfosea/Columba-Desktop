@@ -1,10 +1,12 @@
-# Builds Columba Desktop for Linux and Windows on every push. Publishes nothing:
-# the installers are attached to the run for testers.
+# Builds Columba Desktop for Linux and Windows on every push and attaches the
+# installers to the run. Pushing a tag such as v0.1.0 also publishes a release,
+# with notes from release/notes.md.
 name: Columba Desktop build
 
 on:
     push:
         branches: [columba-desktop]
+        tags: ["v*"]
         paths-ignore: ["docs/**", "**/*.md"]
     workflow_dispatch:
 
@@ -115,3 +117,41 @@ jobs:
                       desktop/bin/*.zip
                   if-no-files-found: error
                   retention-days: 14
+
+    release:
+        name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        needs: [shell-tests, linux, windows]
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  pattern: columba-desktop-{linux,windows}
+                  path: dl
+            - name: Publish
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ github.ref_name }}
+              run: |
+                  set -euo pipefail
+                  version="$(python3 -c "import json;print(json.load(open('package.json'))['version'])")"
+                  test "$TAG" = "v$version"
+                  mkdir out
+                  put() { # pattern, published name
+                      mapfile -t found < <(find dl -type f -name "$1")
+                      test "${#found[@]}" -eq 1 || { echo "wanted one $1, found: ${found[*]}"; find dl -type f; exit 1; }
+                      cp "${found[0]}" "out/$2"
+                  }
+                  put '*installer.exe' "ColumbaDesktop-$version-windows-installer.exe"
+                  put '*win32*.zip' "ColumbaDesktop-$version-windows-portable.zip"
+                  put '*.AppImage' "ColumbaDesktop-$version-linux-x86_64.AppImage"
+                  put '*.deb' "ColumbaDesktop-$version-linux-amd64.deb"
+                  (cd out && sha256sum * > SHA256SUMS.txt)
+                  gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+                      --title "Columba Desktop $version" --notes-file release/notes.md

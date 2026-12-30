@@ -1,4 +1,4 @@
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-30
 
 First build of Columba Desktop, an unofficial fork of MeshChatX that looks and works like Columba Teams on Android. MeshChatX's own history follows below.
 

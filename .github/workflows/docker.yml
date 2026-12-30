@@ -37,9 +37,6 @@ on:
         workflows: ["CI"]
         types: [completed]
         branches: [master]
-    push:
-        tags:
-            - "*"
 
 permissions:
     contents: read
