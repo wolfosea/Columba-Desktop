@@ -15,23 +15,20 @@ an unofficial fork of [MeshChatX](https://github.com/Quad4-Software/MeshChatX) w
 
 > **Test build.** Please don't rely on it for safety yet.
 
-## Download 0.1.1
-
-> **Known fault in 0.1.1:** the app opens the first time, then shows no window after that. The fix, 0.1.2, is being
-> built. Until then, end `columba-desktop` in Task Manager (or restart), then delete `desktop-window-state.json` from
-> the `.columba-desktop` folder in your home folder before each start. Your identity and messages are not affected.
+## Download 0.1.2
 
 | Your computer | File |
 |---|---|
-| Windows, 64-bit | [Installer (.exe)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-windows-installer.exe) |
-| Windows, no install | [Portable (.zip)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-windows-portable.zip) |
-| Ubuntu or Debian, 64-bit | [Package (.deb)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-linux-amd64.deb) |
-| Any Linux with Flatpak, 64-bit | [Flatpak](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-linux-x86_64.flatpak) |
-| Other Linux, 64-bit | [AppImage](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-linux-x86_64.AppImage) |
+| Windows, 64-bit | [Installer (.exe)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.2/ColumbaDesktop-0.1.2-windows-installer.exe) |
+| Windows, no install | [Portable (.zip)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.2/ColumbaDesktop-0.1.2-windows-portable.zip) |
+| Ubuntu or Debian, 64-bit | [Package (.deb)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.2/ColumbaDesktop-0.1.2-linux-amd64.deb) |
+| Any Linux with Flatpak, 64-bit | [Flatpak](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.2/ColumbaDesktop-0.1.2-linux-x86_64.flatpak) |
+| Other Linux, 64-bit | [AppImage](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.2/ColumbaDesktop-0.1.2-linux-x86_64.AppImage) |
 
 [All releases and checksums](https://github.com/wolfosea/Columba-Desktop/releases). The Linux files are built on
 Ubuntu 24.04, so older systems may not run the `.deb` or AppImage. The Flatpak brings most of what it needs, and
-downloads the rest from Flathub the first time. If you had the `.deb` from 0.1.0, replace it: it could not start.
+downloads the rest from Flathub the first time. Please
+replace 0.1.0 or 0.1.1 if you have them: they stop opening after the first start.
 
 ## Get started
 
