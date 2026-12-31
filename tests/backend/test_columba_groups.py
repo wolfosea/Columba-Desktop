@@ -250,6 +250,23 @@ def test_only_members_who_joined_can_post(world, family):
         mum.groups.customise(family, "Mine", None)
 
 
+def test_members_own_icons_are_kept_and_odd_ones_ignored(world, family):
+    dad, mum, _kid = world.values()
+    envelope = wire.Envelope(wire.MESSAGE, family, 1, message_id="cd" * 16)
+    fields = {
+        wire.FIELD_CUSTOM_TYPE: wire.TYPE_GROUP,
+        wire.FIELD_CUSTOM_DATA: envelope.encode(),
+    }
+    for icon in ("tent", [1, b"", b""], ["<b>", b"abc", b"abc"]):
+        fields[LXMF.FIELD_ICON_APPEARANCE] = icon
+        mum._deliver(dad.hash, "x", fields, lambda _status: None)
+    dad.app.update_lxmf_user_icon.assert_not_called()
+    fields[LXMF.FIELD_ICON_APPEARANCE] = ["flower", b"\xff\xff\xff", b"\x8e\x45\x85"]
+    mum._deliver(dad.hash, "x", fields, lambda _status: None)
+    args = dad.app.update_lxmf_user_icon.call_args.args
+    assert args == (mum.hash, "flower", "#ffffff", "#8e4585")
+
+
 def test_invitation_from_a_stranger_is_ignored(world):
     dad, mum, _kid = world.values()
     mum.contacts.clear()

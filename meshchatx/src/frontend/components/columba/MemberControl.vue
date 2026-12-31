@@ -105,7 +105,7 @@
                     <input v-model="editor.name" class="input-field w-full" maxlength="40" />
                 </label>
                 <SettingField
-                    v-for="field in editor.type.fields"
+                    v-for="field in editor.fields"
                     :key="field.key"
                     v-model="editor.values[field.key]"
                     :field="field"
@@ -184,6 +184,8 @@ function openEditor(type, iface) {
     const start = Object.fromEntries(type.fields.map((f) => [f.key, iface ? (iface.v[f.key] ?? "") : f.default || ""]));
     editor.value = {
         type,
+        // A computer has no "Use on", for one. Choices it did not report are left out.
+        fields: type.fields.filter((f) => !iface || f.kind !== "choice" || f.key in iface.v),
         iface,
         start,
         name: old?.name || iface?.name || type.label,

@@ -42,7 +42,7 @@ KIND_NUMBERS = {name: number for number, name in KINDS.items()}
 RELAY_NONE, RELAY_SERVER, RELAY_PHONE, RELAY_HYBRID = "", "server", "phone", "hybrid"
 RELAY_MODES = [RELAY_NONE, RELAY_SERVER, RELAY_PHONE, RELAY_HYBRID]
 
-_ICON_NAME = re.compile(r"[a-z0-9-]{1,64}")
+ICON_NAME = re.compile(r"[a-z0-9-]{1,64}")
 _HEX = re.compile(r"[0-9a-f]*")
 
 
@@ -310,7 +310,7 @@ def _roster(data: bytes, signature: bytes) -> Envelope:
             if reader.array() != 3:
                 raise WireError("Not an icon")
             name = reader.text()
-            if not _ICON_NAME.fullmatch(name):
+            if not ICON_NAME.fullmatch(name):
                 raise WireError("Not an icon name")
             got[key] = Icon(
                 name,

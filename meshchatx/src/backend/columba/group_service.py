@@ -1104,7 +1104,24 @@ class GroupService:
             self._deliver(message, envelope, sender, group)
         else:
             return
+        self._keep_icon(sender, message.fields.get(LXMF.FIELD_ICON_APPEARANCE))
         self.changed(envelope.group_id)
+
+    def _keep_icon(self, sender: str, icon) -> None:
+        """Remember the picture a member chose for themselves."""
+        if not isinstance(icon, (list, tuple)) or len(icon) < 3:
+            return
+        name, *colours = icon[:3]
+        if isinstance(name, bytes):
+            name = name.decode("utf-8", errors="replace")
+        if (
+            isinstance(name, str)
+            and wire.ICON_NAME.fullmatch(name)
+            and all(isinstance(c, bytes) and len(c) == 3 for c in colours)
+        ):
+            self.app.update_lxmf_user_icon(
+                sender, name, *(f"#{c.hex()}" for c in colours), context=self.ctx
+            )
 
     def _is_someones_address(self, envelope: wire.Envelope, sender: str) -> bool:
         """An invitation that reuses an address would take over that person's chat."""
@@ -1442,7 +1459,7 @@ def _checked_icon(icon: dict) -> dict:
         str(icon.get(key) or "").lstrip("#").upper()
         for key in ("foreground", "background")
     ]
-    if not wire._ICON_NAME.fullmatch(name) or not all(
+    if not wire.ICON_NAME.fullmatch(name) or not all(
         wire.is_hex(colour.lower(), 6) for colour in colours
     ):
         raise GroupError("That icon can't be used")

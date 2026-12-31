@@ -1,10 +1,10 @@
 {
 	"fixed": {
-		"file_version": "0.1.2"
+		"file_version": "0.2.0"
 	},
 	"info": {
 		"0000": {
-			"ProductVersion": "0.1.2",
+			"ProductVersion": "0.2.0",
 			"CompanyName": "Columba Desktop contributors",
 			"FileDescription": "Columba Desktop",
 			"LegalCopyright": "(c) 2024 Liam Cottle, 2025-2026 Quad4, 2026 Columba Desktop contributors",

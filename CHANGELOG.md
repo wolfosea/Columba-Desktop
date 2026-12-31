@@ -1,3 +1,18 @@
+## [0.2.0] - 2026-12-31
+
+### Added
+
+- Group chats in the `columba.group/2` format, shared with Columba Teams 0.5.0 and later on Android.
+- Individual, Team admin and Team member, with the phone app's control centre and 0.6.0's copying of radio and server settings.
+
+### Fixed
+
+- With Block messages from strangers on, every incoming message failed after a restart, contacts' included. The setting asked for a stamp cost LXMF no longer accepts.
+
+### Changed
+
+- Group and team messages do not need a stamp, because they have stricter checks of their own.
+
 ## [0.1.2] - 2026-12-31
 
 ### Fixed
