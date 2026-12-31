@@ -69,6 +69,8 @@ tasks:
       - task: build
         vars:
           PRODUCTION: "true"
+    # After the build, not beside it: the build is still copying the files being packed.
+    cmds:
       - task: generate:deb
 
   create:rpm:
@@ -77,6 +79,8 @@ tasks:
       - task: build
         vars:
           PRODUCTION: "true"
+    # After the build, not beside it: the build is still copying the files being packed.
+    cmds:
       - task: generate:rpm
 
   create:zip:
