@@ -15,17 +15,19 @@ an unofficial fork of [MeshChatX](https://github.com/Quad4-Software/MeshChatX) w
 
 > **Test build.** Please don't rely on it for safety yet.
 
-## Download 0.1.0
+## Download 0.1.1
 
 | Your computer | File |
 |---|---|
-| Windows, 64-bit | [Installer (.exe)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.0/ColumbaDesktop-0.1.0-windows-installer.exe) |
-| Windows, no install | [Portable (.zip)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.0/ColumbaDesktop-0.1.0-windows-portable.zip) |
-| Linux, 64-bit | [AppImage](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.0/ColumbaDesktop-0.1.0-linux-x86_64.AppImage) |
+| Windows, 64-bit | [Installer (.exe)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-windows-installer.exe) |
+| Windows, no install | [Portable (.zip)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-windows-portable.zip) |
+| Ubuntu or Debian, 64-bit | [Package (.deb)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-linux-amd64.deb) |
+| Any Linux with Flatpak, 64-bit | [Flatpak](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-linux-x86_64.flatpak) |
+| Other Linux, 64-bit | [AppImage](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-linux-x86_64.AppImage) |
 
-[All releases and checksums](https://github.com/wolfosea/Columba-Desktop/releases). The Linux file is built on
-Ubuntu 24.04, so older systems may not run it. Skip the `.deb` in 0.1.0: it is missing part of the app and
-will not run. It is fixed in the next release.
+[All releases and checksums](https://github.com/wolfosea/Columba-Desktop/releases). The Linux files are built on
+Ubuntu 24.04, so older systems may not run the `.deb` or AppImage. The Flatpak brings most of what it needs, and
+downloads the rest from Flathub the first time. If you had the `.deb` from 0.1.0, replace it: it could not start.
 
 ## Get started
 
@@ -74,7 +76,8 @@ Rooms are not end to end encrypted: whoever runs the hub can read them.
 ## Side by side with MeshChatX
 
 It keeps its data in `.columba-desktop` in your home folder and has its own app ID, so it installs beside
-MeshChatX without sharing identities or messages.
+MeshChatX without sharing identities or messages. The Flatpak keeps its data in its own private folder,
+separate from the other Linux versions.
 
 ## Build it yourself
 
