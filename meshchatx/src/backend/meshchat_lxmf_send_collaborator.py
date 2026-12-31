@@ -552,6 +552,13 @@ class LxmfSend(AppCollaborator):
                 print(f"Rejecting LXMF message from blocked source: {source_hash}")
                 return
 
+            # Group and team messages have their own rules about who may send
+            # them, and never belong in the one to one chats.
+            if ctx.columba_groups is not None and ctx.columba_groups.handle(
+                lxmf_message,
+            ):
+                return
+
             # track incoming message timestamps for flood protection
             flood_owner = self.app._lxmf_flood_state_owner(ctx)
             with self.app._lxmf_flood_lock:

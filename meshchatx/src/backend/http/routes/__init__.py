@@ -9,6 +9,7 @@ from meshchatx.src.backend.http.routes.archives import register_archives_routes
 from meshchatx.src.backend.http.routes.auth import register_auth_routes
 from meshchatx.src.backend.http.routes.blocklist import register_blocklist_routes
 from meshchatx.src.backend.http.routes.bots import register_bots_routes
+from meshchatx.src.backend.http.routes.columba import register_columba_routes
 from meshchatx.src.backend.http.routes.community import register_community_routes
 from meshchatx.src.backend.http.routes.config import register_config_routes
 from meshchatx.src.backend.http.routes.contacts import register_contacts_routes
@@ -98,6 +99,7 @@ _REGISTER_ORDER = (
     register_translation_routes,
     register_telemetry_routes,
     register_update_routes,
+    register_columba_routes,
 )
 
 

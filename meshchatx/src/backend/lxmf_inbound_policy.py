@@ -56,6 +56,18 @@ def source_hash_from_delivery_resource(resource) -> str | None:
     return str(raw_hash)
 
 
+def _shares_a_group(ctx, source_hash: str) -> bool:
+    """Members of a joined group are not strangers, though they need not be contacts."""
+    groups = getattr(ctx, "columba_groups", None)
+    if groups is None:
+        return False
+    try:
+        return groups.knows(source_hash) is True
+    except Exception:
+        logger.debug("Inbound delivery resource group check failed", exc_info=True)
+        return False
+
+
 def evaluate_inbound_delivery_resource_policy(
     app,
     ctx,
@@ -100,6 +112,9 @@ def evaluate_inbound_delivery_resource_policy(
         )
 
     if is_contact is None:
+        return False, None
+
+    if not is_contact and _shares_a_group(ctx, source_hash):
         return False, None
 
     if ctx.config.block_all_from_strangers.get() and not is_contact:

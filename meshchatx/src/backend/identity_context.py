@@ -108,6 +108,8 @@ class IdentityContext:
         self.repository_server_manager = None
         self.nomadnet_manager = None
         self.message_router = None
+        self.columba_groups = None
+        self.columba_team = None
         self.telephone_manager = None
         self.voicemail_manager = None
         self.ringtone_manager = None
@@ -392,6 +394,11 @@ class IdentityContext:
             self.app,
             lambda: self,
         )
+
+        from meshchatx.src.backend.columba.group_service import GroupService
+
+        self.columba_groups = GroupService(self, self.app)
+        self.columba_groups.start()
 
         self.message_router.register_delivery_callback(
             lambda msg: self.app.on_lxmf_delivery(msg, context=self),
@@ -971,6 +978,9 @@ class IdentityContext:
     def teardown(self):
         print(f"Tearing down Identity Context for {self.identity_hash}...")
         self.stop_periodic_tasks()
+        if self.columba_groups is not None:
+            self.columba_groups.stop()
+            self.columba_groups = None
         # Let an in-flight deferred setup notice running=False and exit before
         # we null managers it may still be assigning.
         finished = getattr(self, "_deferred_setup_finished", None)
