@@ -632,7 +632,7 @@ class TeamService:
             "size_limit_kb": str(
                 (config.lxmf_delivery_transfer_limit_in_bytes.get() or 0) // 1000
             ),
-            "location_sharing": _word(config.telemetry_enabled.get()),
+            "location_sharing": _word(self.groups.location.allowed),
             "transport": _word(
                 str(self.app._get_reticulum_section().get("enable_transport")).lower()
                 in ("true", "yes", "1", "on")
@@ -686,7 +686,9 @@ class TeamService:
             elif key == "size_limit_kb":
                 update["lxmf_delivery_transfer_limit_in_bytes"] = int(value) * 1000
             elif key == "location_sharing":
-                update["telemetry_enabled"] = on
+                self.groups.location.allow(on)
+                if not on:
+                    update["telemetry_enabled"] = False
             elif key == "transport":
                 self._set_transport(on)
             elif key == "rooms_hub":

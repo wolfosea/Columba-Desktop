@@ -173,7 +173,6 @@ export function useConversationTranslate(options = {}) {
         loadTranslationService,
         loadUserGifs,
         loadUserStickers,
-        locationSettingsToastAction,
         lxmfContactResolvedIcon,
         lxmfDataUrlFromOutboundJobImage,
         lxmfDeliveryDestinationHexFromContact,

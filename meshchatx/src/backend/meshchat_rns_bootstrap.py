@@ -9,6 +9,7 @@ import threading
 
 import RNS
 
+from meshchatx.src.backend.columba import radio_gps
 from meshchatx.src.backend.constants import API_V1_PREFIX
 from meshchatx.src.backend.meshchat_utils import normalize_identity_storage_hash
 from meshchatx.src.backend.rns_startup_recovery import create_reticulum_with_recovery
@@ -211,6 +212,9 @@ def _create_reticulum_instance(
     )
     if resolved_logdest is not None:
         kwargs["logdest"] = resolved_logdest
+
+    # Before any radio is opened, so its GPS position is heard.
+    radio_gps.install()
 
     def _construct():
         _from_meshchat("_apply_interface_discovery_thresholds")(config_dir)

@@ -20,6 +20,7 @@ from meshchatx.src.backend.columba.group_service import (
     accept_without_stamps,
     now_ms,
 )
+from meshchatx.src.backend.columba.location_service import LocationService
 from meshchatx.src.backend.columba.team_service import TeamService
 from meshchatx.src.backend.database.provider import DatabaseProvider
 
@@ -124,10 +125,11 @@ class Person:
         )
         self.groups._relay_soon = self.groups._check_relay
         self.groups.deliver = self._deliver
+        self.places = LocationService(ctx, app, self.groups)
         self.team._switch = lambda stop, start: self.starts
         self.starts = True
 
-    def _deliver(self, to, content, fields, on_status):
+    def _deliver(self, to, content, fields, on_status, hold=True):
         other = self.world.by_hash(to)
         self.world.sent.append((self.name, other.name, fields))
         if not other.reachable:

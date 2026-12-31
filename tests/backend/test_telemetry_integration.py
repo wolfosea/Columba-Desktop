@@ -6,6 +6,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from meshchatx.meshchat import ReticulumMeshChat
+from meshchatx.src.backend.columba import radio_gps
 from meshchatx.src.backend.database.telemetry import (
     TELEMETRY_MAX_FUTURE_SEC,
     TELEMETRY_MAX_PAST_SEC,
@@ -180,30 +181,23 @@ async def test_telemetry_request_browser_location_does_not_auto_reply(mock_app):
     mock_app.handle_telemetry_request.assert_not_called()
 
 
-def test_resolve_location_for_telemetry_manual_only():
+def test_resolve_location_for_telemetry_radio_gps_only(monkeypatch):
     app = MagicMock(spec=ReticulumMeshChat)
     app.config = MagicMock()
+    app.config.location_source.get.return_value = "manual"
     app.config.location_manual_lat.get.return_value = "51.5"
     app.config.location_manual_lon.get.return_value = "-0.1"
-    app.database = MagicMock()
-    app.database.config.get.side_effect = lambda key, default=None: {
-        "map_default_lat": "40.7128",
-        "map_default_lon": "-74.0060",
-    }.get(key, default)
-
     resolve = ReticulumMeshChat._resolve_location_for_telemetry.__get__(
         app,
         ReticulumMeshChat,
     )
 
-    app.config.location_source.get.return_value = "browser"
+    monkeypatch.setattr(radio_gps, "current", lambda: None)
     assert resolve() == (None, None)
 
-    app.config.location_source.get.return_value = "disabled"
-    assert resolve() == (None, None)
-
-    app.config.location_source.get.return_value = "manual"
-    assert resolve() == ("51.5", "-0.1")
+    position = radio_gps.Position(-33.8, 151.2, 1.0, "Radio")
+    monkeypatch.setattr(radio_gps, "current", lambda: position)
+    assert resolve() == (-33.8, 151.2)
 
 
 @pytest.mark.asyncio

@@ -234,7 +234,6 @@ export function buildConversationViewerExpose(conversationBridge, extras) {
         loadPreviousInFlight: extras.loadPreviousInFlight,
         loadUserGifs: conversationBridge.loadUserGifs,
         loadUserStickers: conversationBridge.loadUserStickers,
-        locationSettingsToastAction: conversationBridge.locationSettingsToastAction,
         lxmfAudioModeToCodec2ModeMap: extras.lxmfAudioModeToCodec2ModeMap,
         lxmfContactResolvedIcon: conversationBridge.lxmfContactResolvedIcon,
         lxmfDataUrlFromOutboundJobImage: conversationBridge.lxmfDataUrlFromOutboundJobImage,

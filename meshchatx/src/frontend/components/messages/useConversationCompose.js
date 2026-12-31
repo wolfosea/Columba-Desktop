@@ -190,7 +190,6 @@ export function useConversationCompose(options = {}) {
         loadTranslationService,
         loadUserGifs,
         loadUserStickers,
-        locationSettingsToastAction,
         lxmfContactResolvedIcon,
         lxmfDeliveryDestinationHexFromContact,
         lxmfMessageAudioAttachmentCache,

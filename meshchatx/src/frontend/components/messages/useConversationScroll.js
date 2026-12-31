@@ -225,7 +225,6 @@ export function useConversationScroll(options = {}) {
         loadTranslationService,
         loadUserGifs,
         loadUserStickers,
-        locationSettingsToastAction,
         lxmfContactResolvedIcon,
         lxmfDataUrlFromOutboundJobImage,
         lxmfDeliveryDestinationHexFromContact,

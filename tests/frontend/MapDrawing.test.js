@@ -1,6 +1,12 @@
 import { mount, flushPromises } from "@vue/test-utils";
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from "vitest";
 import MapPage from "@/components/map/MapPage.vue";
+import { getRadioLocation } from "@/js/radioLocation.js";
+
+vi.mock("@/js/radioLocation.js", async (original) => ({
+    ...(await original()),
+    getRadioLocation: vi.fn(() => Promise.resolve(null)),
+}));
 
 // Mock TileCache
 vi.mock("@/js/TileCache", () => ({
@@ -416,29 +422,21 @@ describe("MapPage.vue - Drawing and Measurement Tools", () => {
         expect(wrapper.vm.isBearingMode).toBe(true);
     });
 
-    it("bearing from here sets GPS anchor when geolocation succeeds", async () => {
-        try {
-            vi.stubGlobal("navigator", {
-                geolocation: {
-                    getCurrentPosition: vi.fn((success) => success({ coords: { longitude: -0.1, latitude: 51.5 } })),
-                },
-            });
-            const wrapper = mountMapPage();
-            await wrapper.vm.$nextTick();
-            await new Promise((resolve) => setTimeout(resolve, 50));
-            await wrapper.vm.$nextTick();
-            await wrapper.find('button[title="map.tool_bearing"]').trigger("click");
-            await wrapper.vm.$nextTick();
-            const fromHere = wrapper.findComponent({ name: "MapBearingInstructions" }).find("button");
-            expect(fromHere.exists()).toBe(true);
-            await fromHere.trigger("click");
-            await flushPromises();
-            await wrapper.vm.$nextTick();
-            expect(wrapper.vm.isBearingMode).toBe(true);
-            expect(wrapper.vm.bearingFromGps).toBe(true);
-            expect(wrapper.vm.bearingGpsMapCoord).toEqual([-0.1, 51.5]);
-        } finally {
-            vi.unstubAllGlobals();
-        }
+    it("bearing from here sets GPS anchor from the radio's GPS", async () => {
+        getRadioLocation.mockResolvedValueOnce({ lat: 51.5, lon: -0.1, at: 1000, radio: "Radio" });
+        const wrapper = mountMapPage();
+        await wrapper.vm.$nextTick();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await wrapper.vm.$nextTick();
+        await wrapper.find('button[title="map.tool_bearing"]').trigger("click");
+        await wrapper.vm.$nextTick();
+        const fromHere = wrapper.findComponent({ name: "MapBearingInstructions" }).find("button");
+        expect(fromHere.exists()).toBe(true);
+        await fromHere.trigger("click");
+        await flushPromises();
+        await wrapper.vm.$nextTick();
+        expect(wrapper.vm.isBearingMode).toBe(true);
+        expect(wrapper.vm.bearingFromGps).toBe(true);
+        expect(wrapper.vm.bearingGpsMapCoord).toEqual([-0.1, 51.5]);
     });
 });

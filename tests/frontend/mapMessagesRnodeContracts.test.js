@@ -50,6 +50,12 @@ import MessagesPage from "../../meshchatx/src/frontend/components/messages/Messa
 import MapPage from "../../meshchatx/src/frontend/components/map/MapPage.vue";
 import GlobalEmitter from "../../meshchatx/src/frontend/js/GlobalEmitter";
 import { useUnreadStore } from "../../meshchatx/src/frontend/js/stores/unreadStore";
+import { getRadioLocation } from "@/js/radioLocation.js";
+
+vi.mock("@/js/radioLocation.js", async (original) => ({
+    ...(await original()),
+    getRadioLocation: vi.fn(() => Promise.resolve(null)),
+}));
 
 describe("map, messages, and rnode integrity contracts", () => {
     it("RNode SRI key for zip.min.js matches integrity.json (not js/zip.min.js)", () => {
@@ -106,7 +112,7 @@ describe("map, messages, and rnode integrity contracts", () => {
         emitSpy.mockRestore();
     });
 
-    it("Map resolveMyLocationWgs84 prefers lxmf_address_hash telemetry over identity_hash", async () => {
+    it("Map resolveMyLocationWgs84 uses the radio's GPS and nothing else", async () => {
         const lx = "aa".repeat(16);
         const id = "bb".repeat(16);
         const wrapper = mount(MapPage, {
@@ -135,9 +141,11 @@ describe("map, messages, and rnode integrity contracts", () => {
             },
         ];
 
+        expect(await wrapper.vm.resolveMyLocationWgs84()).toBeNull();
+        getRadioLocation.mockResolvedValueOnce({ lat: 1.5, lon: 2.5, at: 1000, radio: "Radio" });
         const loc = await wrapper.vm.resolveMyLocationWgs84();
         wrapper.unmount();
-        expect(loc).toEqual({ lon: 11.1, lat: 22.2 });
+        expect(loc).toEqual({ lon: 2.5, lat: 1.5 });
     });
 
     it("mapViewStateKey scopes TileCache map state by identity", async () => {

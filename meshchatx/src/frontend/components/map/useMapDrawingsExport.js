@@ -25,7 +25,7 @@ import { getDiscoveredIconName as getDiscoveredIconNameHelper } from "./internal
 import ToastUtils from "../../js/ToastUtils";
 import DialogUtils from "../../js/DialogUtils";
 import { apiPath } from "../../js/constants";
-import { getAndroidPosition } from "../../js/androidLocation.js";
+import { getRadioLocation, NO_GPS_MESSAGE } from "../../js/radioLocation.js";
 import { writeFeaturesToGeoJson } from "../../js/mapExchange/geoJsonCodec.js";
 import { writeFeaturesToKml } from "../../js/mapExchange/kmlCodec.js";
 import { writeFeaturesToKmzBlob } from "../../js/mapExchange/kmzCodec.js";
@@ -154,84 +154,20 @@ export function useMapDrawingsExport(options = {}) {
     }
 
     async function goToMyLocation() {
-        if (config.value?.location_source === "disabled") {
-            ToastUtils.warning(t("map.location_not_determined"));
+        const location = await getRadioLocation();
+        // the map may have been torn down while the lookup was in flight
+        if (!map.value) {
             return;
         }
-        // Priority 1: Use manual location if configured
-        if (config.value?.location_source === "manual") {
-            const lat = parseFloat(config.value.location_manual_lat);
-            const lon = parseFloat(config.value.location_manual_lon);
-            if (!isNaN(lat) && !isNaN(lon)) {
-                map.value.getView().animate({
-                    center: fromLonLat([lon, lat]),
-                    zoom: 15,
-                    duration: 1000,
-                });
-                return;
-            }
-        }
-
-        // Priority 2: Use telemetry data if available for our LXMF or identity hash
-        if (config.value && (config.value.lxmf_address_hash || config.value.identity_hash)) {
-            const myHashes = new Set(
-                [config.value.lxmf_address_hash, config.value.identity_hash]
-                    .filter(Boolean)
-                    .map((h) => String(h).toLowerCase())
-            );
-            const myTelemetry = telemetryList.value.find((t) =>
-                myHashes.has(String(t.destination_hash || "").toLowerCase())
-            );
-            if (myTelemetry && myTelemetry.telemetry?.location) {
-                const loc = myTelemetry.telemetry.location;
-                map.value.getView().animate({
-                    center: fromLonLat([loc.longitude, loc.latitude]),
-                    zoom: 15,
-                    duration: 1000,
-                });
-                return;
-            }
-        }
-
-        // Priority 3: Use native Android GPS via the WebView bridge
-        if (config.value?.location_source === "android") {
-            try {
-                const pos = await getAndroidPosition();
-                if (!map.value) {
-                    return;
-                }
-                map.value.getView().animate({
-                    center: fromLonLat([pos.longitude, pos.latitude]),
-                    zoom: 15,
-                    duration: 1000,
-                });
-            } catch {
-                ToastUtils.warning(t("map.location_not_determined"));
-            }
+        if (!location) {
+            ToastUtils.warning(NO_GPS_MESSAGE);
             return;
         }
-
-        // Priority 4: Use browser geolocation if online or available
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    if (!map.value) {
-                        return;
-                    }
-                    map.value.getView().animate({
-                        center: fromLonLat([pos.coords.longitude, pos.coords.latitude]),
-                        zoom: 15,
-                        duration: 1000,
-                    });
-                },
-                (err) => {
-                    console.error("Geolocation failed", err);
-                    ToastUtils.warning(t("map.location_not_determined"));
-                }
-            );
-        } else {
-            ToastUtils.warning(t("map.geolocation_not_supported"));
-        }
+        map.value.getView().animate({
+            center: fromLonLat([location.lon, location.lat]),
+            zoom: 15,
+            duration: 1000,
+        });
     }
 
     async function fetchTelemetryMarkers() {

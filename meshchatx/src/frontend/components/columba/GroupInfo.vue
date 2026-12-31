@@ -60,6 +60,24 @@
                         </button>
                     </div>
                 </div>
+                <div v-if="group.state === 'ACTIVE'" data-testid="group-location">
+                    <div class="text-sm font-medium text-sem-fg">My location</div>
+                    <p class="mb-2 text-xs text-sem-fg-muted">{{ locationText }}</p>
+                    <button v-if="sharing" type="button" class="secondary-chip" @click="$emit('act', '/stop-location')">
+                        Stop sharing
+                    </button>
+                    <div v-else-if="location?.allowed && location.location" class="flex flex-wrap gap-2">
+                        <button
+                            v-for="[duration, label] in DURATIONS"
+                            :key="duration"
+                            type="button"
+                            class="secondary-chip"
+                            @click="$emit('act', '/share-location', { duration })"
+                        >
+                            {{ label }}
+                        </button>
+                    </div>
+                </div>
                 <button v-if="group.state === 'ACTIVE'" type="button" class="danger-chip" @click="$emit('leave')">
                     Leave group
                 </button>
@@ -104,7 +122,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import AppModal from "../AppModal.vue";
 import MaterialDesignIcon from "../MaterialDesignIcon.vue";
@@ -119,6 +137,13 @@ import { apiPath } from "../../js/constants";
 import { errorText, useColumbaStore } from "../../js/stores/columbaStore.js";
 
 const COLOURS = ["6B7F59", "2E7D6B", "2F6FA8", "5B5EA6", "8E4585", "B3414B", "C2691D", "8A6D1F", "455A64", "37474F"];
+const DURATIONS = [
+    ["1h", "1 hour"],
+    ["4h", "4 hours"],
+    ["midnight", "Until midnight"],
+    ["until-stopped", "Until I stop"],
+];
+const LOCATION_CHECK_MS = 5000;
 const TITLES = { main: "Group info", edit: "Name and icon", add: "Add person", holder: "Offline message holder" };
 
 const props = defineProps({ group: { type: Object, required: true } });
@@ -128,6 +153,8 @@ const router = useRouter();
 const store = useColumbaStore();
 
 const page = ref("main");
+const location = ref(null);
+let watching = null;
 const name = ref("");
 const icon = ref({ name: "account-group", foreground: "FFFFFF", background: COLOURS[0] });
 const choosingIcon = ref(false);
@@ -147,9 +174,44 @@ const holder = computed(
         })[props.group.relay.mode] || "No offline message holder"
 );
 
-watch(open, () => {
-    page.value = "main";
+const sharing = computed(() => location.value && props.group.id in location.value.shares);
+const locationText = computed(() => {
+    const { allowed, location: place } = location.value || {};
+    if (allowed === false) {
+        return "Your team admin has switched location sharing off.";
+    }
+    if (!place) {
+        return sharing.value
+            ? "Your radio's GPS has no position now, so the group can't see you. Sharing carries on when it does."
+            : "Not shown. This needs a connected radio with a GPS that has found its position.";
+    }
+    return sharing.value
+        ? `Shared with this group, from the GPS in ${place.radio}.`
+        : `From the GPS in ${place.radio}. Share it with this group for:`;
 });
+
+async function loadLocation() {
+    location.value = (await window.api.get(apiPath("/columba/location")).catch(() => null))?.data ?? null;
+}
+
+watch(
+    open,
+    (shown) => {
+        page.value = "main";
+        clearInterval(watching);
+        if (shown) {
+            loadLocation();
+            // The GPS can find or lose its position while this is open.
+            watching = setInterval(loadLocation, LOCATION_CHECK_MS);
+        }
+    },
+    { immediate: true }
+);
+watch(
+    () => store.changes,
+    () => open.value && loadLocation()
+);
+onBeforeUnmount(() => clearInterval(watching));
 
 function describe(member) {
     const parts = [member.is_admin ? "Admin" : member.joined ? "Member" : "Not joined yet"];

@@ -171,7 +171,6 @@ export function buildConversationComposableOptions(conversationBridge, locals) {
         loadTranslationService: (...args) => conversationBridge["loadTranslationService"](...args),
         loadUserGifs: (...args) => conversationBridge["loadUserGifs"](...args),
         loadUserStickers: (...args) => conversationBridge["loadUserStickers"](...args),
-        locationSettingsToastAction: (...args) => conversationBridge["locationSettingsToastAction"](...args),
         lxmfContactResolvedIcon: (...args) => conversationBridge["lxmfContactResolvedIcon"](...args),
         lxmfDataUrlFromOutboundJobImage: (...args) => conversationBridge["lxmfDataUrlFromOutboundJobImage"](...args),
         lxmfDeliveryDestinationHexFromContact: (...args) =>

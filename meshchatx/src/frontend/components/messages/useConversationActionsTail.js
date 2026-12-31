@@ -6,7 +6,7 @@ import {
     normalizeLxmfMessage as normalizeLxmfMessageHelper,
     normalizeSidebandCommandKey as normalizeSidebandCommandKeyHelper,
 } from "./lxmf/normalize.js";
-import { getAndroidPosition, isAndroidLocationSupported } from "../../js/androidLocation.js";
+import { getRadioLocation, NO_GPS_MESSAGE } from "../../js/radioLocation.js";
 import { applyRelayShareLink, findRelayUriInContent, parseRelayUri } from "../../js/relayLinkUtils.js";
 import * as gifsApi from "../../js/api/gifs.js";
 import * as lxmfMessagesApi from "../../js/api/lxmfMessages.js";
@@ -444,125 +444,24 @@ export function useConversationActionsTail(options = {}) {
         }
     }
 
-    function locationSettingsToastAction() {
-        return {
-            label: t("common.configure"),
-            handler: () => resolveRouter().push({ name: "settings", query: { section: "location" } }),
-        };
-    }
-
     async function shareLocation() {
         const toastKey = "location_share";
-        try {
-            if (props.config?.location_source === "disabled") {
-                ToastUtils.show(t("messages.location_disabled"), "error", 8000, toastKey, {
-                    label: t("common.configure"),
-                    handler: () => resolveRouter().push({ name: "settings", query: { section: "location" } }),
-                });
-                return;
-            }
-
-            if (props.config?.location_source === "manual") {
-                const lat = parseFloat(props.config.location_manual_lat);
-                const lon = parseFloat(props.config.location_manual_lon);
-                const alt = parseFloat(props.config.location_manual_alt);
-
-                if (isNaN(lat) || isNaN(lon)) {
-                    ToastUtils.error("Invalid manual coordinates in settings", 5000, toastKey);
-                    return;
-                }
-
-                newMessageTelemetry.value = {
-                    latitude: lat,
-                    longitude: lon,
-                    altitude: isNaN(alt) ? 0 : alt,
-                    speed: 0,
-                    bearing: 0,
-                    accuracy: 0,
-                    last_update: Math.floor(Date.now() / 1000),
-                };
-                sendMessage();
-                ToastUtils.success(t("messages.location_sent"), 3000, toastKey);
-                return;
-            }
-
-            if (props.config?.location_source === "android") {
-                if (!isAndroidLocationSupported()) {
-                    ToastUtils.show(
-                        t("messages.location_android_unavailable"),
-                        "error",
-                        8000,
-                        toastKey,
-                        locationSettingsToastAction()
-                    );
-                    return;
-                }
-                ToastUtils.loading(t("messages.fetching_location"), 0, toastKey);
-                try {
-                    const pos = await getAndroidPosition();
-                    newMessageTelemetry.value = {
-                        latitude: pos.latitude,
-                        longitude: pos.longitude,
-                        altitude: pos.altitude || 0,
-                        speed: (pos.speed || 0) * 3.6, // m/s to km/h
-                        bearing: pos.bearing || 0,
-                        accuracy: pos.accuracy || 0,
-                        last_update: Math.floor(pos.time ? pos.time / 1000 : Date.now() / 1000),
-                    };
-                    sendMessage();
-                    ToastUtils.success(t("messages.location_sent"), 3000, toastKey);
-                } catch (err) {
-                    const key =
-                        err?.code === "permission_denied"
-                            ? "messages.location_permission_denied"
-                            : err?.code === "location_disabled"
-                              ? "messages.location_service_off"
-                              : "messages.location_failed";
-                    ToastUtils.show(t(key), "error", 8000, toastKey, locationSettingsToastAction());
-                }
-                return;
-            }
-
-            if (!navigator.geolocation) {
-                DialogUtils.alert(t("map.geolocation_not_supported"));
-                return;
-            }
-
-            ToastUtils.loading(t("messages.fetching_location"), 0, toastKey);
-
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    newMessageTelemetry.value = {
-                        latitude: position.coords.latitude,
-                        longitude: position.coords.longitude,
-                        altitude: position.coords.altitude || 0,
-                        speed: (position.coords.speed || 0) * 3.6, // m/s to km/h
-                        bearing: position.coords.heading || 0,
-                        accuracy: position.coords.accuracy || 0,
-                        last_update: Math.floor(Date.now() / 1000),
-                    };
-                    sendMessage();
-                    ToastUtils.success(t("messages.location_sent"), 3000, toastKey);
-                },
-                () => {
-                    ToastUtils.show(
-                        t("messages.location_failed"),
-                        "error",
-                        8000,
-                        toastKey,
-                        locationSettingsToastAction()
-                    );
-                },
-                {
-                    enableHighAccuracy: true,
-                    timeout: 30000,
-                    maximumAge: 0,
-                }
-            );
-        } catch (e) {
-            console.log(e);
-            ToastUtils.error(`Error: ${e.message}`, 5000, toastKey);
+        const location = await getRadioLocation();
+        if (!location) {
+            ToastUtils.error(NO_GPS_MESSAGE, 8000, toastKey);
+            return;
         }
+        newMessageTelemetry.value = {
+            latitude: location.lat,
+            longitude: location.lon,
+            altitude: 0,
+            speed: 0,
+            bearing: 0,
+            accuracy: 0,
+            last_update: Math.floor(location.at),
+        };
+        sendMessage();
+        ToastUtils.success(t("messages.location_sent"), 3000, toastKey);
     }
 
     async function requestLocation() {
@@ -811,7 +710,6 @@ export function useConversationActionsTail(options = {}) {
         cancelSendingMessage,
         retrySendingMessage,
         retryAllFailedOrCancelledMessages,
-        locationSettingsToastAction,
         shareLocation,
         requestLocation,
         normalizeSidebandCommandKey,

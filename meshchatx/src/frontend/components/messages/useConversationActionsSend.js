@@ -220,7 +220,6 @@ export function useConversationActionsSend(options = {}) {
         loadPrevious,
         loadUserGifs,
         loadUserStickers,
-        locationSettingsToastAction,
         lxmfAudioModeToCodec2ModeMap,
         lxmfDataUrlFromOutboundJobImage,
         lxmfImageUrl,

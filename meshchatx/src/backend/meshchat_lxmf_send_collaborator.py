@@ -674,7 +674,7 @@ class LxmfSend(AppCollaborator):
                                 self.app._telemetry_no_location_warned.add(source_hash)
                                 print(
                                     f"Cannot respond to telemetry request from {source_hash}: No location set. "
-                                    "Set manual coordinates in Settings > Location to respond.",
+                                    "Connect a radio that has a GPS to respond.",
                                 )
 
             # check for spam keywords

@@ -191,7 +191,6 @@ export function useConversationComposeSend(options = {}) {
         loadTranslationService,
         loadUserGifs,
         loadUserStickers,
-        locationSettingsToastAction,
         lxmfContactResolvedIcon,
         lxmfDeliveryDestinationHexFromContact,
         lxmfMessageAudioAttachmentCache,

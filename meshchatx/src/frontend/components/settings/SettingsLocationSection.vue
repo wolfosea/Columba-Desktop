@@ -16,78 +16,14 @@
             </div>
         </header>
         <div class="settings-section__body space-y-4">
-            <div class="space-y-2">
-                <div class="text-sm font-medium text-sem-fg">
-                    {{ $t("app.location_source") }}
-                </div>
-                <select
-                    v-model="config.location_source"
-                    class="input-field"
-                    @change="updateConfig({ location_source: config.location_source }, 'location_source')"
-                >
-                    <option value="disabled">{{ $t("app.location_source_disabled") }}</option>
-                    <option value="browser">{{ $t("app.location_source_browser") }}</option>
-                    <option v-if="isAndroidLocationSourceAvailable" value="android">
-                        {{ $t("app.location_source_android") }}
-                    </option>
-                    <option value="manual">{{ $t("app.location_source_manual") }}</option>
-                </select>
-                <div v-if="config.location_source === 'disabled'" class="text-xs text-sem-fg-muted">
-                    {{ $t("app.location_source_disabled_desc") }}
-                </div>
-                <div v-if="config.location_source === 'browser'" class="text-xs text-sem-fg-muted">
-                    {{ $t("app.location_source_browser_desc") }}
-                </div>
-                <div v-if="config.location_source === 'android'" class="text-xs text-sem-fg-muted">
-                    {{ $t("app.location_source_android_desc") }}
-                </div>
-                <div v-if="config.location_source === 'manual'" class="text-xs text-sem-fg-muted">
-                    {{ $t("app.location_source_manual_desc") }}
-                </div>
-            </div>
-
-            <div v-if="config.location_source === 'manual'" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="space-y-2">
-                    <div class="text-sm font-medium text-sem-fg">
-                        {{ $t("app.location_manual_lat") }}
-                    </div>
-                    <input
-                        v-model="config.location_manual_lat"
-                        type="text"
-                        class="input-field"
-                        placeholder="0.0"
-                        @input="
-                            updateConfig({ location_manual_lat: config.location_manual_lat }, 'location_manual_lat')
-                        "
-                    />
-                </div>
-                <div class="space-y-2">
-                    <div class="text-sm font-medium text-sem-fg">
-                        {{ $t("app.location_manual_lon") }}
-                    </div>
-                    <input
-                        v-model="config.location_manual_lon"
-                        type="text"
-                        class="input-field"
-                        placeholder="0.0"
-                        @input="
-                            updateConfig({ location_manual_lon: config.location_manual_lon }, 'location_manual_lon')
-                        "
-                    />
-                </div>
-                <div class="space-y-2">
-                    <div class="text-sm font-medium text-sem-fg">
-                        {{ $t("app.location_manual_alt") }}
-                    </div>
-                    <input
-                        v-model="config.location_manual_alt"
-                        type="text"
-                        class="input-field"
-                        placeholder="0.0"
-                        @input="
-                            updateConfig({ location_manual_alt: config.location_manual_alt }, 'location_manual_alt')
-                        "
-                    />
+            <div class="space-y-1">
+                <div class="text-sm font-medium text-sem-fg">My location</div>
+                <div class="text-xs text-sem-fg-muted" data-testid="my-location">
+                    {{
+                        radioLocation
+                            ? `From the GPS in ${radioLocation.radio}: ${radioLocation.lat.toFixed(5)}, ${radioLocation.lon.toFixed(5)}`
+                            : "Only comes from a GPS inside a connected radio. None is giving a position now, so no location is shown or shared."
+                    }}
                 </div>
             </div>
 
@@ -243,7 +179,14 @@
 <script setup>
 // SPDX-License-Identifier: 0BSD
 
+import { onMounted, ref } from "vue";
 import Toggle from "../forms/Toggle.vue";
+import { getRadioLocation } from "../../js/radioLocation.js";
+
+const radioLocation = ref(null);
+onMounted(async () => {
+    radioLocation.value = await getRadioLocation();
+});
 
 defineProps({
     showSection: {

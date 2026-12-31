@@ -97,6 +97,11 @@ def register_columba_routes(routes, app):
             ),
         }
 
+    @routes.get(API_V1_PREFIX + "/columba/location")
+    @_handler()
+    def location(request, data):
+        return groups().location.status()
+
     @routes.post(API_V1_PREFIX + "/columba/groups")
     @_handler()
     def groups_create(request, data):
@@ -192,7 +197,11 @@ def register_columba_routes(routes, app):
         service = groups()
         group_id = request.match_info["group_id"]
         action = request.match_info["action"]
-        if action == "accept":
+        if action == "share-location":
+            service.location.share(group_id, str(data.get("duration") or ""))
+        elif action == "stop-location":
+            service.location.stop(group_id)
+        elif action == "accept":
             service.accept(group_id)
         elif action == "leave":
             service.leave(group_id)

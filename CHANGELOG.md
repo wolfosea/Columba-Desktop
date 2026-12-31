@@ -4,6 +4,11 @@
 
 - Group chats in the `columba.group/2` format, shared with Columba Teams 0.5.0 and later on Android.
 - Individual, Team admin and Team member, with the phone app's control centre and 0.6.0's copying of radio and server settings.
+- Sharing this computer's location with a group, from the GPS of a connected radio running RNode Firmware Community Edition.
+
+### Removed
+
+- Location from the browser and from typed coordinates. A radio's GPS is the only source.
 
 ### Fixed
 

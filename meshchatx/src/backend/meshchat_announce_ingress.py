@@ -23,6 +23,7 @@ from meshchatx.src.backend.auto_resend_guard import (
     parse_fields_dict,
     should_skip_for_budget,
 )
+from meshchatx.src.backend.columba import radio_gps
 from meshchatx.src.backend.database.telemetry import (
     TELEMETRY_MAX_FUTURE_SEC,
     TELEMETRY_MAX_PAST_SEC,
@@ -119,16 +120,12 @@ class ReticulumMeshChatAnnounceIngressMixin:
     def _resolve_location_for_telemetry(self):
         """Return coords for mesh telemetry auto-reply, or (None, None).
 
-        Only explicit manual coordinates may be answered over LXMF. Browser
-        geolocation is client-side only. Map default center must never be
-        shipped as if it were the operator's location.
+        The only source is the GPS of a connected radio. Typed coordinates,
+        the browser's guess and the map's centre are never sent as if they
+        were where this computer is.
         """
-        location_source = self.config.location_source.get()
-        if location_source == "manual":
-            lat = self.config.location_manual_lat.get()
-            lon = self.config.location_manual_lon.get()
-            return lat, lon
-        return None, None
+        position = radio_gps.current()
+        return (position.lat, position.lon) if position else (None, None)
 
     def handle_telemetry_request(self, to_addr_hash: str):
         lat, lon = self._resolve_location_for_telemetry()

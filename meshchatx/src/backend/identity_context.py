@@ -401,10 +401,12 @@ class IdentityContext:
             GroupService,
             accept_without_stamps,
         )
+        from meshchatx.src.backend.columba.location_service import LocationService
         from meshchatx.src.backend.columba.team_service import TeamService
 
-        accept_without_stamps(self.message_router)
         self.columba_groups = GroupService(self, self.app)
+        accept_without_stamps(self.message_router, self.columba_groups.shares_group)
+        LocationService(self, self.app, self.columba_groups)
         self.columba_team = TeamService(self, self.app, self.columba_groups)
         self.columba_groups.start()
         self.columba_team.start()

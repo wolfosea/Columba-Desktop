@@ -9,6 +9,12 @@ import { resetMessageTranslationCacheDbHandle } from "@/js/translation/messageTr
 import { useConfigStore } from "@/js/stores/configStore";
 import { useIdentityStore } from "@/js/stores/identityStore";
 import { clickOutsideDirective } from "@/libs/clickOutside.js";
+import { getRadioLocation } from "@/js/radioLocation.js";
+
+vi.mock("@/js/radioLocation.js", async (original) => ({
+    ...(await original()),
+    getRadioLocation: vi.fn(() => Promise.resolve(null)),
+}));
 
 vi.mock("@/js/TranslationService.js", () => ({
     listPacks: vi.fn().mockResolvedValue([]),
@@ -775,14 +781,8 @@ describe("ConversationViewer.vue button interactions", () => {
         });
 
         it("selectSendLocation closes menu and calls shareLocation", async () => {
-            const wrapper = mountViewer({
-                config: {
-                    location_source: "manual",
-                    location_manual_lat: "12.34",
-                    location_manual_lon: "56.78",
-                    location_manual_alt: "0",
-                },
-            });
+            getRadioLocation.mockResolvedValueOnce({ lat: 12.34, lon: 56.78, at: 1000, radio: "Radio" });
+            const wrapper = mountViewer();
             wrapper.vm.showLocationActionMenu = true;
             await wrapper.vm.selectSendLocation();
             expect(wrapper.vm.showLocationActionMenu).toBe(false);
@@ -884,20 +884,16 @@ describe("ConversationViewer.vue button interactions", () => {
             });
         });
 
-        it("shareLocation with manual coordinates sets telemetry and calls sendMessage", async () => {
-            const wrapper = mountViewer({
-                config: {
-                    location_source: "manual",
-                    location_manual_lat: "12.34",
-                    location_manual_lon: "56.78",
-                    location_manual_alt: "9",
-                },
-            });
+        it("shareLocation sends the radio GPS position, or nothing without one, telemetry and calls sendMessage", async () => {
+            const wrapper = mountViewer();
+            await wrapper.vm.shareLocation();
+            expect(wrapper.vm.newMessageTelemetry).toBeNull();
+            getRadioLocation.mockResolvedValueOnce({ lat: 12.34, lon: 56.78, at: 1000.7, radio: "Radio" });
             await wrapper.vm.shareLocation();
             expect(wrapper.vm.newMessageTelemetry).toMatchObject({
                 latitude: 12.34,
                 longitude: 56.78,
-                altitude: 9,
+                last_update: 1000,
             });
             await vi.waitFor(() => {
                 const sendCalls = axiosMock.post.mock.calls.filter((c) => c[0] === "/api/v1/lxmf-messages/send");

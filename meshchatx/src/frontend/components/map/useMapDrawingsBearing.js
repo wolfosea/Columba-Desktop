@@ -5,7 +5,7 @@ import { Style, Stroke } from "ol/style";
 import { fromLonLat, toLonLat } from "ol/proj";
 import { LineString } from "ol/geom";
 import ToastUtils from "../../js/ToastUtils";
-import { getAndroidPosition } from "../../js/androidLocation.js";
+import { getRadioLocation } from "../../js/radioLocation.js";
 import { computeSegmentMetrics, buildBearingLiveTooltipHtml } from "../../js/mapGeodesy.js";
 
 export function useMapDrawingsBearing(options = {}) {
@@ -110,52 +110,8 @@ export function useMapDrawingsBearing(options = {}) {
     }
 
     async function resolveMyLocationWgs84() {
-        if (config.value?.location_source === "disabled") {
-            return null;
-        }
-        if (config.value?.location_source === "manual") {
-            const lat = parseFloat(config.value.location_manual_lat);
-            const lon = parseFloat(config.value.location_manual_lon);
-            if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
-                return { lon, lat };
-            }
-        }
-        if (config.value && (config.value.lxmf_address_hash || config.value.identity_hash)) {
-            const myHashes = new Set(
-                [config.value.lxmf_address_hash, config.value.identity_hash]
-                    .filter(Boolean)
-                    .map((h) => String(h).toLowerCase())
-            );
-            const myTelemetry = telemetryList.value.find((t) =>
-                myHashes.has(String(t.destination_hash || "").toLowerCase())
-            );
-            if (myTelemetry && myTelemetry.telemetry?.location) {
-                const loc = myTelemetry.telemetry.location;
-                if (loc.longitude != null && loc.latitude != null) {
-                    return { lon: loc.longitude, lat: loc.latitude };
-                }
-            }
-        }
-        if (config.value?.location_source === "android") {
-            try {
-                const pos = await getAndroidPosition();
-                return { lon: pos.longitude, lat: pos.latitude };
-            } catch {
-                return null;
-            }
-        }
-        if (!navigator.geolocation) {
-            return null;
-        }
-        return new Promise((resolve) => {
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    resolve({ lon: pos.coords.longitude, lat: pos.coords.latitude });
-                },
-                () => resolve(null),
-                { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
-            );
-        });
+        const location = await getRadioLocation();
+        return location ? { lon: location.lon, lat: location.lat } : null;
     }
 
     async function startBearingFromMyLocation() {
