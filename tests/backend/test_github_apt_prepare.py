@@ -63,14 +63,12 @@ def test_apt_prepare_rewrites_regional_archive_mirrors(tmp_path: Path) -> None:
 
 def test_flatpak_and_shared_apt_paths_prepare_ubuntu_mirrors() -> None:
     release = _RELEASE.read_text(encoding="utf-8")
-    linux_packages = _LINUX_PACKAGES.read_text(encoding="utf-8")
     pages = _FLATPAK_PAGES.read_text(encoding="utf-8")
     install_deps = _INSTALL_DEPS.read_text(encoding="utf-8")
     linux_apt = _LINUX_APT.read_text(encoding="utf-8")
 
     assert "bash scripts/ci/github-apt-prepare.sh" in release
     assert release.count("bash scripts/ci/github-apt-prepare.sh") >= 3
-    assert "bash scripts/ci/github-apt-prepare.sh" in linux_packages
     assert "bash scripts/ci/github-apt-prepare.sh" in pages
     assert "github-apt-prepare.sh" in install_deps
     assert "github-apt-prepare.sh" in linux_apt

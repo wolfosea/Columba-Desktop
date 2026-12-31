@@ -26,6 +26,7 @@ from meshchatx.src.backend.colour_utils import ColourUtils
 from meshchatx.src.backend.columba import group_rules as rules
 from meshchatx.src.backend.columba import group_wire as wire
 from meshchatx.src.backend.columba.store import ColumbaStore
+from meshchatx.src.backend.telemetry_utils import Telemeter
 
 logger = logging.getLogger("meshchatx.columba")
 
@@ -45,7 +46,13 @@ RELAY_CHECK_SECONDS = 60
 # interval of their own. Without one, held messages would never arrive.
 HOLDER_SYNC_SECONDS = 900
 # How long to wait for the key of someone whose signature cannot be checked yet.
-KEY_WAIT_SECONDS = 20
+# The sender has already been told it arrived, so dropping it early would lose it,
+# and Reticulum can hold announces back for minutes on a busy or new connection.
+KEY_WAIT_SECONDS = 15 * 60
+KEY_CHECK_SECONDS = 3
+MAX_WAITING = 200
+# How old a shared location may be and still be shown in a group.
+LOCATION_SHOWN_SECONDS = 24 * 60 * 60
 
 IMAGE, FILE, AUDIO = "image", "file", "audio"
 
@@ -62,6 +69,30 @@ def new_id() -> str:
     return uuid.uuid4().hex
 
 
+def accept_without_stamps(router) -> None:
+    """Let group and team messages in without a stamp.
+
+    Members may never have heard this computer announce the stamp it asks for.
+    LXMF would drop their message after telling them it was delivered. These
+    messages have stricter checks of their own, and never show up as chats.
+    """
+    original = router.lxmf_delivery
+
+    def lxmf_delivery(lxmf_data, *args, **kwargs):
+        if b"columba." in lxmf_data and _is_tagged(lxmf_data):
+            kwargs["no_stamp_enforcement"] = True
+        return original(lxmf_data, *args, **kwargs)
+
+    router.lxmf_delivery = lxmf_delivery
+
+
+def _is_tagged(lxmf_data: bytes) -> bool:
+    try:
+        return wire.tag(LXMF.LXMessage.unpack_from_bytes(lxmf_data).fields) is not None
+    except Exception:
+        return False
+
+
 class GroupService:
     def __init__(self, ctx, app):
         self.ctx = ctx
@@ -72,6 +103,7 @@ class GroupService:
         self._jobs: queue.Queue = queue.Queue()
         self._running = True
         self._relay_checked = 0.0
+        self._waiting = 0
         self._failed_members: set[str] = set()
         self._worker = threading.Thread(
             target=self._work, name="columba-groups", daemon=True
@@ -118,6 +150,12 @@ class GroupService:
     def submit(self, job, *args) -> None:
         """Run on the sending thread."""
         self._jobs.put((job, args))
+
+    def submit_later(self, job, *args) -> None:
+        """Run on the sending thread a little later."""
+        timer = threading.Timer(KEY_CHECK_SECONDS, self.submit, args=(job, *args))
+        timer.daemon = True
+        timer.start()
 
     def _work(self) -> None:
         while self._running:
@@ -750,6 +788,8 @@ class GroupService:
             desired_method=LXMF.LXMessage.DIRECT,
         )
         message.try_propagation_on_fail = True
+        # Lets them answer without a stamp if this computer asks strangers for one.
+        message.include_ticket = True
         message.register_delivery_callback(
             lambda sent: on_status(
                 rules.DELIVERED
@@ -948,7 +988,9 @@ class GroupService:
         if found is None:
             return False
         if message.signature_validated is not True:
-            self.submit(self._check_later, message, time.monotonic())
+            if self._waiting < MAX_WAITING:
+                self._waiting += 1
+                self.submit(self._check_later, message, time.monotonic())
             return True
         self._accept(message, *found)
         return True
@@ -960,15 +1002,13 @@ class GroupService:
         if RNS.Identity.recall(source) is None:
             if time.monotonic() - since > KEY_WAIT_SECONDS:
                 logger.info("Dropped a group message with an unverified signature")
+                self._waiting -= 1
                 return
             if not RNS.Transport.has_path(source):
                 RNS.Transport.request_path(source)
-            timer = threading.Timer(
-                2, self.submit, args=(self._check_later, message, since)
-            )
-            timer.daemon = True
-            timer.start()
+            self.submit_later(self._check_later, message, since)
             return
+        self._waiting -= 1
         again = LXMF.LXMessage.unpack_from_bytes(message.packed)
         if again.signature_validated is True:
             self._accept(again, *wire.tag(again.fields))
@@ -1349,19 +1389,28 @@ class GroupService:
                     "is_admin": m["member_hash"] == group["admin_hash"],
                     "is_me": m["member_hash"] == self.me,
                     "icon": _icon_of(icons.get(m["member_hash"])),
-                    "seen_at": self._seen_at(m["member_hash"]),
+                    "location": self._location(m["member_hash"]),
                 }
                 for m in members
             ],
             "messages": messages,
         }
 
-    def _seen_at(self, member_hash: str) -> int | None:
-        """When this member last shared where they are, in seconds."""
+    def _location(self, member_hash: str) -> dict | None:
+        """Where this member last shared that they are, if they did lately."""
         if member_hash == self.me:
             return None
         latest = self.ctx.database.telemetry.get_latest_telemetry(member_hash)
-        return dict(latest).get("timestamp") if latest else None
+        if not latest or time.time() - latest["timestamp"] > LOCATION_SHOWN_SECONDS:
+            return None
+        place = (Telemeter.from_packed(latest["data"]) or {}).get("location") or {}
+        if place.get("latitude") is None or place.get("longitude") is None:
+            return None
+        return {
+            "lat": place["latitude"],
+            "lon": place["longitude"],
+            "at": int(latest["timestamp"]),
+        }
 
     def file(self, message_id: str, position: int) -> dict | None:
         return self.store.one(

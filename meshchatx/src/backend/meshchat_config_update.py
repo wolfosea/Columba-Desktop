@@ -13,6 +13,7 @@ from meshchatx.src.backend.map_overlay_manager import (
     CONFIG_CLAMPS,
     clamp_overlay_config_value,
 )
+from meshchatx.src.backend.meshchat_utils import highest_stamp_cost
 
 logger = logging.getLogger("meshchatx")
 
@@ -406,32 +407,24 @@ class ReticulumMeshChatConfigUpdateMixin:
             value = self._coerce_int(data["lxmf_inbound_stamp_cost"])
             if value is None:
                 value = self.config.lxmf_inbound_stamp_cost.get()
-            # 0 disables inbound stamps, and otherwise clamp to 1-254 (LXMF/LXMRouter)
-            if value < 0:
-                value = 0
-            elif value >= 255:
-                value = 254
-            # If block strangers is active, store the desired value for later restore
-            # but keep the enforced max cost active
-            if self.config.block_all_from_strangers.get():
-                self.config.lxmf_inbound_stamp_cost_before_block.set(value)
-            else:
-                self.config.lxmf_inbound_stamp_cost.set(value)
-                # update the inbound stamp cost on the delivery destination
-                self.message_router.set_inbound_stamp_cost(
-                    self.local_lxmf_destination.hash,
-                    value,
-                )
-                if value > 0:
-                    self.message_router.enforce_stamps()
-                elif hasattr(self.message_router, "ignore_stamps"):
-                    self.message_router.ignore_stamps()
-                # Re-announce to update the stamp cost, debounced so rapid
-                # config saves collapse into one trailing wire announce.
-                self._queue_config_change_announce(
-                    self.current_context,
-                    "lxmf_delivery",
-                )
+            # 0 disables inbound stamps. LXMF refuses anything at its cap or above.
+            value = max(0, min(value, highest_stamp_cost()))
+            self.config.lxmf_inbound_stamp_cost.set(value)
+            # update the inbound stamp cost on the delivery destination
+            self.message_router.set_inbound_stamp_cost(
+                self.local_lxmf_destination.hash,
+                value,
+            )
+            if value > 0:
+                self.message_router.enforce_stamps()
+            elif hasattr(self.message_router, "ignore_stamps"):
+                self.message_router.ignore_stamps()
+            # Re-announce to update the stamp cost, debounced so rapid
+            # config saves collapse into one trailing wire announce.
+            self._queue_config_change_announce(
+                self.current_context,
+                "lxmf_delivery",
+            )
 
         # update propagation node stamp cost (for messages propagated through your node)
         if "lxmf_propagation_node_stamp_cost" in data:
@@ -909,53 +902,9 @@ class ReticulumMeshChatConfigUpdateMixin:
 
         if "block_all_from_strangers" in data:
             new_value = self._parse_bool(data["block_all_from_strangers"])
-            old_value = self.config.block_all_from_strangers.get()
             self.config.block_all_from_strangers.set(new_value)
-            if new_value and not old_value:
-                # Enabling block strangers: save current stamp cost and set to max
-                current_cost = self.config.lxmf_inbound_stamp_cost.get()
-                if not isinstance(current_cost, int):
-                    current_cost = 0
-                if current_cost < 0:
-                    current_cost = 0
-                elif current_cost > 254:
-                    current_cost = 254
-                self.config.lxmf_inbound_stamp_cost_before_block.set(current_cost)
-                self.config.lxmf_inbound_stamp_cost.set(254)
-                if self.message_router and self.local_lxmf_destination:
-                    self.message_router.set_inbound_stamp_cost(
-                        self.local_lxmf_destination.hash,
-                        254,
-                    )
-                    self.message_router.enforce_stamps()
-                    self._queue_config_change_announce(
-                        self.current_context,
-                        "lxmf_delivery",
-                    )
-            elif not new_value and old_value:
-                # Disabling block strangers: restore previous stamp cost.
-                # Zero is a valid prior cost (stamps off). Only fall back to 8
-                # when no prior cost was saved (sentinel outside 0..254).
-                saved = self.config.lxmf_inbound_stamp_cost_before_block.get()
-                if isinstance(saved, int) and 0 <= saved <= 254:
-                    restore_cost = saved
-                else:
-                    restore_cost = 8
-                self.config.lxmf_inbound_stamp_cost.set(restore_cost)
-                self.config.lxmf_inbound_stamp_cost_before_block.set(-1)
-                if self.message_router and self.local_lxmf_destination:
-                    self.message_router.set_inbound_stamp_cost(
-                        self.local_lxmf_destination.hash,
-                        restore_cost,
-                    )
-                    if restore_cost > 0:
-                        self.message_router.enforce_stamps()
-                    elif hasattr(self.message_router, "ignore_stamps"):
-                        self.message_router.ignore_stamps()
-                    self._queue_config_change_announce(
-                        self.current_context,
-                        "lxmf_delivery",
-                    )
+            # Strangers are refused when their message arrives. Contacts and group
+            # members must still get through, so the stamp cost is left alone.
             self.sync_telephone_call_policy()
 
         # update flood protection settings

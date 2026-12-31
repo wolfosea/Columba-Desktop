@@ -7,53 +7,41 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
 
+import LXMF
 import pytest
 
 from meshchatx.meshchat import ReticulumMeshChat
+from meshchatx.src.backend.meshchat_utils import (
+    highest_stamp_cost,
+    stamp_cost_is_usable,
+)
 
 
+@pytest.mark.parametrize("cost", [0, 8])
 @pytest.mark.asyncio
-async def test_block_all_restore_preserves_zero_stamp_cost():
-    """Disabling block-all must restore stamps-off (0), not fall back to 8."""
+async def test_blocking_strangers_leaves_the_stamp_cost_alone(cost):
+    """LXMF refuses the old cost of 254, and then nobody at all could be received."""
     app = MagicMock(spec=ReticulumMeshChat)
     app.config = MagicMock()
-    app.message_router = None
-    app.local_lxmf_destination = None
+    app.config.lxmf_inbound_stamp_cost.get.return_value = cost
     app._parse_bool = staticmethod(ReticulumMeshChat._parse_bool)
     app.sync_telephone_call_policy = MagicMock()
     app.send_config_to_websocket_clients = AsyncMock()
     app.send_active_sessions_to_websocket_clients = AsyncMock()
 
-    stamp_cost = {"v": 0}
-    before = {"v": -1}
-    block = {"v": False}
-
-    app.config.lxmf_inbound_stamp_cost.get.side_effect = lambda: stamp_cost["v"]
-    app.config.lxmf_inbound_stamp_cost.set.side_effect = lambda v: (
-        stamp_cost.__setitem__(
-            "v",
-            v,
-        )
-    )
-    app.config.lxmf_inbound_stamp_cost_before_block.get.side_effect = lambda: before[
-        "v"
-    ]
-    app.config.lxmf_inbound_stamp_cost_before_block.set.side_effect = lambda v: (
-        before.__setitem__("v", v)
-    )
-    app.config.block_all_from_strangers.get.side_effect = lambda: block["v"]
-    app.config.block_all_from_strangers.set.side_effect = lambda v: block.__setitem__(
-        "v",
-        v,
-    )
-
     await ReticulumMeshChat.update_config(app, {"block_all_from_strangers": True})
-    assert stamp_cost["v"] == 254
-    assert before["v"] == 0
 
-    await ReticulumMeshChat.update_config(app, {"block_all_from_strangers": False})
-    assert stamp_cost["v"] == 0
-    assert before["v"] == -1
+    app.config.block_all_from_strangers.set.assert_called_once_with(True)
+    app.config.lxmf_inbound_stamp_cost.set.assert_not_called()
+
+
+def test_only_costs_that_lxmf_accepts_are_usable():
+    router = LXMF.LXMRouter.__new__(LXMF.LXMRouter)
+    destination = MagicMock()
+    router.delivery_destinations = {b"x": destination}
+    for cost in (0, 8, highest_stamp_cost(), highest_stamp_cost() + 1, 254):
+        accepted = router.set_inbound_stamp_cost(b"x", cost)
+        assert stamp_cost_is_usable(cost) is accepted
 
 
 def test_enable_disable_pass_rollback_interfaces():

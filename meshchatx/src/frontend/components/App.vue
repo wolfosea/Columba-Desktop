@@ -136,6 +136,7 @@
         <ChangelogModal ref="changelogModal" :app-version="appInfo?.version" />
         <ChannelPromptModal ref="channelPromptModal" />
         <TutorialModal ref="tutorialModal" />
+        <ProfileGate v-if="showMainShell && !isPopoutMode" :blocked="Boolean(tutorialModal?.visible)" />
         <AndroidStorageChoicePrompt
             ref="androidStorageUpgradePrompt"
             variant="upgrade"
@@ -210,6 +211,8 @@ import IntegrityWarningModal from "./IntegrityWarningModal.vue";
 import ChangelogModal from "./ChangelogModal.vue";
 import ChannelPromptModal from "./ChannelPromptModal.vue";
 import TutorialModal from "./TutorialModal.vue";
+import ProfileGate from "./columba/ProfileGate.vue";
+import { useColumbaStore } from "../js/stores/columbaStore.js";
 import {
     channelBadgeClass,
     channelLabelKey,
@@ -422,6 +425,7 @@ const commandPalette = ref(null);
 const changelogModal = ref(null);
 const channelPromptModal = ref(null);
 const tutorialModal = ref(null);
+onMounted(() => useColumbaStore().start());
 const androidStorageUpgradePrompt = ref(null);
 const postInstallPromptHost = ref(null);
 

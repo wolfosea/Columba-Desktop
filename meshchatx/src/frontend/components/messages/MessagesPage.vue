@@ -13,14 +13,14 @@
         />
         <MessagesSidebar
             v-if="!isPopoutMode"
-            :class="{ 'hidden sm:flex': destinationHash }"
+            :class="{ 'hidden sm:flex': destinationHash || groupId }"
             :sidebar-position="messagesSidebarPosition"
             :collapsed="messagesListSidebarCollapsed"
             :conversations="conversations"
             :peers="peers"
             :folders="folders"
             :selected-folder-id="selectedFolderId"
-            :selected-destination-hash="selectedPeer?.destination_hash || ''"
+            :selected-destination-hash="groupId || selectedPeer?.destination_hash || ''"
             :conversation-search-term="conversationSearchTerm"
             :filter-unread-only="filterUnreadOnly"
             :filter-failed-only="filterFailedOnly"
@@ -62,7 +62,9 @@
             @open-in-split="openPeerInSplit"
         />
 
+        <GroupChat v-if="groupId" :group-id="groupId" />
         <MessagesPanesContainer
+            v-else
             :destination-hash="destinationHash"
             :visible-panes="visiblePanes"
             :resizing-pane-ids="resizingPaneIds"
@@ -95,7 +97,7 @@
 
         <MessagesMobileComposeButton
             :is-popout-mode="isPopoutMode"
-            :destination-hash="destinationHash"
+            :destination-hash="destinationHash || groupId"
             :open-mobile-compose="openMobileCompose"
         />
 
@@ -179,10 +181,12 @@ const props = defineProps({
         required: false,
         default: null,
     },
+    groupId: { type: String, default: null },
 });
 
 import AppModal from "../AppModal.vue";
 import QrScannerDialog from "../QrScannerDialog.vue";
+import GroupChat from "../columba/GroupChat.vue";
 import MessagesSidebar from "./MessagesSidebar.vue";
 import MessagesPanesContainer from "./MessagesPanesContainer.vue";
 import MessagesIngestPaperModal from "./MessagesIngestPaperModal.vue";

@@ -138,6 +138,54 @@
         },
         {
             "method": "GET",
+            "path": "/api/v1/columba/groups"
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/columba/groups"
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/columba/groups/files/{message_id}/{position}"
+        },
+        {
+            "method": "DELETE",
+            "path": "/api/v1/columba/groups/{group_id}"
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/columba/groups/{group_id}"
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/columba/groups/{group_id}/messages"
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/columba/groups/{group_id}/messages/{message_id}/react"
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/columba/groups/{group_id}/messages/{message_id}/resend"
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/columba/groups/{group_id}/{action}"
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/columba/people"
+        },
+        {
+            "method": "GET",
+            "path": "/api/v1/columba/team"
+        },
+        {
+            "method": "POST",
+            "path": "/api/v1/columba/team/{action}"
+        },
+        {
+            "method": "GET",
             "path": "/api/v1/community-interfaces"
         },
         {

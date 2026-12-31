@@ -857,3 +857,15 @@ a[aria-disabled="true"] {
     border-radius: 22px;
     background-clip: padding-box;
 }
+
+/* Tick boxes and radio buttons follow the theme, as in Columba. */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--color-sem-accent);
+    --tw-ring-color: var(--color-sem-accent);
+}
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    background-color: var(--color-sem-accent);
+    border-color: var(--color-sem-accent);
+}

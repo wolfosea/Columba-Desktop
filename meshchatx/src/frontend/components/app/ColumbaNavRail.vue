@@ -73,6 +73,7 @@ import MaterialDesignIcon from "../MaterialDesignIcon.vue";
 import LanguageSelector from "../LanguageSelector.vue";
 import LxmfUserIcon from "../LxmfUserIcon.vue";
 import AppSidebarAccountFooter from "../layout/AppSidebarAccountFooter.vue";
+import { useColumbaStore } from "../../js/stores/columbaStore.js";
 import { activeRailId, columbaRailItems } from "../../js/columbaNav.js";
 
 const props = defineProps({
@@ -95,11 +96,12 @@ const props = defineProps({
 });
 
 const route = useRoute();
+const columba = useColumbaStore();
 const { t } = useI18n({ useScope: "global" });
 const accountOpen = ref(false);
 const accountRoot = ref(null);
 
-const rail = computed(() => columbaRailItems(props.items));
+const rail = computed(() => columbaRailItems(props.items, { isMember: columba.isMember }));
 const activeId = computed(() => activeRailId(route?.name, [...rail.value.main, ...rail.value.end]));
 
 /** One destination: icon in a pill, label under it, as in Columba's bar. */

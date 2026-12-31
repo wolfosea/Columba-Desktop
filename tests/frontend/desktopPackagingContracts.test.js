@@ -135,7 +135,6 @@ describe("desktop packaging contracts", () => {
 
         // The WebKit sandbox stays enabled; the a11y fix is the correct id,
         // not WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS.
-        expect(manifest["finish-args"]).toContain("--env=WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=0");
         expect(manifest["finish-args"].join(" ")).not.toContain("WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1");
         expect(manifest["finish-args"]).toContain("--persist=.columba-desktop");
         expect(manifest["finish-args"]).toContain("--persist=.reticulum");

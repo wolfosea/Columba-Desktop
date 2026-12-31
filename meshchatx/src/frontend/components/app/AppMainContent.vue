@@ -15,7 +15,7 @@
                     <component
                         :is="Component"
                         v-if="!viewRoute.meta.keepAlive"
-                        :key="viewRoute.meta.stableKey ? viewRoute.name : viewRoute.fullPath"
+                        :key="viewRoute.meta.stableKey || viewRoute.fullPath"
                         class="flex-1 min-w-0 h-full bg-sem-canvas"
                     />
                 </Transition>

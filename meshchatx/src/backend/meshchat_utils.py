@@ -9,12 +9,28 @@ import signal
 import threading
 
 import LXMF
+import RNS
 import RNS.vendor.umsgpack as msgpack
 from LXMF import LXMRouter
 
 from meshchatx.src.backend.constants import MIN_ANNOUNCE_INTERVAL_SECONDS
 
 logger = logging.getLogger(__name__)
+
+
+def highest_stamp_cost() -> int:
+    """Return the highest inbound stamp cost LXMF accepts."""
+    cap = getattr(RNS.Transport, "STAMP_COST_CAP", None)
+    return cap - 1 if isinstance(cap, int) else 99
+
+
+def stamp_cost_is_usable(value) -> bool:
+    """Whether LXMF will accept this inbound stamp cost. 0 means no stamps."""
+    return (
+        isinstance(value, int)
+        and not isinstance(value, bool)
+        and 0 <= value <= highest_stamp_cost()
+    )
 
 
 def create_lxmf_router(

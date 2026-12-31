@@ -34,7 +34,10 @@ from meshchatx.src.backend.lxmf_inbound_policy import (
 from meshchatx.src.backend.map_data_manager import MapDataManager
 from meshchatx.src.backend.map_manager import MapManager
 from meshchatx.src.backend.map_overlay_manager import MapOverlayManager
-from meshchatx.src.backend.meshchat_utils import create_lxmf_router
+from meshchatx.src.backend.meshchat_utils import (
+    create_lxmf_router,
+    stamp_cost_is_usable,
+)
 from meshchatx.src.backend.message_handler import MessageHandler
 from meshchatx.src.backend.nomadnet_utils import NomadNetworkManager
 from meshchatx.src.backend.repository_server_manager import RepositoryServerManager
@@ -355,13 +358,12 @@ class IdentityContext:
         )
 
         inbound_stamp_cost = self.config.lxmf_inbound_stamp_cost.get()
-        if (
-            self.config.block_all_from_strangers.get()
-            and isinstance(inbound_stamp_cost, int)
-            and inbound_stamp_cost < 254
-        ):
-            inbound_stamp_cost = 254
-            self.config.lxmf_inbound_stamp_cost.set(254)
+        # Blocking strangers used to store a cost of 254. LXMF refuses costs that
+        # high, which left this address unable to receive from anyone.
+        if not stamp_cost_is_usable(inbound_stamp_cost):
+            saved = self.config.lxmf_inbound_stamp_cost_before_block.get()
+            inbound_stamp_cost = saved if stamp_cost_is_usable(saved) else 8
+            self.config.lxmf_inbound_stamp_cost.set(inbound_stamp_cost)
         self.local_lxmf_destination = self.message_router.register_delivery_identity(
             identity=self.identity,
             display_name=self.config.display_name.get(),
@@ -395,10 +397,17 @@ class IdentityContext:
             lambda: self,
         )
 
-        from meshchatx.src.backend.columba.group_service import GroupService
+        from meshchatx.src.backend.columba.group_service import (
+            GroupService,
+            accept_without_stamps,
+        )
+        from meshchatx.src.backend.columba.team_service import TeamService
 
+        accept_without_stamps(self.message_router)
         self.columba_groups = GroupService(self, self.app)
+        self.columba_team = TeamService(self, self.app, self.columba_groups)
         self.columba_groups.start()
+        self.columba_team.start()
 
         self.message_router.register_delivery_callback(
             lambda msg: self.app.on_lxmf_delivery(msg, context=self),
@@ -981,6 +990,7 @@ class IdentityContext:
         if self.columba_groups is not None:
             self.columba_groups.stop()
             self.columba_groups = None
+            self.columba_team = None
         # Let an in-flight deferred setup notice running=False and exit before
         # we null managers it may still be assigning.
         finished = getattr(self, "_deferred_setup_finished", None)

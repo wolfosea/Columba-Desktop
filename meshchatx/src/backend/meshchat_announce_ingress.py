@@ -412,8 +412,9 @@ class ReticulumMeshChatAnnounceIngressMixin:
                 _rns.drop_path(destination_hash)
             return
 
-        if ctx.columba_groups is not None:
-            ctx.columba_groups.on_announce(destination_hash)
+        groups = getattr(ctx, "columba_groups", None)
+        if groups is not None:
+            groups.on_announce(destination_hash)
 
         if not ctx.announce_manager.is_storing_announce_for_aspect(aspect):
             return

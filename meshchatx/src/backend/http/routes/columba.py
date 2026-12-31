@@ -28,7 +28,6 @@ from meshchatx.src.backend.http.uploads import (
 
 # A recording arrives as uncompressed audio and is made smaller here.
 MAX_RECORDING_BYTES = 64 * 1024 * 1024
-PREFIX = API_V1_PREFIX + "/columba"
 
 # Only plain picture types are shown in the page. Anything else is a download.
 PICTURES = {"png", "jpg", "jpeg", "gif", "webp", "bmp", "avif"}
@@ -82,12 +81,12 @@ def register_columba_routes(routes, app):
             raise GroupError("Still starting. Try again in a moment")
         return service
 
-    @routes.get(PREFIX + "/groups")
+    @routes.get(API_V1_PREFIX + "/columba/groups")
     @_handler()
     def groups_list(request, data):
         return {"groups": groups().summaries()}
 
-    @routes.get(PREFIX + "/people")
+    @routes.get(API_V1_PREFIX + "/columba/people")
     @_handler()
     def people(request, data):
         config = app.current_context.config
@@ -98,7 +97,7 @@ def register_columba_routes(routes, app):
             ),
         }
 
-    @routes.post(PREFIX + "/groups")
+    @routes.post(API_V1_PREFIX + "/columba/groups")
     @_handler()
     def groups_create(request, data):
         members = data.get("members")
@@ -113,17 +112,17 @@ def register_columba_routes(routes, app):
             )
         }
 
-    @routes.get(PREFIX + "/groups/{group_id}")
+    @routes.get(API_V1_PREFIX + "/columba/groups/{group_id}")
     @_handler()
     def group_detail(request, data):
         return groups().detail(request.match_info["group_id"])
 
-    @routes.delete(PREFIX + "/groups/{group_id}")
+    @routes.delete(API_V1_PREFIX + "/columba/groups/{group_id}")
     @_handler()
     def group_delete(request, data):
         groups().delete(request.match_info["group_id"])
 
-    @routes.post(PREFIX + "/groups/{group_id}/messages")
+    @routes.post(API_V1_PREFIX + "/columba/groups/{group_id}/messages")
     @_handler(MAX_RECORDING_BYTES)
     def group_send(request, data):
         attachment = _attachment(data)
@@ -141,7 +140,9 @@ def register_columba_routes(routes, app):
             )
         }
 
-    @routes.post(PREFIX + "/groups/{group_id}/messages/{message_id}/react")
+    @routes.post(
+        API_V1_PREFIX + "/columba/groups/{group_id}/messages/{message_id}/react"
+    )
     @_handler()
     def group_react(request, data):
         groups().react(
@@ -150,12 +151,14 @@ def register_columba_routes(routes, app):
             str(data.get("emoji") or ""),
         )
 
-    @routes.post(PREFIX + "/groups/{group_id}/messages/{message_id}/resend")
+    @routes.post(
+        API_V1_PREFIX + "/columba/groups/{group_id}/messages/{message_id}/resend"
+    )
     @_handler()
     def group_resend(request, data):
         groups().resend(request.match_info["message_id"])
 
-    @routes.get(PREFIX + "/groups/files/{message_id}/{position}")
+    @routes.get(API_V1_PREFIX + "/columba/groups/files/{message_id}/{position}")
     @_handler()
     def group_file(request, data):
         position = request.match_info["position"]
@@ -183,7 +186,7 @@ def register_columba_routes(routes, app):
             body=found["data"], content_type=content_type, headers=headers
         )
 
-    @routes.post(PREFIX + "/groups/{group_id}/{action}")
+    @routes.post(API_V1_PREFIX + "/columba/groups/{group_id}/{action}")
     @_handler()
     def group_action(request, data):
         service = groups()
@@ -212,6 +215,44 @@ def register_columba_routes(routes, app):
             service.add_member(group_id, str(data.get("hash") or ""))
         elif action == "remove-member":
             service.remove_member(group_id, str(data.get("hash") or ""))
+        else:
+            return http_not_found("Unknown action")
+        return None
+
+    def team():
+        groups()
+        return app.current_context.columba_team
+
+    @routes.get(API_V1_PREFIX + "/columba/team")
+    @_handler()
+    def team_overview(request, data):
+        return team().overview()
+
+    @routes.post(API_V1_PREFIX + "/columba/team/{action}")
+    @_handler()
+    def team_action(request, data):
+        service = team()
+        action = request.match_info["action"]
+        member = str(data.get("hash") or "")
+        if action == "mode":
+            service.set_mode(str(data.get("mode") or ""))
+        elif action == "enrol":
+            service.enrol(member)
+        elif action == "leave":
+            service.leave(str(data.get("pin") or ""))
+        elif action == "connect-radio":
+            service.connect_radio(str(data.get("port") or ""))
+        elif action == "confirm":
+            service.confirm(member)
+        elif action == "ask":
+            service.ask(member)
+        elif action == "remove":
+            service.remove(member)
+        elif action == "control":
+            service.control(member, data.get("ops", []), data.get("settings", {}))
+        elif action == "push":
+            typed = data.get("config")
+            return {"sent": service.push(typed if isinstance(typed, dict) else None)}
         else:
             return http_not_found("Unknown action")
         return None

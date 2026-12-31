@@ -73,6 +73,30 @@
         </div>
         <template v-else>
             <TextVoiceSwitch current="messages" class="bg-sem-surface" />
+            <div class="flex gap-2 bg-sem-surface px-3 pb-2">
+                <button
+                    type="button"
+                    class="secondary-chip flex-1 justify-center"
+                    data-testid="new-group"
+                    @click="newGroupOpen = true"
+                >
+                    <MaterialDesignIcon icon-name="account-multiple-plus" class="size-4" /> New group
+                </button>
+                <RouterLink
+                    v-if="!columba.isMember"
+                    :to="{ name: 'team' }"
+                    class="secondary-chip relative flex-1 justify-center"
+                    data-testid="team-button"
+                >
+                    <MaterialDesignIcon icon-name="account-group" class="size-4" /> Team
+                    <span
+                        v-if="columba.pendingRequests"
+                        class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-sem-action-danger px-1 text-[10px] text-sem-action-danger-text"
+                        >{{ columba.pendingRequests }}</span
+                    >
+                </RouterLink>
+            </div>
+            <NewGroupDialog v-model="newGroupOpen" />
             <!-- tabs (h-10 matches sidebar collapse row height) -->
             <div :class="['bg-sem-surface border-b border-sem-border', edgeBorderClass]">
                 <div class="-mb-px flex h-10 min-w-0 items-stretch" :class="{ 'flex-row-reverse': isRightSidebar }">
@@ -214,11 +238,14 @@
 <script setup>
 import { computed, reactive, ref, watch, nextTick, onMounted, onUnmounted, getCurrentInstance } from "vue";
 import { useI18n } from "vue-i18n";
+import { useRouter } from "vue-router";
 import { useConfigStore } from "../../js/stores/configStore";
 import { useIdentityStore } from "../../js/stores/identityStore";
 import { useNetworkStore } from "../../js/stores/networkStore";
 import Utils from "../../js/Utils";
 import DialogUtils from "../../js/DialogUtils";
+import NewGroupDialog from "../columba/NewGroupDialog.vue";
+import { mergeGroupRows, useColumbaStore } from "../../js/stores/columbaStore.js";
 import TextVoiceSwitch from "../app/TextVoiceSwitch.vue";
 import MaterialDesignIcon from "../MaterialDesignIcon.vue";
 import LxmfUserIcon from "../LxmfUserIcon.vue";
@@ -382,6 +409,10 @@ let _timeAgoInterval = null;
 let _smUpMql = null;
 let _smUpResize = null;
 
+const columba = useColumbaStore();
+const newGroupOpen = ref(false);
+const router = useRouter();
+
 const networkReady = computed(() => useNetworkStore().networkReady);
 const effectiveCollapsed = computed(() => props.collapsed && smUp.value);
 const collapsedSidebarConversations = computed(() => displayedConversations.value.slice(0, 5));
@@ -422,7 +453,15 @@ const isContextTargetPinned = computed(() =>
     Boolean(contextMenu.targetHash && pinnedSet.value.has(contextMenu.targetHash))
 );
 const displayedConversations = computed(() => {
-    const ordered = sortConversationsPinnedFirst(props.conversations, pinnedSet.value);
+    // Folders and the attachment filter are worked out by the server, for people only.
+    const groups =
+        selectionMode.value || props.selectedFolderId != null || props.filterHasAttachmentsOnly
+            ? []
+            : columba.asConversations.filter(groupMatches);
+    const ordered = sortConversationsPinnedFirst(
+        mergeGroupRows(props.conversations, groups, props.hasMoreConversations),
+        pinnedSet.value
+    );
     let filtered = ordered;
     if (convoFavOnly.value) {
         filtered = filtered.filter((c) => pinnedSet.value.has(c.destination_hash));
@@ -600,6 +639,11 @@ function toggleSelectConversation(hash) {
 }
 
 async function onRightClick(event, hash) {
+    // Everything a group offers is in its own info page.
+    if (columba.groups.some((group) => group.id === hash)) {
+        event?.preventDefault?.();
+        return;
+    }
     if (event && event.type === "contextmenu") {
         if (!shouldOpenCustomContextMenu(event)) {
             return;
@@ -757,6 +801,15 @@ async function liftBanishmentFromConversationMenu() {
     contextMenu.show = false;
 }
 
+function groupMatches(group) {
+    const term = (props.conversationSearchTerm || "").trim().toLowerCase();
+    return (
+        (!term || group.display_name.toLowerCase().includes(term)) &&
+        (!props.filterUnreadOnly || group.is_unread) &&
+        (!props.filterFailedOnly || group.failed_messages_count > 0)
+    );
+}
+
 function onConversationRowActivate(conversation) {
     if (conversationLongPressFired.value) {
         conversationLongPressFired.value = false;
@@ -803,10 +856,17 @@ function clearConversationLongPressTimer() {
 }
 
 function onConversationHover(conversation) {
+    if (conversation.is_group) {
+        return;
+    }
     emit("conversation-hover", conversation);
 }
 
 function onConversationClick(conversation) {
+    if (conversation.is_group) {
+        router.push({ name: "group", params: { groupId: conversation.group_id } });
+        return;
+    }
     if (isBlocked(conversation.destination_hash)) {
         return;
     }

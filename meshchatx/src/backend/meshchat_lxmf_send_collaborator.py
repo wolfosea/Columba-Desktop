@@ -554,9 +554,8 @@ class LxmfSend(AppCollaborator):
 
             # Group and team messages have their own rules about who may send
             # them, and never belong in the one to one chats.
-            if ctx.columba_groups is not None and ctx.columba_groups.handle(
-                lxmf_message,
-            ):
+            groups = getattr(ctx, "columba_groups", None)
+            if groups is not None and groups.handle(lxmf_message) is True:
                 return
 
             # track incoming message timestamps for flood protection

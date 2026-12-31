@@ -146,13 +146,18 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { listNavItems } from "../../js/registries/navRegistry";
+import { useColumbaStore } from "../../js/stores/columbaStore.js";
 import { activeRailId } from "../../js/columbaNav.js";
 
 const route = useRoute();
+const columba = useColumbaStore();
 const { t } = useI18n({ useScope: "global" });
 
 /** Columba titles each screen with its tab name. */
 const pageTitle = computed(() => {
+    if (route?.name === "team") {
+        return columba.isMember ? t("app.settings") : "Team";
+    }
     const items = listNavItems().filter((item) => item.route);
     const item = items.find((entry) => entry.id === activeRailId(route?.name, items));
     return item ? item.label || t(item.labelKey) : t("app.name");

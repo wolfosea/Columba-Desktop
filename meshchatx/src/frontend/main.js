@@ -108,8 +108,21 @@ const router = createRouter({
             name: "messages",
             path: "/messages/:destinationHash?",
             props: true,
-            meta: { stableKey: true },
+            meta: { stableKey: "messages" },
             component: () => import("./components/messages/MessagesPage.vue"),
+        },
+        {
+            // The same page with a group open, so the chat list stays as it is.
+            name: "group",
+            path: "/groups/:groupId",
+            props: true,
+            meta: { stableKey: "messages" },
+            component: () => import("./components/messages/MessagesPage.vue"),
+        },
+        {
+            name: "team",
+            path: "/team",
+            component: () => import("./components/columba/TeamPage.vue"),
         },
         {
             name: "contacts",
@@ -376,6 +389,7 @@ import { handleApiAuthError, resolveAuthNavigation } from "./js/authSessionSync.
 import { reportFatalError, clearFatalError, default as fatalErrorState } from "./js/fatalErrorState.js";
 import { showBootSplashFatalError } from "./js/bootSplashError.js";
 import { applyRenderMode } from "./js/renderMode.js";
+import { useColumbaStore } from "./js/stores/columbaStore.js";
 
 function setBootSplashLine(text) {
     const splash = typeof document !== "undefined" ? document.getElementById("meshchatx-boot-splash") : null;
@@ -514,7 +528,8 @@ if (networkReady) {
     router.beforeEach(async (to, _from, next) => {
         const decision = await resolveAuthNavigation(to, window.api);
         if (decision.allow) {
-            next();
+            // Team members can't reach the network settings, however they try.
+            next(useColumbaStore().memberMayOpen(to.name) ? undefined : { name: "team" });
             return;
         }
         next(decision.redirect);

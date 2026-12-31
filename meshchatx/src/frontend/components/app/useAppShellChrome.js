@@ -28,6 +28,7 @@ import ToastUtils from "../../js/ToastUtils";
 import { channelBadgeClass, channelLabelKey, normalizeReleaseChannel } from "../../js/releaseChannel.js";
 import { formatSecondsAgo } from "./appFormat.js";
 import { resolveEffectiveTheme, shellCanvasBackgroundStyle } from "../../theme/themeEngine.js";
+import { useColumbaStore } from "../../js/stores/columbaStore.js";
 
 export function useAppShellChrome(options) {
     const {
@@ -79,7 +80,7 @@ export function useAppShellChrome(options) {
     function navBadgeCount(item) {
         const source = item?.badge?.source;
         if (source === "unreadConversationsCount") {
-            return unreadConversationsCount.value;
+            return unreadConversationsCount.value + useColumbaStore().unread;
         }
         if (source === "relayChatUnreadCount") {
             return relayChatUnreadCount.value;
