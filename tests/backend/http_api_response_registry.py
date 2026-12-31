@@ -748,6 +748,13 @@ HTTP_JSON_GET_CONTRACTS: tuple[HttpJsonContract, ...] = (
 )
 
 HTTP_JSON_GET_CONTRACT_EXCLUDED: tuple[str, ...] = (
+    # Covered by test_columba_groups.py and test_columba_location.py.
+    "/api/v1/columba/groups",
+    "/api/v1/columba/groups/files/{message_id}/{position}",
+    "/api/v1/columba/groups/{group_id}",
+    "/api/v1/columba/location",
+    "/api/v1/columba/people",
+    "/api/v1/columba/team",
     "/api/v1/auth/oidc/callback",
     "/api/v1/auth/oidc/login",
     "/api/v1/database/backup/download",
