@@ -13,7 +13,7 @@ flatpak --user install -y --noninteractive "$bundle"
 
 bash "$(dirname "$0")/open-twice.sh" "$log" "$shot" flatpak run "$id"
 
-if grep -qs 'INTEGRITY WARNING' "$log"; then
+if grep -qs 'Backend tampering detected' "$log"; then
     echo "packing changed the app's files" >&2
     exit 1
 fi
