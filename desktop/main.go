@@ -254,6 +254,11 @@ func main() {
 		winW = min(winW, scr.WorkArea.Width*9/10)
 		winH = min(winH, scr.WorkArea.Height*9/10)
 	}
+	winW, winH, startMaximised := savedMainWindowSize(s.storageDir, winW, winH)
+	startState := application.WindowStateNormal
+	if startMaximised {
+		startState = application.WindowStateMaximised
+	}
 	mainLoadURL := appSrv.Origin() + "/__shell/loading.html?theme=" + effectiveTheme
 	win := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Name:             "main",
@@ -261,6 +266,7 @@ func main() {
 		Width:            winW,
 		Height:           winH,
 		InitialPosition:  application.WindowCentered,
+		StartState:       startState,
 		MinWidth:         900,
 		MinHeight:        600,
 		URL:              mainLoadURL,

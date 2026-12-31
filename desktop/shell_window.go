@@ -138,23 +138,40 @@ func (s *shellState) skipStartupWindowPersist(x, y, width, height int) bool {
 }
 
 // restoreWindowState reapplies the persisted main-window geometry when safe.
+//
+// It runs before app.Run, when there is no main loop yet. SetSize waits for
+// that loop, so calling it here blocks forever and no window ever opens. The
+// saved size goes in through the window options instead (savedMainWindowSize),
+// and the rest is applied when the window is first shown.
 func (s *shellState) restoreWindowState(win *application.WebviewWindow) {
 	st, ok := settings.LoadWindowState(s.storageDir)
 	if !ok {
 		return
 	}
-	plan, applied := s.applySavedMainWindowGeometry(win)
-	if !applied {
+	plan := settings.PlanWindowRestore(st, s.screenRects(), mainWindowMinW, mainWindowMinH)
+	if !plan.RestoreSize {
 		return
 	}
 	s.noteWindowGeometryRestored(plan, st)
 	var firstShow sync.Once
 	win.RegisterHook(events.Common.WindowShow, func(*application.WindowEvent) {
 		firstShow.Do(func() {
-			s.applySavedMainWindowGeometry(win)
-			s.noteMainWindowShownAfterRestore()
+			go func() {
+				s.applySavedMainWindowGeometry(win)
+				s.noteMainWindowShownAfterRestore()
+			}()
 		})
 	})
+}
+
+// savedMainWindowSize returns the size to create the main window with: the
+// saved one when it is usable, otherwise the given default.
+func savedMainWindowSize(storageDir string, width, height int) (int, int, bool) {
+	st, ok := settings.LoadWindowState(storageDir)
+	if !ok || !settings.PlanWindowRestore(st, nil, mainWindowMinW, mainWindowMinH).RestoreSize {
+		return width, height, false
+	}
+	return st.Width, st.Height, st.Maximized
 }
 
 // armWindowStateSaver persists the main-window geometry on a debounce so

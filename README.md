@@ -17,6 +17,10 @@ an unofficial fork of [MeshChatX](https://github.com/Quad4-Software/MeshChatX) w
 
 ## Download 0.1.1
 
+> **Known fault in 0.1.1:** the app opens the first time, then shows no window after that. The fix, 0.1.2, is being
+> built. Until then, end `columba-desktop` in Task Manager (or restart), then delete `desktop-window-state.json` from
+> the `.columba-desktop` folder in your home folder before each start. Your identity and messages are not affected.
+
 | Your computer | File |
 |---|---|
 | Windows, 64-bit | [Installer (.exe)](https://github.com/wolfosea/Columba-Desktop/releases/download/v0.1.1/ColumbaDesktop-0.1.1-windows-installer.exe) |

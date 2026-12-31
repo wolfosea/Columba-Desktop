@@ -1,3 +1,9 @@
+## [0.1.2] - 2026-12-31
+
+### Fixed
+
+- The app opened the first time, then froze without a window on every later start. This affected Windows and Linux in 0.1.0 and 0.1.1.
+
 ## [0.1.1] - 2026-12-31
 
 ### Added
