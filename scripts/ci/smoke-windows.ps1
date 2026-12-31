@@ -3,6 +3,8 @@
 # has saved data and window settings, which the first does not.
 param([Parameter(Mandatory)][string]$Zip)
 $ErrorActionPreference = "Stop"
+# Earlier build steps leave a Unix style PATH behind.
+$env:PATH = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0;$env:PATH"
 
 $dir = Join-Path $env:RUNNER_TEMP "columba-smoke"
 Expand-Archive -Path $Zip -DestinationPath $dir -Force
