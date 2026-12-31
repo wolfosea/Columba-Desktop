@@ -36,3 +36,4 @@ foreach ($start in 1, 2) {
     }
 }
 Write-Host "windows smoke test ok"
+exit 0 # taskkill can leave a non-zero code when a child has already gone

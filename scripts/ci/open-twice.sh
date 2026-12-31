@@ -14,7 +14,7 @@ screen=$!
 trap 'kill "$screen" 2>/dev/null || true' EXIT
 export DISPLAY=:99
 
-ready() { grep -cs 'Network stack ready' "$log" || true; }
+ready() { if [ -f "$log" ]; then grep -c "Network stack ready" "$log" || true; else echo 0; fi; }
 
 for start in 1 2; do
     dbus-run-session -- "$@" >"app-run-$start.log" 2>&1 &
@@ -30,7 +30,7 @@ for start in 1 2; do
     sleep 10
     import -window root "$shot" || true
     if [ "$ok" != 1 ] || ! kill -0 "$app" 2>/dev/null; then
-        tail -40 "app-run-$start.log" "$log" || true
+        tail -n 40 "app-run-$start.log" "$log" || true
         echo "start $start did not work" >&2
         exit 1
     fi
