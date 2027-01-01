@@ -16,6 +16,7 @@ const FONT_STYLE_ID = "meshchat-font-loader";
 const FONT_FACE_ID = "meshchat-custom-font-face";
 
 const BUNDLED_FONTS = {
+    jost: '"Jost", ui-sans-serif, system-ui, sans-serif',
     "noto-sans": '"Noto Sans", ui-sans-serif, system-ui, sans-serif',
     inter: '"Inter", ui-sans-serif, system-ui, sans-serif',
     "jetbrains-mono": '"JetBrains Mono", ui-monospace, monospace',

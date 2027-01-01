@@ -42,6 +42,7 @@
                 <span v-if="searchActive" class="settings-nav__count">{{ matchCount(tab.id) }}</span>
             </span>
             <span class="settings-nav__description">{{ $t(tab.descriptionKey) }}</span>
+            <MaterialDesignIcon icon-name="chevron-right" class="settings-nav__chevron" />
         </button>
     </nav>
 </template>
@@ -99,29 +100,28 @@ function onTabClick(tabId: string) {
 @reference "../../style.css";
 
 .settings-nav {
-    @apply flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-x-visible lg:pb-0 lg:gap-0.5 lg:w-52 lg:shrink-0 lg:sticky lg:top-24 lg:self-start;
+    @apply flex flex-col w-full;
 }
 
 .settings-nav__mode {
-    @apply flex gap-0.5 rounded-xl border border-sem-border bg-sem-surface-muted p-1 shrink-0 lg:mb-2 lg:w-full;
+    @apply flex self-end gap-4 mb-1;
 }
 
 .settings-nav__mode-btn {
-    @apply flex-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-sem-fg-muted transition-colors hover:text-sem-fg;
+    @apply border-b-2 border-transparent py-1 text-xs font-semibold text-sem-fg-muted transition-colors hover:text-sem-fg;
 }
 
 .settings-nav__mode-btn--active {
-    @apply bg-sem-surface text-sem-fg shadow-xs;
+    @apply border-sem-accent text-sem-fg;
 }
 
 .settings-nav__tab {
-    @apply flex flex-col items-start gap-0.5 rounded-xl border border-transparent px-3 py-2.5 text-left transition-colors shrink-0 lg:w-full;
-    @apply text-sem-fg-muted hover:bg-sem-surface-muted;
-    @apply max-lg:items-center max-lg:justify-center max-lg:px-2.5;
+    @apply relative flex flex-col items-start gap-0.5 border-b border-sem-border py-3.5 pl-1 pr-10 text-left w-full transition-colors;
+    @apply text-sem-fg hover:bg-sem-surface;
 }
 
 .settings-nav__tab--active {
-    @apply border-sem-border bg-sem-surface text-sem-fg shadow-xs;
+    @apply text-sem-fg;
 }
 
 .settings-nav__tab--empty {
@@ -129,22 +129,26 @@ function onTabClick(tabId: string) {
 }
 
 .settings-nav__icon {
-    @apply size-5 shrink-0;
+    @apply size-5 shrink-0 text-sem-accent;
+}
+
+.settings-nav__chevron {
+    @apply absolute right-2 top-1/2 -translate-y-1/2 size-5 text-sem-fg-muted;
 }
 
 .settings-nav__label-row {
-    @apply flex items-center gap-2 w-full min-w-0 max-lg:w-auto;
+    @apply flex items-center gap-3 w-full min-w-0;
 }
 
 .settings-nav__label {
-    @apply text-sm font-semibold leading-tight min-w-0 truncate;
+    @apply text-base font-medium leading-tight min-w-0 truncate;
 }
 
 .settings-nav__count {
-    @apply ml-auto text-[10px] font-semibold tabular-nums rounded-md px-1.5 py-0.5 bg-sem-surface-muted text-sem-fg-muted;
+    @apply ml-auto text-[10px] font-semibold tabular-nums text-sem-fg-muted;
 }
 
 .settings-nav__description {
-    @apply hidden text-xs text-sem-fg-muted lg:block;
+    @apply block pl-8 text-xs text-sem-fg-muted;
 }
 </style>

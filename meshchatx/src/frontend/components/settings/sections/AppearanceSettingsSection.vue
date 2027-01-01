@@ -318,6 +318,7 @@
                         @change="onFontFamilyChange"
                     >
                         <option value="system">{{ $t("app.ui_font_system") }}</option>
+                        <option value="jost">Jost</option>
                         <option value="noto-sans">{{ $t("app.ui_font_noto_sans") }}</option>
                         <option value="inter">{{ $t("app.ui_font_inter") }}</option>
                         <option value="jetbrains-mono">{{ $t("app.ui_font_jetbrains_mono") }}</option>
@@ -708,6 +709,7 @@ const fontPreviewStyle = computed(() => {
         return { fontFamily: `"${name}", ui-sans-serif, system-ui, sans-serif` };
     }
     const stacks = {
+        jost: '"Jost", ui-sans-serif, system-ui, sans-serif',
         "noto-sans": '"Noto Sans", ui-sans-serif, system-ui, sans-serif',
         inter: '"Inter", ui-sans-serif, system-ui, sans-serif',
         "jetbrains-mono": '"JetBrains Mono", ui-monospace, monospace',

@@ -10,6 +10,9 @@
                     <div class="text-4xl font-black text-sem-fg leading-none tracking-tight">
                         {{ $t("about.app_name") }}
                     </div>
+                    <div class="text-sm text-sem-fg-muted" data-testid="about-developer">
+                        {{ $t("about.developed_by", { name: "Con411" }) }}
+                    </div>
                     <div class="flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:gap-y-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <div class="text-sm font-black uppercase tracking-[0.2em] text-sem-accent opacity-80">

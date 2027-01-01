@@ -12,6 +12,7 @@ injectMeshchatThemeVariables();
 
 window.DOMPurify = DOMPurify;
 import "./fonts/RobotoMonoNerdFont/font.css";
+import "./fonts/Jost/font.css";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/700.css";

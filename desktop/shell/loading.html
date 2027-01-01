@@ -80,6 +80,16 @@
         <link rel="stylesheet" href="./assets/css/desktop-shell.css" />
         <style>
             /* Warrigal's start screen: the dingo on black, gold progress. */
+            @font-face {
+                font-family: "Warrigal Title";
+                src: url("./assets/fonts/title-font.woff2") format("woff2");
+            }
+            .warrigal-title {
+                font-family: "Warrigal Title", ui-sans-serif, system-ui, sans-serif;
+                color: #c29a52 !important;
+                text-transform: uppercase;
+                letter-spacing: 0.28em;
+            }
             html,
             html.dark,
             body {
@@ -128,7 +138,7 @@
                         <div class="mb-2 flex justify-center">
                             <img class="warrigal-splash" src="./assets/images/splash.jpg" alt="" />
                         </div>
-                        <h1 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                        <h1 class="warrigal-title text-xl">
                             Warrigal
                         </h1>
                         <p id="status-line" class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">

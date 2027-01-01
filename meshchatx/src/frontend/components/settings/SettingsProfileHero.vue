@@ -14,7 +14,7 @@
                             v-model="config.display_name"
                             type="text"
                             :placeholder="$t('app.display_name_placeholder')"
-                            class="w-full rounded-xl border border-sem-border bg-sem-surface px-3 py-2 text-base font-semibold text-sem-fg focus:ring-2 focus:ring-sem-focus focus:border-sem-focus-border outline-hidden transition"
+                            class="w-full border-0 border-b border-sem-border bg-transparent px-0 py-2 text-base font-semibold text-sem-fg focus:ring-2 focus:ring-sem-focus focus:border-sem-focus-border outline-hidden transition"
                             @input="onDisplayNameChange"
                             @blur="onDisplayNameBlur"
                         />
@@ -25,20 +25,20 @@
                 </div>
             </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 mt-4 text-sm text-sem-fg-muted">
-            <div class="border border-sem-border py-3 px-3 sm:rounded-xl sm:bg-sem-surface-muted/40">
+        <div class="grid grid-cols-3 gap-3 mt-4 text-sm text-sem-fg-muted">
+            <div class="min-w-0">
                 <div class="text-xs uppercase tracking-wide">{{ $t("app.theme") }}</div>
                 <div class="font-semibold text-sem-fg capitalize">
                     {{ $t("app.theme_mode", { mode: config.theme }) }}
                 </div>
             </div>
-            <div class="border border-sem-border py-3 px-3 sm:rounded-xl sm:bg-sem-surface-muted/40">
+            <div class="min-w-0">
                 <div class="text-xs uppercase tracking-wide">{{ $t("app.transport") }}</div>
                 <div class="font-semibold text-sem-fg">
                     {{ config.is_transport_enabled ? $t("app.enabled") : $t("app.disabled") }}
                 </div>
             </div>
-            <div class="border border-sem-border py-3 px-3 sm:rounded-xl sm:bg-sem-surface-muted/40">
+            <div class="min-w-0">
                 <div class="text-xs uppercase tracking-wide">{{ $t("app.propagation") }}</div>
                 <div class="font-semibold text-sem-fg">
                     {{
@@ -49,25 +49,25 @@
                 </div>
             </div>
         </div>
-        <div class="grid gap-3 mt-4 text-sm text-sem-fg sm:grid-cols-2">
-            <div class="address-card">
-                <div class="address-card__label">{{ $t("app.identity_hash") }}</div>
-                <div class="address-card__value monospace-field">{{ config.identity_hash }}</div>
+        <div class="mt-2 text-sm text-sem-fg">
+            <div class="relative border-b border-sem-border py-3 pr-20">
+                <div class="text-xs uppercase tracking-wide text-sem-fg-muted">{{ $t("app.identity_hash") }}</div>
+                <div class="monospace-field text-sm wrap-anywhere">{{ config.identity_hash }}</div>
                 <button
                     type="button"
-                    class="address-card__action"
+                    class="focus-ring-sem absolute top-3 right-0 inline-flex items-center gap-1 text-xs font-semibold text-sem-accent hover:underline"
                     @click="copyValue(config.identity_hash, $t('app.identity_hash'))"
                 >
                     <MaterialDesignIcon icon-name="content-copy" class="w-4 h-4" />
                     {{ $t("app.copy") }}
                 </button>
             </div>
-            <div class="address-card">
-                <div class="address-card__label">{{ $t("app.lxmf_address") }}</div>
-                <div class="address-card__value monospace-field">{{ config.lxmf_address_hash }}</div>
+            <div class="relative border-b border-sem-border py-3 pr-20">
+                <div class="text-xs uppercase tracking-wide text-sem-fg-muted">{{ $t("app.lxmf_address") }}</div>
+                <div class="monospace-field text-sm wrap-anywhere">{{ config.lxmf_address_hash }}</div>
                 <button
                     type="button"
-                    class="address-card__action"
+                    class="focus-ring-sem absolute top-3 right-0 inline-flex items-center gap-1 text-xs font-semibold text-sem-accent hover:underline"
                     @click="copyValue(config.lxmf_address_hash, $t('app.lxmf_address'))"
                 >
                     <MaterialDesignIcon icon-name="content-copy" class="w-4 h-4" />

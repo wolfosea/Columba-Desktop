@@ -181,13 +181,12 @@ class ReticulumMeshChatConfigUpdateMixin:
                 preset = "neo_brutalist"
             if preset not in (
                 "spinifex_gold",
+                "mono",
+                "mono_yellow",
+                "coast",
+                "desert",
+                "bush",
                 "columba_vibrant",
-                "columba_ocean",
-                "columba_forest",
-                "columba_sunset",
-                "columba_monochrome",
-                "columba_oled",
-                "columba_expressive",
                 "default",
                 "high_contrast",
                 "oled",
@@ -214,6 +213,7 @@ class ReticulumMeshChatConfigUpdateMixin:
             val = str(data["ui_font_family"] or "system").strip()
             if val not in (
                 "system",
+                "jost",
                 "noto-sans",
                 "inter",
                 "jetbrains-mono",

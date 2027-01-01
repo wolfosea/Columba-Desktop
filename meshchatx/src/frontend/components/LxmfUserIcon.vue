@@ -15,7 +15,12 @@
         :style="[iconStyle, { 'background-color': finalBackgroundColor }]"
         :class="resolvedShellClass"
     >
-        <MaterialDesignIcon :icon-name="iconName" class="w-[70%] h-[70%]" :style="{ color: finalForegroundColor }" />
+        <MaterialDesignIcon
+            literal
+            :icon-name="iconName"
+            class="w-[70%] h-[70%]"
+            :style="{ color: finalForegroundColor }"
+        />
     </div>
     <div
         v-else

@@ -5,7 +5,7 @@
 name: "warrigal"
 arch: ${GOARCH}
 platform: "linux"
-version: "0.4.0"
+version: "0.4.1"
 section: "default"
 priority: "extra"
 maintainer: "Warrigal contributors <wolfosea@users.noreply.github.com>"

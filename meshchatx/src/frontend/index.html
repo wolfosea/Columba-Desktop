@@ -170,6 +170,10 @@
         </noscript>
         <style>
             /* Warrigal's start screen is the same in light and dark: the dingo on black. */
+            @font-face {
+                font-family: "Warrigal Title";
+                src: url("favicons/title-font.woff2") format("woff2");
+            }
             html,
             body,
             html[data-boot-theme="light"],
@@ -193,9 +197,10 @@
                 height: min(46vh, 360px);
             }
             #meshchatx-boot-splash .meshchatx-boot-title {
+                font-family: "Warrigal Title", ui-sans-serif, system-ui, sans-serif;
                 color: #c29a52;
                 font-size: 1.6rem;
-                font-weight: 700;
+                font-weight: 500;
                 letter-spacing: 0.28em;
                 text-transform: uppercase;
             }

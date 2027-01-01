@@ -9,7 +9,7 @@ Private, off-grid chat for Windows and Linux over LoRa radio, Wi-Fi and internet
 Warrigal on the desktop is the companion to Warrigal on your phone: the same groups, the same teams and the
 same look, with no phone number, no account and no central server.
 
-![Chats, Rooms, Map, team management, Tools and NomadNet](docs/warrigal/desktop.png)
+![Chats, Rooms, Contacts, Tools and Settings](docs/warrigal/desktop.png)
 
 ## The name
 
@@ -33,7 +33,9 @@ The logo is a dingo's face drawn as a network: every point a node, every line a 
 - **NomadNet:** browse and publish pages on the network.
 - **Map:** the Wardrive Reticulum online map, switching to an offline map when there is no internet.
 - **Tools:** interfaces, RNode flasher, bots, file sync and network checks on one page.
-- **Spinifex Gold theme,** plus other colour themes in light and dark.
+- **Themes:** Spinifex Gold, Black and white, Meeting Place, Coastal, Desert, Bush and Columba, in light and dark.
+
+![The themes](docs/warrigal/themes.png)
 
 ## Download
 

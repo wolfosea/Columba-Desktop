@@ -1,3 +1,20 @@
+## [0.4.1] - 2027-01-02
+
+### Added
+
+- Themes: Black and white, Meeting Place, Coastal, Desert and Bush.
+- "Developed by Con411" in About.
+
+### Changed
+
+- Settings is a list of pages with a back button. Choices open on their own page instead of a drop-down.
+- New icons (Phosphor) and a new font (Jost) to match the WARRIGAL lettering.
+- Columba's default theme is kept as "Columba". Its other themes are gone.
+
+### Fixed
+
+- The selected chat's text is readable on the accent colour.
+
 ## [0.4.0] - 2027-01-01
 
 ### Changed

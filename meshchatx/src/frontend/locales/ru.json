@@ -791,13 +791,12 @@
         "rns_identity_stamp_value": "Значение метки идентичности",
         "rns_identity_stamp_value_description": "Значение proof-of-work для новых идентичностей. 0 отключает (по умолчанию). Большие значения замедляют генерацию ключей, но усложняют Sybil.",
         "theme_preset_spinifex_gold": "Spinifex Gold",
-        "theme_preset_columba_vibrant": "Vibrant",
-        "theme_preset_columba_ocean": "Ocean",
-        "theme_preset_columba_forest": "Forest",
-        "theme_preset_columba_sunset": "Sunset",
-        "theme_preset_columba_monochrome": "Monochrome",
-        "theme_preset_columba_oled": "OLED Black",
-        "theme_preset_columba_expressive": "Expressive",
+        "theme_preset_mono": "Black and white",
+        "theme_preset_mono_yellow": "Meeting Place",
+        "theme_preset_coast": "Coastal",
+        "theme_preset_desert": "Desert",
+        "theme_preset_bush": "Bush",
+        "theme_preset_columba_vibrant": "Columba",
         "chats_text": "Текст"
     },
     "helptips": {
@@ -1437,6 +1436,7 @@
         "message_count": "{count} сообщений"
     },
     "about": {
+        "developed_by": "Developed by {name}",
         "title": "О программе",
         "third_party_licenses": "Лицензии сторонних компонентов",
         "version": "v{version}",

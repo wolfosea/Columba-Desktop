@@ -1,12 +1,19 @@
 <!-- SPDX-License-Identifier: 0BSD AND MIT -->
 
 <template>
-    <div v-if="settingsPage.config" class="flex flex-col flex-1 overflow-hidden min-w-0 bg-sem-canvas text-sem-fg">
+    <div
+        v-if="settingsPage.config"
+        class="relative flex flex-col flex-1 overflow-hidden min-w-0 bg-sem-canvas text-sem-fg"
+        @mousedown.capture="subPicker?.intercept($event)"
+        @keydown.capture="subPicker?.intercept($event)"
+    >
         <div
+            ref="scroller"
             class="flex-1 overflow-y-auto overflow-x-hidden w-full min-w-0 px-3 sm:px-5 md:px-5 lg:px-8 py-4 sm:py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         >
-            <div class="space-y-0 w-full max-w-6xl xl:max-w-7xl 2xl:max-w-360 mx-auto min-w-0">
+            <div class="space-y-0 w-full max-w-3xl mx-auto min-w-0">
                 <SettingsProfileHero
+                    v-show="!detailOpen"
                     :config="settingsPage.config"
                     :on-display-name-change="settingsPage.onDisplayNameChange"
                     :on-display-name-blur="settingsPage.onDisplayNameBlur"
@@ -16,6 +23,16 @@
                 <!-- search bar: sticky, transparent so it blends into the page;
                      extra bottom gap keeps the divider off the sidebar -->
                 <div class="sticky top-0 z-10 pt-3 pb-4 sm:pt-4 sm:pb-5 mb-4 border-b border-sem-border min-w-0">
+                    <button
+                        v-if="detailOpen && !settingsPage.settingsSearchActive"
+                        type="button"
+                        class="focus-ring-sem flex items-center gap-2 mb-3 text-lg font-semibold text-sem-fg"
+                        data-testid="settings-back"
+                        @click="closeDetail"
+                    >
+                        <MaterialDesignIcon icon-name="arrow-left" class="size-5 text-sem-accent" />
+                        {{ $t(detailTitleKey) }}
+                    </button>
                     <div class="relative w-full max-w-6xl xl:max-w-7xl 2xl:max-w-360 mx-auto min-w-0 px-0">
                         <SettingsSearchIcon />
                         <input
@@ -61,15 +78,16 @@
                 <!-- settings panel -->
                 <div v-show="settingsPage.hasSearchResults" class="settings-panel">
                     <SettingsNav
+                        v-show="!detailOpen || settingsPage.settingsSearchActive"
                         :active-tab="settingsPage.settingsNavActiveTab"
                         :match-counts="
                             settingsPage.settingsSearchActive ? settingsPage.settingsSearchMatchCounts : null
                         "
                         :mode="settingsPage.settingsMode"
-                        @select="settingsPage.onSettingsNavSelect"
+                        @select="openDetail"
                         @update:mode="settingsPage.onSettingsModeChange"
                     />
-                    <div class="settings-panel__content">
+                    <div v-show="detailOpen || settingsPage.settingsSearchActive" class="settings-panel__content">
                         <StrangerProtectionSettingsSection
                             :visible="settingsPage.showSection('strangerProtection')"
                             :config="settingsPage.config"
@@ -201,6 +219,7 @@
                 </div>
             </div>
         </div>
+        <SettingsSubPicker ref="subPicker" />
         <micron-wasm-update-modal
             v-model="settingsPage.micronWasmUpdateModalOpen"
             @saved="settingsPage.onMicronWasmOverrideSaved"
@@ -209,7 +228,10 @@
 </template>
 
 <script setup>
-import { proxyRefs } from "vue";
+import { computed, nextTick, proxyRefs, ref, watch } from "vue";
+import MaterialDesignIcon from "../MaterialDesignIcon.vue";
+import SettingsSubPicker from "./SettingsSubPicker.vue";
+import { getSettingsTab } from "../../js/settings/settingsTabs.js";
 import SettingsSearchEmptyState from "./SettingsSearchEmptyState.vue";
 import SettingsSearchClearButton from "./SettingsSearchClearButton.vue";
 import SettingsSearchIcon from "./SettingsSearchIcon.vue";
@@ -252,6 +274,36 @@ defineOptions({ name: "SettingsPage" });
 const settingsPageApi = useSettingsPage();
 const settingsPage = proxyRefs(settingsPageApi);
 const { settingsSearchInput, importFile, importFolderFile, nomadnetFavouritesImportFile } = settingsPageApi;
+
+// Settings opens as a list of pages. A link to a tab or section goes straight to its page.
+const subPicker = ref(null);
+const scroller = ref(null);
+const routeTarget = () => {
+    const query = settingsPageApi.instance?.proxy?.$route?.query;
+    return Boolean(query?.tab || query?.section);
+};
+const detailOpen = ref(routeTarget());
+watch(routeTarget, (target) => {
+    if (target) detailOpen.value = true;
+});
+const detailTitleKey = computed(() => {
+    const tab = getSettingsTab(settingsPage.settingsNavActiveTab);
+    return tab ? tab.labelKey : "app.settings";
+});
+const toTop = () => nextTick(() => scroller.value && (scroller.value.scrollTop = 0));
+
+function openDetail(tabId) {
+    settingsPage.onSettingsNavSelect(tabId);
+    if (!settingsPage.settingsSearchActive) {
+        detailOpen.value = true;
+        toTop();
+    }
+}
+
+function closeDetail() {
+    detailOpen.value = false;
+    toTop();
+}
 
 defineExpose(
     buildSettingsPageExpose(

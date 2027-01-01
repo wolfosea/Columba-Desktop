@@ -869,3 +869,8 @@ input[type="radio"]:checked {
     background-color: var(--color-sem-accent);
     border-color: var(--color-sem-accent);
 }
+
+/* The selected chat is filled with the accent, so its words take the colour that reads on it. */
+.columba-row.bg-sem-primary-container :where(div, span, p) {
+    color: var(--mc-on-primary-container) !important;
+}

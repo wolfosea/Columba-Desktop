@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Columba's colour schemes, copied from Color.kt and AppTheme.kt in Columba
+// Colour schemes. Warrigal's own, and Columba's default, copied from Color.kt and AppTheme.kt in Columba
 // (https://github.com/torlando-tech/columba) so desktop and phone match.
 // Roles a scheme leaves out use the Material 3 defaults, as they do on the phone.
 
@@ -78,66 +78,145 @@ export const COLUMBA_SCHEMES = {
             border: "#3d3210",
         }),
     },
+    // Black and white.
+    mono: {
+        light: scheme("#000000", "#ffffff", "#000000", "#ffffff", "#545454", {
+            secondaryContainer: "#e8e8e8",
+            onSecondaryContainer: "#000000",
+            surface: "#ffffff",
+            onSurface: "#000000",
+            onSurfaceVariant: "#545454",
+            surfaceContainerLow: "#fafafa",
+            surfaceContainer: "#f3f3f3",
+            surfaceContainerHigh: "#f3f3f3",
+            surfaceContainerHighest: "#e8e8e8",
+            border: "#d6d6d6",
+        }),
+        dark: scheme("#ffffff", "#000000", "#ffffff", "#000000", "#b4b4b4", {
+            secondaryContainer: "#2a2a2a",
+            onSecondaryContainer: "#ffffff",
+            surface: "#000000",
+            onSurface: "#ffffff",
+            onSurfaceVariant: "#b4b4b4",
+            surfaceContainerLow: "#0a0a0a",
+            surfaceContainer: "#0a0a0a",
+            surfaceContainerHigh: "#121212",
+            surfaceContainerHighest: "#2a2a2a",
+            border: "#2e2e2e",
+        }),
+    },
+    // Meeting Place: black, white and yellow.
+    mono_yellow: {
+        light: scheme("#7d6600", "#ffffff", "#7d6600", "#ffffff", "#545454", {
+            secondaryContainer: "#fbeb8f",
+            onSecondaryContainer: "#000000",
+            surface: "#ffffff",
+            onSurface: "#000000",
+            onSurfaceVariant: "#545454",
+            surfaceContainerLow: "#fafafa",
+            surfaceContainer: "#f4f4f4",
+            surfaceContainerHigh: "#f4f4f4",
+            surfaceContainerHighest: "#fbeb8f",
+            border: "#d6d6d6",
+        }),
+        dark: scheme("#f2cc0c", "#000000", "#f2cc0c", "#000000", "#bdbdbd", {
+            secondaryContainer: "#33290a",
+            onSecondaryContainer: "#ffffff",
+            surface: "#000000",
+            onSurface: "#ffffff",
+            onSurfaceVariant: "#bdbdbd",
+            surfaceContainerLow: "#0a0a0a",
+            surfaceContainer: "#0a0a0a",
+            surfaceContainerHigh: "#121212",
+            surfaceContainerHighest: "#33290a",
+            border: "#2e2e2e",
+        }),
+    },
+    // Coastal.
+    coast: {
+        light: scheme("#0b6670", "#ffffff", "#0b6670", "#ffffff", "#49615f", {
+            secondaryContainer: "#e6d3ac",
+            onSecondaryContainer: "#10282e",
+            surface: "#f8f3e8",
+            onSurface: "#10282e",
+            onSurfaceVariant: "#49615f",
+            surfaceContainerLow: "#f3ecdd",
+            surfaceContainer: "#efe6d3",
+            surfaceContainerHigh: "#efe6d3",
+            surfaceContainerHighest: "#e6d3ac",
+            border: "#d5c7a6",
+        }),
+        dark: scheme("#5fc4c9", "#00181b", "#5fc4c9", "#00181b", "#a7c4c4", {
+            secondaryContainer: "#3a3222",
+            onSecondaryContainer: "#eef6f4",
+            surface: "#04141a",
+            onSurface: "#eef6f4",
+            onSurfaceVariant: "#a7c4c4",
+            surfaceContainerLow: "#071c24",
+            surfaceContainer: "#071c24",
+            surfaceContainerHigh: "#0b252e",
+            surfaceContainerHighest: "#3a3222",
+            border: "#1e4450",
+        }),
+    },
+    // Desert.
+    desert: {
+        light: scheme("#a8431c", "#ffffff", "#a8431c", "#ffffff", "#73513d", {
+            secondaryContainer: "#efd0ae",
+            onSecondaryContainer: "#33180b",
+            surface: "#fcf2e6",
+            onSurface: "#33180b",
+            onSurfaceVariant: "#73513d",
+            surfaceContainerLow: "#f9ebda",
+            surfaceContainer: "#f5e3cf",
+            surfaceContainerHigh: "#f5e3cf",
+            surfaceContainerHighest: "#efd0ae",
+            border: "#ddc0a0",
+        }),
+        dark: scheme("#e4894a", "#1e0b02", "#e4894a", "#1e0b02", "#cfab94", {
+            secondaryContainer: "#43220f",
+            onSecondaryContainer: "#f7e6d6",
+            surface: "#160a05",
+            onSurface: "#f7e6d6",
+            onSurfaceVariant: "#cfab94",
+            surfaceContainerLow: "#200f08",
+            surfaceContainer: "#200f08",
+            surfaceContainerHigh: "#2a150c",
+            surfaceContainerHighest: "#43220f",
+            border: "#54291a",
+        }),
+    },
+    // Bush.
+    bush: {
+        light: scheme("#3f6b47", "#ffffff", "#3f6b47", "#ffffff", "#55644f", {
+            secondaryContainer: "#e9df97",
+            onSecondaryContainer: "#17261a",
+            surface: "#f4f5ea",
+            onSurface: "#17261a",
+            onSurfaceVariant: "#55644f",
+            surfaceContainerLow: "#eef0e2",
+            surfaceContainer: "#e8ebd9",
+            surfaceContainerHigh: "#e8ebd9",
+            surfaceContainerHighest: "#e9df97",
+            border: "#c8cdae",
+        }),
+        dark: scheme("#9dc59b", "#0a1c0d", "#9dc59b", "#0a1c0d", "#b3bfa6", {
+            secondaryContainer: "#3b3a17",
+            onSecondaryContainer: "#eef0e0",
+            surface: "#09110b",
+            onSurface: "#eef0e0",
+            onSurfaceVariant: "#b3bfa6",
+            surfaceContainerLow: "#0f1a12",
+            surfaceContainer: "#0f1a12",
+            surfaceContainerHigh: "#152218",
+            surfaceContainerHighest: "#3b3a17",
+            border: "#2d4533",
+        }),
+    },
+    // The phone app Warrigal grew from, in its default colours.
     columba_vibrant: {
         light: scheme("#b844c8", "#ffffff", "#eaddff", "#21005e", "#5c5660"),
         dark: scheme("#e8b4f0", "#3e0042", "#4f2b54", "#e8b4f0", "#ada6b0"),
-    },
-    columba_ocean: {
-        light: scheme("#0277bd", "#ffffff", "#d1e4ff", "#001d36", "#4a5458"),
-        dark: scheme("#81d4fa", "#003258", "#004b73", "#81d4fa", "#a8b0b4"),
-    },
-    columba_forest: {
-        light: scheme("#2e7d32", "#ffffff", "#b7f0ad", "#002105", "#4a524a"),
-        dark: scheme("#a5d6a7", "#0f3818", "#1f5229", "#a5d6a7", "#a8b0a6"),
-    },
-    columba_sunset: {
-        light: scheme("#e65100", "#ffffff", "#ffdbc9", "#2c1600", "#5c504a"),
-        dark: scheme("#ffcc80", "#4d2600", "#6d3900", "#ffcc80", "#baaca3"),
-    },
-    columba_monochrome: {
-        light: scheme("#424242", "#ffffff", "#e1e2ec", "#1a1c22", "#505054"),
-        dark: scheme("#bdbdbd", "#1c1b1f", "#343338", "#bdbdbd", "#afaeb2"),
-    },
-    columba_oled: {
-        light: scheme("#5d386a", "#ffffff", "#f9d8ff", "#452152", "#7a7179", {
-            secondaryContainer: "#f2dcf3",
-            onSecondaryContainer: "#392c3d",
-            surface: "#f9f7fa",
-            onSurface: "#452152",
-            onSurfaceVariant: "#452152",
-        }),
-        dark: scheme("#e5b6f2", "#452152", "#5d386a", "#f9d8ff", "#938f99", {
-            surface: "#000000",
-            onSurface: "#eae0e7",
-            onSurfaceVariant: "#eae0e7",
-            surfaceContainerLow: "#0a0c0e",
-            surfaceContainer: "#0e1013",
-            surfaceContainerHigh: "#12141a",
-            surfaceContainerHighest: "#1a1c21",
-        }),
-    },
-    columba_expressive: {
-        light: scheme("#5d386a", "#ffffff", "#f9d8ff", "#452152", "#5a5259", {
-            secondaryContainer: "#f2dcf3",
-            onSecondaryContainer: "#392c3d",
-            surface: "#f9f7fa",
-            onSurface: "#452152",
-            onSurfaceVariant: "#452152",
-            error: "#ba1a1a",
-        }),
-        dark: scheme("#e5b6f2", "#452152", "#5d386a", "#f9d8ff", "#b0a6af", {
-            secondaryContainer: "#4a3c4d",
-            onSecondaryContainer: "#e7d7e9",
-            surface: "#161217",
-            onSurface: "#eae0e7",
-            onSurfaceVariant: "#eae0e7",
-            surfaceContainerLow: "#1f1a1f",
-            surfaceContainer: "#231e23",
-            surfaceContainerHigh: "#2d282e",
-            surfaceContainerHighest: "#383339",
-            error: "#ffb4ab",
-            onError: "#000000",
-        }),
     },
 };
 
