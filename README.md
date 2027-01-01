@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/warrigal/logo.jpg" width="300" alt="Warrigal, Reticulum Chat"></p>
+<p align="center"><img src="docs/warrigal/logo.jpg" width="260" alt="Warrigal, Reticulum Chat"></p>
 
 <p align="center"><b>Stay with your pack.</b><br>
 Private, off-grid chat for Windows and Linux over LoRa radio, Wi-Fi and internet.</p>
@@ -21,7 +21,7 @@ together, and they look out for their own. Warrigal is built for the same things
 talking, to show you where everyone is, and to help you look after each other, including out where
 there is no phone coverage.
 
-The logo is a dingo's face drawn as a network: every point a node, every line a link.
+The logo is a sitting dingo drawn as a network: every point a node, every line a link.
 
 ## Features
 

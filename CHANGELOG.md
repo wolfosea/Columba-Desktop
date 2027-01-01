@@ -4,6 +4,7 @@
 
 - Themes: Black and white, Meeting Place, Coastal, Desert and Bush.
 - "Developed by Con411" in About.
+- A new logo: the sitting dingo, on the app icon, loading screen and system tray.
 
 ### Changed
 

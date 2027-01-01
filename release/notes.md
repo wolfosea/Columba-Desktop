@@ -12,6 +12,7 @@
 
 - **Themes:** Spinifex Gold, Black and white, Meeting Place, Coastal, Desert, Bush and Columba.
 - **Simpler Settings:** a plain list of pages with back buttons, and choices on their own page.
-- **New icons and font** to match the Warrigal logo.
+- **New logo:** the sitting dingo, with a white tray icon.
+- **New icons and font.**
 
 The installers are not signed, so Windows may warn you before running them.
