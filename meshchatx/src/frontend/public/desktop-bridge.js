@@ -313,7 +313,9 @@
             titleSent = "";
         });
     }
-    window.setInterval(reportTitleColours, 1000);
+    if (typeof window.setInterval === "function") {
+        window.setInterval(reportTitleColours, 1000);
+    }
 
     function on(channel, callback) {
         if (typeof callback !== "function") {
