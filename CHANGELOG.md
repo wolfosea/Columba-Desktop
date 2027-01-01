@@ -1,3 +1,11 @@
+## [0.4.2] - 2027-01-02
+
+### Changed
+
+- A tall logo, dingo above the name, at the top of the side menu.
+- The window's title bar follows the theme.
+- The app icon no longer has a frame line around it.
+
 ## [0.4.1] - 2027-01-02
 
 ### Added

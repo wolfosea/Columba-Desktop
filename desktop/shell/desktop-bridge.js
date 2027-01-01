@@ -295,6 +295,26 @@
         });
     }
 
+    // Keep the window's title bar in the colours of the theme on screen.
+    var titleSent = "";
+    function reportTitleColours() {
+        if (!bridgeToken || !isTrustedShellOrigin(window.location.href) || !document.documentElement) {
+            return;
+        }
+        var style = window.getComputedStyle(document.documentElement);
+        var background = style.getPropertyValue("--mc-surface").trim();
+        var text = style.getPropertyValue("--mc-text").trim();
+        var hex = /^#[0-9a-f]{6}$/i;
+        if (!hex.test(background) || !hex.test(text) || titleSent === background + text) {
+            return;
+        }
+        titleSent = background + text;
+        invokeTrusted("set-title-colours", [background, text]).catch(function () {
+            titleSent = "";
+        });
+    }
+    window.setInterval(reportTitleColours, 1000);
+
     function on(channel, callback) {
         if (typeof callback !== "function") {
             return function () {};

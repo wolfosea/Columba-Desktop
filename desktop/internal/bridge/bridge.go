@@ -85,6 +85,7 @@ type Deps struct {
 	ShowCrashPage          func(crash map[string]any)
 	OnCloseSettingsChanged func()
 	OnUiThemeChanged       func(effective string)
+	SetTitleColours        func(background, text string)
 	Log                    func(msg string)
 
 	// Serial bridge (navigator.serial polyfill). PickSerialPort opens the
@@ -465,6 +466,11 @@ func (b *Bridge) dispatch(window application.Window, id int, method string, args
 				b.deps.OnUiThemeChanged(e)
 			}
 		}
+	case "set-title-colours":
+		if b.deps.SetTitleColours != nil {
+			b.deps.SetTitleColours(argString(args, 0), argString(args, 1))
+		}
+		result = nil
 	case "get-window-zoom":
 		result = settings.LoadWindowZoom(b.deps.StorageDir())
 	case "window-zoom":

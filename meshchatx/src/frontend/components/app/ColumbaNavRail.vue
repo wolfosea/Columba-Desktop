@@ -7,17 +7,22 @@
         aria-label="Primary"
         data-testid="columba-nav"
     >
+        <!-- The tall logo on its own black panel: dingo above, name below. -->
         <div
-            class="flex shrink-0 items-center gap-2.5 pb-2 pt-4 max-sm:hidden"
-            :class="collapsed ? 'justify-center px-2' : 'px-4'"
+            class="mt-2 flex shrink-0 flex-col items-center rounded-2xl bg-black py-2 max-sm:hidden"
+            :class="collapsed ? 'mx-1' : 'mx-3'"
             data-testid="rail-brand"
         >
-            <img :src="logoUrl" alt="" class="size-10 rounded-xl" />
-            <div v-if="!collapsed" class="min-w-0">
-                <div class="truncate text-base font-bold uppercase tracking-[0.18em] text-sem-accent">
-                    {{ brand.name }}
-                </div>
-                <div class="truncate text-[10px] uppercase tracking-[0.14em] text-sem-fg-muted">Reticulum Chat</div>
+            <img
+                :src="lockupUrl"
+                alt=""
+                class="w-auto max-w-full"
+                :class="collapsed ? 'h-[min(5rem,12vh)]' : 'h-[min(11rem,24vh)]'"
+                data-testid="rail-mark"
+            />
+            <div v-if="!collapsed" class="mt-1 text-center text-[#f2dfc0]">
+                <div class="text-base font-medium uppercase tracking-[0.18em]">{{ brand.name }}</div>
+                <div class="text-[10px] uppercase tracking-[0.14em]">Reticulum Chat</div>
             </div>
         </div>
         <div
@@ -115,7 +120,7 @@ import LxmfUserIcon from "../LxmfUserIcon.vue";
 import AppSidebarAccountFooter from "../layout/AppSidebarAccountFooter.vue";
 import { useColumbaStore } from "../../js/stores/columbaStore.js";
 import { activeRailId, columbaRailItems } from "../../js/columbaNav.js";
-import logoUrl from "../../assets/images/logo.png";
+import lockupUrl from "../../assets/images/lockup.jpg";
 import { brand } from "../../js/brand.js";
 
 const props = defineProps({

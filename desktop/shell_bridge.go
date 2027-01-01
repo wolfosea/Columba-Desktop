@@ -152,6 +152,7 @@ func (s *shellState) bridgeDeps() bridge.Deps {
 		},
 		ShowCrashPage:          s.showCrashPage,
 		OnCloseSettingsChanged: func() { s.syncTray() },
+		SetTitleColours:        s.setTitleColours,
 		OnUiThemeChanged:       func(effective string) { s.setUiThemeEffective(effective) },
 		Serial:                 s.serialMgr,
 		PickSerialPort:         s.pickSerialPort,

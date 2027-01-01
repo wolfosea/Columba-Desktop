@@ -69,10 +69,10 @@ func linuxApplicationID() string {
 }
 
 var (
-	appIconPNG []byte
+	appIconPNG     []byte
 	trayIconSource []byte
-	appVersion string
-	appServer  *appserver.Server
+	appVersion     string
+	appServer      *appserver.Server
 )
 
 func init() {
@@ -285,6 +285,8 @@ func main() {
 	s.setPageKind("loading")
 	s.applyMainWindowZoom()
 	s.restoreWindowState(win)
+	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) { s.applyTitleBar() })
+	win.OnWindowEvent(events.Common.WindowShow, func(*application.WindowEvent) { s.applyTitleBar() })
 	s.armWindowStateSaver(win)
 	win.RegisterHook(events.Common.WindowClosing, func(e *application.WindowEvent) {
 		e.Cancel()
