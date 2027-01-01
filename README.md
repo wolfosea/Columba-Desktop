@@ -33,6 +33,10 @@ The logo is a dingo's face drawn as a network: every point a node, every line a 
 - **NomadNet:** browse and publish pages on the network.
 - **Map:** the Wardrive Reticulum online map, switching to an offline map when there is no internet.
 - **Tools:** interfaces, RNode flasher, bots, file sync and network checks on one page.
+- **Minimise the menu** to the logo and icons for more room.
+
+![The menu minimised to icons](docs/warrigal/menu-minimised.png)
+
 - **Themes:** Spinifex Gold, Black and white, Meeting Place, Coastal, Desert, Bush and Columba, in light and dark.
 
 ![The themes](docs/warrigal/themes.png)
