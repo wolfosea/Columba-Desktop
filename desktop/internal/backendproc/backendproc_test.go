@@ -55,7 +55,17 @@ func (d *testDeps) hasEvent(channel string) bool {
 
 func newTestManager(t *testing.T) (*Manager, *testDeps) {
 	t.Helper()
-	dir := t.TempDir()
+	// Not t.TempDir: the manager can still be writing its logs after a test ends,
+	// which fails t.TempDir's clean-up with "directory not empty".
+	dir, err := os.MkdirTemp("", "backendproc-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		for i := 0; i < 50 && os.RemoveAll(dir) != nil; i++ {
+			time.Sleep(100 * time.Millisecond)
+		}
+	})
 	d := &testDeps{storage: dir, rns: filepath.Join(dir, "rns"), pageKind: "app"}
 	deps := Deps{
 		Log:                d.Log,

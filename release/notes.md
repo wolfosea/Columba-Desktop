@@ -1,21 +1,19 @@
-**Group chats and team roles are here,** made to work with Columba Teams on phones. Please update from any earlier version: your identity and messages are kept.
+**The Map tab now shows our online Wardrive Reticulum map.** You can update over the top of an earlier version: your identity and messages are kept.
 
 Columba Desktop is an early test build for Windows and Linux. It is an unofficial fork of MeshChatX with the look and menus of Columba.
 
 | Your computer | File |
 |---|---|
-| Windows, 64-bit | `ColumbaDesktop-0.2.0-windows-installer.exe` |
-| Windows, no install | `ColumbaDesktop-0.2.0-windows-portable.zip` |
-| Ubuntu or Debian, 64-bit | `ColumbaDesktop-0.2.0-linux-amd64.deb` |
-| Any Linux with Flatpak, 64-bit | `ColumbaDesktop-0.2.0-linux-x86_64.flatpak` |
-| Other Linux, 64-bit | `ColumbaDesktop-0.2.0-linux-x86_64.AppImage` |
+| Windows, 64-bit | `ColumbaDesktop-0.3.0-windows-installer.exe` |
+| Windows, no install | `ColumbaDesktop-0.3.0-windows-portable.zip` |
+| Ubuntu or Debian, 64-bit | `ColumbaDesktop-0.3.0-linux-amd64.deb` |
+| Any Linux with Flatpak, 64-bit | `ColumbaDesktop-0.3.0-linux-x86_64.flatpak` |
+| Other Linux, 64-bit | `ColumbaDesktop-0.3.0-linux-x86_64.AppImage` |
 
-**New in 0.2.0**
+**New in 0.3.0**
 
-- **Groups:** text, pictures, files, voice messages and reactions, who has each message, renaming, icons, and a choice of offline message holder.
-- **Teams:** Individual, Team admin and Team member. Accepting a member sends them your radio and server settings, and you can manage each member's interfaces and settings.
-- **Location:** share where you are with a group, taken only from a GPS in your radio. Without one, no location is shown.
-- **Fixed:** with **Block messages from strangers** on, nobody's messages arrived after a restart, not even your contacts'.
+- **Online map:** coverage squares, heat map, repeaters, filters, search and live activity, as on the website. **My location** uses the GPS in your radio.
+- **Built-in map:** still there. Turn on **Settings, General, Map, Use the MeshChatX map**. A location someone shares with you opens on it.
 
 **To try it with your phone:** use Columba Teams 0.6.0, connect both to the same server, and add each other as contacts on both. Then make a group from either one.
 
