@@ -13,10 +13,12 @@ from meshchatx.src.backend import brand
 DESCRIPTION = "meshchatx.com/interfaces"
 
 DEFAULT_DIRECTORY_URL = (
-    brand.get("community_url", "https://meshchatx.com").rstrip("/") + "/api/mcx-interfaces"
+    brand.get("community_url", "https://meshchatx.com").rstrip("/")
+    + "/api/mcx-interfaces"
 )
 ALLOWED_FETCH_HOST = (
-    urlparse(brand.get("community_url", "https://meshchatx.com")).hostname or "meshchatx.com"
+    urlparse(brand.get("community_url", "https://meshchatx.com")).hostname
+    or "meshchatx.com"
 )
 
 _RE_REMOTE = re.compile(r"^\s*remote\s*=\s*(\S+)", re.MULTILINE | re.IGNORECASE)

@@ -19,9 +19,9 @@ CHANNEL_PROMPT_JSON = ""
 
 _DEFAULT_PROMPT: dict[str, Any] = {
     "bug_report_lxmf": "",
-    "bug_report_url": "https://github.com/wolfosea/Columba-Desktop/issues",
+    "bug_report_url": "https://github.com/wolfosea/Warrigal-Desktop/issues",
     "bug_report_steps": [
-        "Open an issue at https://github.com/wolfosea/Columba-Desktop/issues",
+        "Open an issue at https://github.com/wolfosea/Warrigal-Desktop/issues",
         "Include version, channel, and git commit from About",
         "Describe steps to reproduce and expected vs actual",
         "Attach logs and screenshots if needed",

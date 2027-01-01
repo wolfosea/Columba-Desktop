@@ -62,7 +62,7 @@ def test_local_dir_builds_webseed_torrent(torrent: ModuleType, tmp_path: Path) -
     )
     assert rc == 0
     raw = out.read_bytes()
-    assert b"https://github.com/wolfosea/Columba-Desktop/releases/download/" in raw
+    assert b"https://github.com/wolfosea/Warrigal-Desktop/releases/download/" in raw
     assert b"meshchatx-linux-x86_64.AppImage" in raw
     meta = out.with_suffix(".json").read_text()
     assert "magnet:?xt=urn:btih:" in meta

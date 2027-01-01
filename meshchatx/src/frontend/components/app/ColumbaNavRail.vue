@@ -175,7 +175,7 @@ function RailLink({ item }) {
             to: item.route,
             class: [
                 "group relative flex min-w-16 flex-1 flex-col items-center justify-center gap-1 py-1.5 text-center focus-ring-inset",
-                "sm:h-11 sm:w-full sm:flex-none sm:flex-row sm:gap-3 sm:rounded-full",
+                "sm:h-11 sm:w-full sm:min-w-0 sm:flex-none sm:flex-row sm:gap-3 sm:rounded-full",
                 collapsed.value ? "sm:justify-center" : "sm:justify-start sm:px-4",
                 active
                     ? "sm:bg-sem-action-primary sm:text-sem-action-primary-text"

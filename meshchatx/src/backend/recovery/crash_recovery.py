@@ -761,7 +761,7 @@ class CrashRecovery(CrashRecoveryAnalysisMixin):
             )
 
         out.write(
-            "  *. If the issue persists, report it at https://github.com/wolfosea/Columba-Desktop/issues\n",
+            "  *. If the issue persists, report it at https://github.com/wolfosea/Warrigal-Desktop/issues\n",
         )
         out.write("=" * 70 + "\n\n")
         out.flush()

@@ -802,9 +802,7 @@ class DocsManager:
                                     },
                                 )
                     except Exception as e:
-                        logger.exception(
-                            "Error searching Warrigal doc %s: %s", file, e
-                        )
+                        logger.exception("Error searching Warrigal doc %s: %s", file, e)
 
         active_docs_dir = self._active_reticulum_docs_dir()
         if active_docs_dir and os.path.isdir(active_docs_dir):

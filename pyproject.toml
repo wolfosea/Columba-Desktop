@@ -54,7 +54,7 @@ lxmfy = "lxmfy.cli:main"
 rns-filesync = "rns_filesync.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/wolfosea/Columba-Desktop"
+Homepage = "https://github.com/wolfosea/Warrigal-Desktop"
 
 [tool.uv]
 constraint-dependencies = [

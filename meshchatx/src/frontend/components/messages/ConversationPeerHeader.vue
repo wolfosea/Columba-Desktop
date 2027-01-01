@@ -156,7 +156,7 @@
             </DropDownMenu>
 
             <IconButton
-                v-if="selectedPeer"
+                v-if="selectedPeer && compactPeerActions"
                 data-testid="conversation-call"
                 :title="$t('messages.start_call')"
                 class="shrink-0 !text-sem-accent"

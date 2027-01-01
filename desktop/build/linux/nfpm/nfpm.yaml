@@ -11,7 +11,7 @@ priority: "extra"
 maintainer: "Warrigal contributors <wolfosea@users.noreply.github.com>"
 description: "A simple mesh network communications app powered by the Reticulum Network Stack"
 vendor: "Warrigal contributors"
-homepage: "https://github.com/wolfosea/Columba-Desktop"
+homepage: "https://github.com/wolfosea/Warrigal-Desktop"
 license: "0BSD AND MIT AND MPL-2.0"
 release: "1"
 

@@ -133,9 +133,7 @@ def verify_user_trusted_publishers_integrity(
             return
         if stored != current:
             _user_tampered = True
-            _user_tamper_reason = (
-                "trusted publisher list was modified outside Warrigal"
-            )
+            _user_tamper_reason = "trusted publisher list was modified outside Warrigal"
             return
         _user_tampered = False
         _user_tamper_reason = ""

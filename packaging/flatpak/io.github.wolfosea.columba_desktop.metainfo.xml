@@ -20,9 +20,9 @@
         <category>InstantMessaging</category>
         <category>Chat</category>
     </categories>
-    <url type="homepage">https://github.com/wolfosea/Columba-Desktop</url>
-    <url type="bugtracker">https://github.com/wolfosea/Columba-Desktop/issues</url>
-    <url type="vcs-browser">https://github.com/wolfosea/Columba-Desktop</url>
+    <url type="homepage">https://github.com/wolfosea/Warrigal-Desktop</url>
+    <url type="bugtracker">https://github.com/wolfosea/Warrigal-Desktop/issues</url>
+    <url type="vcs-browser">https://github.com/wolfosea/Warrigal-Desktop</url>
     <content_rating type="oars-1.1">
         <content_attribute id="social-chat">intense</content_attribute>
         <content_attribute id="social-audio">intense</content_attribute>

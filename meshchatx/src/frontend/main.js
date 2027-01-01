@@ -715,7 +715,6 @@ if (networkReady) {
         kind: "backend",
         title: "Backend unreachable",
         message: line,
-        details:
-            "The local Warrigal backend did not become ready during startup.\nStatus endpoint: /api/v1/status",
+        details: "The local Warrigal backend did not become ready during startup.\nStatus endpoint: /api/v1/status",
     });
 }

@@ -194,6 +194,17 @@ describe("Columba shell", () => {
         expect(labels).toEqual(["Chats", "Contacts", "Nomad Net", "Map", "Tools", "Settings"]);
     });
 
+    it("minimises the sidebar to icons and remembers it", async () => {
+        localStorage.removeItem("warrigal.nav.collapsed");
+        wrapper = makeMountedApp();
+        await readyShell(wrapper.vm.$router);
+        await wrapper.find("[data-testid=rail-collapse]").trigger("click");
+        expect(localStorage.getItem("warrigal.nav.collapsed")).toBe("1");
+        expect(wrapper.find("[data-testid=rail-brand]").text()).toBe("");
+        expect(wrapper.find("[data-testid=rail-contacts]").attributes("title")).toBe("Contacts");
+        localStorage.removeItem("warrigal.nav.collapsed");
+    });
+
     it("titles the header with the open tab", async () => {
         wrapper = makeMountedApp();
         await readyShell(wrapper.vm.$router);
