@@ -12,6 +12,8 @@ const DEFAULT_BRAND = {
     homepage: "https://meshchatx.com",
     // Service that lists public servers. Run by MeshChatX, so it does not follow the fork.
     community_url: "https://meshchatx.com",
+    // The public map shown in the Map tab. Empty means only the built-in map.
+    online_map_url: "https://wardrive-reticulum.wolfoseacnasaig.workers.dev/",
     issues_url: "https://github.com/Quad4-Software/MeshChatX/issues",
     container_image: "ghcr.io/quad4-software/meshchatx",
     docker_hub_image: "quad4io/meshchatx",

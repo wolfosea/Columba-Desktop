@@ -98,6 +98,11 @@ async def test_csp_header_logic(mock_rns_minimal, tmp_path):
         assert "https://api.example.com" in csp
         assert "https://tiles.example.com" in csp
         assert "default-src 'self'" in csp
+        # The online map may be shown, and nothing else from outside.
+        assert (
+            "frame-src 'self' https://wardrive-reticulum.wolfoseacnasaig.workers.dev;"
+            in csp
+        )
         assert "wasm-unsafe-eval" in csp
         assert "wss://127.0.0.1:*" in csp
         assert "ws://[::1]" not in csp
@@ -469,6 +474,7 @@ async def test_csp_privacy_mode_strips_external_sources(mock_rns_minimal, tmp_pa
         )
         response = await security_middleware(request, mock_handler)
         csp = response.headers.get("Content-Security-Policy", "")
+        assert "workers.dev" not in csp
         # Built-in public origins are stripped in privacy mode, but
         # user-configured endpoints are explicit opt-ins and stay allowed:
         # mesh-hosted tile/search servers are the privacy mode use case.

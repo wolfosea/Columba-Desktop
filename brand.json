@@ -6,6 +6,7 @@
     "repository": "wolfosea/Columba-Desktop",
     "homepage": "https://github.com/wolfosea/Columba-Desktop",
     "community_url": "https://meshchatx.com",
+    "online_map_url": "https://wardrive-reticulum.wolfoseacnasaig.workers.dev/",
     "issues_url": "https://github.com/wolfosea/Columba-Desktop/issues",
     "container_image": "ghcr.io/wolfosea/columba-desktop",
     "flatpak_repo_base_url": "",

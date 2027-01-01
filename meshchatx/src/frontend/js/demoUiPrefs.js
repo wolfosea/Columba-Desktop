@@ -28,6 +28,7 @@ export const DEMO_UI_PREF_KEYS = Object.freeze([
     "banished_text",
     "banished_color",
     "show_unknown_contact_banner",
+    "map_use_builtin",
     "map_tile_cache_enabled",
     "map_offline_enabled",
     "nomad_render_markdown_enabled",

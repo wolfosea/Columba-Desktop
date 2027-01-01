@@ -130,6 +130,7 @@ class ReticulumMeshChatAnnounceApiMixin:
             "notification_sound_volume": ctx.config.notification_sound_volume.get(),
             "map_offline_enabled": ctx.config.map_offline_enabled.get(),
             "map_mbtiles_dir": ctx.config.map_mbtiles_dir.get(),
+            "map_use_builtin": ctx.config.map_use_builtin.get(),
             "map_tile_cache_enabled": ctx.config.map_tile_cache_enabled.get(),
             "map_default_lat": ctx.config.map_default_lat.get(),
             "map_default_lon": ctx.config.map_default_lon.get(),

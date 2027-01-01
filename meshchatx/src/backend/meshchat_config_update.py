@@ -750,6 +750,9 @@ class ReticulumMeshChatConfigUpdateMixin:
         if "map_mbtiles_dir" in data:
             self.config.map_mbtiles_dir.set(data["map_mbtiles_dir"])
 
+        if "map_use_builtin" in data:
+            self.config.map_use_builtin.set(self._parse_bool(data["map_use_builtin"]))
+
         if "map_tile_cache_enabled" in data:
             self.config.map_tile_cache_enabled.set(
                 self._parse_bool(data["map_tile_cache_enabled"]),

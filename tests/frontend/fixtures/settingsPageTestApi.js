@@ -66,6 +66,7 @@ export function buildFullServerConfig(overrides = {}) {
         ringtone_volume: 50,
         map_offline_enabled: false,
         map_mbtiles_dir: "",
+        map_use_builtin: false,
         map_tile_cache_enabled: true,
         map_coordinate_format: "wgs84",
         map_default_lat: "0",

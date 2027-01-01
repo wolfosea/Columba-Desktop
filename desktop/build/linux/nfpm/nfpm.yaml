@@ -5,7 +5,7 @@
 name: "columba-desktop"
 arch: ${GOARCH}
 platform: "linux"
-version: "0.2.0"
+version: "0.3.0"
 section: "default"
 priority: "extra"
 maintainer: "Columba Desktop contributors <wolfosea@users.noreply.github.com>"

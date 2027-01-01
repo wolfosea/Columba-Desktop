@@ -16,6 +16,13 @@
             </div>
         </header>
         <div class="settings-section__body space-y-4">
+            <SettingToggleRow
+                id="map-use-builtin"
+                v-model="config.map_use_builtin"
+                title="Use the MeshChatX map"
+                description="Off: the Map tab shows the Wardrive Reticulum online map. On: it shows MeshChatX's own map, which also works offline."
+                @update:model-value="updateConfig({ map_use_builtin: $event }, 'map_use_builtin')"
+            />
             <div class="space-y-1">
                 <div class="text-sm font-medium text-sem-fg">My location</div>
                 <div class="text-xs text-sem-fg-muted" data-testid="my-location">
@@ -181,6 +188,7 @@
 
 import { onMounted, ref } from "vue";
 import Toggle from "../forms/Toggle.vue";
+import SettingToggleRow from "./SettingToggleRow.vue";
 import { getRadioLocation } from "../../js/radioLocation.js";
 
 const radioLocation = ref(null);

@@ -133,7 +133,7 @@ const router = createRouter({
             name: "map",
             path: "/map",
             meta: { keepAlive: true },
-            component: () => import("./components/map/MapBrowser.vue"),
+            component: () => import("./components/map/MapHome.vue"),
         },
         {
             name: "map-popout",

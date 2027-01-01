@@ -79,6 +79,7 @@ export function createDefaultSettingsConfig() {
         map_tile_server_url: "https://s3.quad4.io/pmtiles/planet.pmtiles",
         map_nominatim_api_url: "https://geocoder.quad4.io",
         map_offline_enabled: true,
+        map_use_builtin: false,
         map_tile_cache_enabled: true,
         map_coordinate_format: "wgs84",
         map_overlay_max_bytes: 8 * 1024 * 1024,

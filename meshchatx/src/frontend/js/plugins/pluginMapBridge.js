@@ -459,7 +459,7 @@ async function ensureActiveProvider(navigate, router) {
     }
     if (router && typeof router.push === "function") {
         try {
-            await router.push({ name: "map" });
+            await router.push({ name: "map", query: { map: "builtin" } });
         } catch {
             // Navigation failure still gets a chance via polling below.
         }

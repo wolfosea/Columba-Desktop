@@ -22,6 +22,7 @@ from meshchatx.src.backend.app_security_settings import (
     get_trusted_proxy_cidrs,
     get_web_ui_ip_allowlist,
 )
+from meshchatx.src.backend.brand import get as brand_get
 from meshchatx.src.backend.config_manager import (
     MAP_GEOCODER_DEFAULT,
     MAP_NOMINATIM_LEGACY,
@@ -631,6 +632,9 @@ def create_security_middleware(app):
         frame_sources = [
             "'self'",
         ]
+        online_map = urlparse(brand_get("online_map_url"))
+        if online_map.netloc and not privacy_mode:
+            frame_sources.append(f"{online_map.scheme}://{online_map.netloc}")
 
         if path.startswith("/rnode-flasher/") or is_opaque_frame_cors_resource(path):
             # Crash-tab iframe is sandboxed without allow-same-origin so its

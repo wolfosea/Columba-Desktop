@@ -1,3 +1,14 @@
+## [0.3.0] - 2027-01-01
+
+### Added
+
+- The Map tab shows the Wardrive Reticulum online map, with all of its features. "My location" there uses a connected radio's GPS.
+- Settings, General, Map: "Use the MeshChatX map" brings back the built-in map, which also works offline.
+
+### Changed
+
+- A shared location still opens on the built-in map, and is not sent to the online map. Privacy mode always uses the built-in map.
+
 ## [0.2.0] - 2026-12-31
 
 ### Added

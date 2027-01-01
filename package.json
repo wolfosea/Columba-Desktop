@@ -1,6 +1,6 @@
 {
     "name": "reticulum-meshchatx",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "productName": "Columba Desktop",
     "description": "A simple mesh network communications app powered by the Reticulum Network Stack",
     "homepage": "https://github.com/wolfosea/Columba-Desktop",

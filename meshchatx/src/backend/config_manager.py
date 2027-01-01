@@ -376,6 +376,11 @@ class ConfigManager:
         self.map_offline_enabled = self.BoolConfig(self, "map_offline_enabled", True)
         self.map_offline_path = self.StringConfig(self, "map_offline_path", None)
         self.map_mbtiles_dir = self.StringConfig(self, "map_mbtiles_dir", None)
+        self.map_use_builtin = self.BoolConfig(
+            self,
+            "map_use_builtin",
+            False,
+        )
         self.map_tile_cache_enabled = self.BoolConfig(
             self,
             "map_tile_cache_enabled",
