@@ -3,8 +3,8 @@
 <p align="center"><b>Stay with your pack.</b><br>
 Private, off-grid chat for Windows and Linux over LoRa radio, Wi-Fi and internet.</p>
 
-<p align="center"><a href="https://github.com/wolfosea/Columba-Desktop/releases/latest"><b>Download for Windows and Linux</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/wolfosea/columba-teams"><b>Warrigal for Android</b></a></p>
+<p align="center"><a href="https://github.com/wolfosea/Warrigal-Desktop/releases/latest"><b>Download for Windows and Linux</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/wolfosea/Warrigal"><b>Warrigal for Android</b></a></p>
 
 Warrigal on the desktop is the companion to Warrigal on your phone: the same groups, the same teams and the
 same look, with no phone number, no account and no central server.
@@ -37,7 +37,7 @@ The logo is a dingo's face drawn as a network: every point a node, every line a 
 
 ## Download
 
-Get the file for your computer from the [latest release](https://github.com/wolfosea/Columba-Desktop/releases/latest).
+Get the file for your computer from the [latest release](https://github.com/wolfosea/Warrigal-Desktop/releases/latest).
 
 | Your computer | File |
 |---|---|
@@ -64,8 +64,8 @@ A computer's location comes from the GPS in a connected radio running RNode Firm
 Needs Python 3.11 or newer, Node 24, pnpm, uv, TinyGo 0.45 and the codec2 library.
 
 ```bash
-git clone -b columba-desktop https://github.com/wolfosea/Columba-Desktop.git
-cd Columba-Desktop
+git clone -b columba-desktop https://github.com/wolfosea/Warrigal-Desktop.git
+cd Warrigal-Desktop
 pnpm install --frozen-lockfile
 uv sync --group dev
 pnpm run build-frontend
