@@ -9,7 +9,7 @@
 # Inputs (env):
 #   APP_NAME      binary/base name            (default: warrigal)
 #   APP_BINARY    path to the shell binary    (required)
-#   BACKEND_DIR   dir with Warrigal (default: <desktop>/bin/backend)
+#   BACKEND_DIR   dir with WarrigalBackend (default: <desktop>/bin/backend)
 #   ICON          512x512-ish PNG icon        (default: <desktop>/build/appicon.png)
 #   VERSION       app version for output name (default: app-version.json)
 #   ARCH          amd64|arm64|x64|aarch64     (default: amd64; arm64 untested)
@@ -132,8 +132,8 @@ stage_appdir() {
 
     [ -d "$BACKEND_DIR" ] || die "BACKEND_DIR not found: $BACKEND_DIR"
     cp -a "$BACKEND_DIR/." "$APPDIR/usr/lib/warrigal/backend/"
-    [ -f "$APPDIR/usr/lib/warrigal/backend/Warrigal" ] \
-        || die "BACKEND_DIR lacks Warrigal executable"
+    [ -f "$APPDIR/usr/lib/warrigal/backend/WarrigalBackend" ] \
+        || die "BACKEND_DIR lacks WarrigalBackend executable"
 
     cp "$SCRIPT_DIR/AppRun" "$APPDIR/AppRun"
     chmod 755 "$APPDIR/AppRun"

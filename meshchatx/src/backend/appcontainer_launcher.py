@@ -4,7 +4,7 @@
 
 Invoked as:
 
-  Warrigal.exe --meshchatx-run-module meshchatx.src.backend.appcontainer_launcher --headless ...
+  WarrigalBackend.exe --meshchatx-run-module meshchatx.src.backend.appcontainer_launcher --headless ...
 
 After --meshchatx-run-module stripping, argv is the real backend argv.
 """

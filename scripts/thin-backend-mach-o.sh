@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Lipo-thin every Mach-O in each per-arch freeze tree, including the
-# Warrigal stub. CPython macOS installs are often universal2.
+# WarrigalBackend stub. CPython macOS installs are often universal2.
 # If only .so/.dylib files are thinned, Apple Silicon exec of the x64 tree
 # uses the arm64 slice of the stub and then fails to dlopen x86_64 zlib.
 

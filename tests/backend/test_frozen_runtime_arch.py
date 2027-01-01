@@ -32,7 +32,7 @@ def _fake_darwin_bin(tmp_path: Path, *, uname_m: str = "arm64") -> Path:
 def _frozen_tree(root: Path) -> Path:
     root.mkdir(parents=True, exist_ok=True)
     _write_exec(
-        root / "Warrigal",
+        root / "WarrigalBackend",
         "#!/bin/sh\necho frozen-freeze-probe ok\nexit 0\n",
     )
     email = root / "lib" / "email"
@@ -46,7 +46,7 @@ def test_thin_backend_find_includes_all_mach_o() -> None:
     assert 'find "$tree" -type f -print0' in text
     assert '-name "*.so"' not in text
     assert "MESHCHATX_THIN_ARM64_DIR" in text
-    assert "Warrigal stub" in text
+    assert "WarrigalBackend stub" in text
 
 
 def test_thin_backend_thins_executable_not_only_dylibs(tmp_path: Path) -> None:
@@ -54,8 +54,8 @@ def test_thin_backend_thins_executable_not_only_dylibs(tmp_path: Path) -> None:
     x64 = tmp_path / "x64"
     for tree in (arm, x64):
         (tree / "lib").mkdir(parents=True)
-        (tree / "Warrigal").write_bytes(b"fat-exe")
-        (tree / "Warrigal").chmod(0o755)
+        (tree / "WarrigalBackend").write_bytes(b"fat-exe")
+        (tree / "WarrigalBackend").chmod(0o755)
         (tree / "lib" / "zlib.cpython-314-darwin.so").write_bytes(b"fat-so")
         (tree / "readme.txt").write_text("leave me", encoding="utf-8")
 
@@ -67,7 +67,7 @@ def test_thin_backend_thins_executable_not_only_dylibs(tmp_path: Path) -> None:
         'while [ "$#" -gt 0 ]; do f="$1"; shift; done\n'
         'base=$(basename "$f")\n'
         'case "$base" in\n'
-        "Warrigal|zlib.cpython-314-darwin.so)\n"
+        "WarrigalBackend|zlib.cpython-314-darwin.so)\n"
         '  echo "Mach-O universal binary with 2 architectures: x86_64 arm64"\n'
         "  ;;\n"
         '*) echo "ASCII text" ;;\n'
@@ -101,8 +101,8 @@ def test_thin_backend_thins_executable_not_only_dylibs(tmp_path: Path) -> None:
         env=env,
     )
     assert result.returncode == 0, result.stderr
-    assert (arm / "Warrigal").read_text(encoding="utf-8") == "thinned-arm64\n"
-    assert (x64 / "Warrigal").read_text(
+    assert (arm / "WarrigalBackend").read_text(encoding="utf-8") == "thinned-arm64\n"
+    assert (x64 / "WarrigalBackend").read_text(
         encoding="utf-8",
     ) == "thinned-x86_64\n"
     assert (arm / "lib" / "zlib.cpython-314-darwin.so").read_text(

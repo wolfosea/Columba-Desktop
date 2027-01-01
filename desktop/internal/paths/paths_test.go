@@ -114,7 +114,7 @@ func TestFindBackendExecutable(t *testing.T) {
 	dir := t.TempDir()
 	backendDir := filepath.Join(dir, "backend")
 	mustMkdir(t, backendDir)
-	exeName := "Warrigal"
+	exeName := "WarrigalBackend"
 	if runtime.GOOS == "windows" {
 		exeName += ".exe"
 	}

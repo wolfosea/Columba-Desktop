@@ -4,7 +4,7 @@
 
 Invoked from CI and build-backend via:
 
-  Warrigal --meshchatx-run-module meshchatx.src.backend.frozen_freeze_probe
+  WarrigalBackend --meshchatx-run-module meshchatx.src.backend.frozen_freeze_probe
 """
 
 from __future__ import annotations

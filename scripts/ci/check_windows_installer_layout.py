@@ -11,9 +11,9 @@ import shutil
 import subprocess
 import sys
 
-REQUIRED_BACKEND_EXE = "backend/columbadesktop.exe"
+REQUIRED_BACKEND_EXE = "backend/warrigalbackend.exe"
 SHELL_EXE = "warrigal.exe"
-STRANDED_BACKEND_EXE = "columbadesktop.exe"
+STRANDED_BACKEND_EXE = "warrigalbackend.exe"
 BACKEND_LIB_PREFIX = "backend/lib/"
 
 

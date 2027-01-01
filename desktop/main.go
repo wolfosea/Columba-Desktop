@@ -1,5 +1,5 @@
 // Warrigal desktop shell (Wails v3). Hosts the Python backend
-// (Warrigal) in a Wails window and bridges renderer IPC through
+// (WarrigalBackend) in a Wails window and bridges renderer IPC through
 // application.Options.RawMessageHandler. IPC channel names match the retired
 // Electron shell 1:1 for traceability.
 package main

@@ -9,7 +9,7 @@ from check_windows_installer_layout import check_listing
 
 GOOD_LISTING = [
     "$INSTDIR/warrigal.exe",
-    "$INSTDIR/backend/Warrigal.exe",
+    "$INSTDIR/backend/WarrigalBackend.exe",
     "$INSTDIR/backend/lib/python313.dll",
     "$INSTDIR/backend/lib/library.zip",
     "$INSTDIR/uninstall.exe",
@@ -23,13 +23,13 @@ def test_good_listing_passes():
 def test_stranded_root_listing_fails():
     stranded = [
         "$INSTDIR/warrigal.exe",
-        "$INSTDIR/Warrigal.exe",
+        "$INSTDIR/WarrigalBackend.exe",
         "$INSTDIR/lib/python313.dll",
         "$INSTDIR/backend/",
     ]
     errors = check_listing(stranded)
     assert any("stranded" in e for e in errors)
-    assert any("backend/columbadesktop.exe" in e for e in errors)
+    assert any("backend/warrigalbackend.exe" in e for e in errors)
     assert any("backend/lib/" in e for e in errors)
 
 
@@ -41,8 +41,8 @@ def test_missing_shell_exe_fails():
 
 def test_backslashes_and_case_normalized():
     listing = [
-        "$INSTDIR\\COLUMBA-DESKTOP.EXE",
-        "$INSTDIR\\BACKEND\\COLUMBADESKTOP.EXE",
+        "$INSTDIR\\WARRIGAL.EXE",
+        "$INSTDIR\\BACKEND\\WARRIGALBACKEND.EXE",
         "$INSTDIR\\Backend\\LIB\\python313.dll",
     ]
     assert check_listing(listing) == []
@@ -50,15 +50,15 @@ def test_backslashes_and_case_normalized():
 
 def test_instdir_prefix_stripped_and_pluginsdir_ignored():
     listing = [
-        "$PLUGINSDIR/Warrigal.exe",
+        "$PLUGINSDIR/WarrigalBackend.exe",
         "$PLUGINSDIR/webview2bootstrapper/MicrosoftEdgeWebview2Setup.exe",
         "$_OUTDIR/warrigal.exe",
-        "$_OUTDIR/backend/Warrigal.exe",
+        "$_OUTDIR/backend/WarrigalBackend.exe",
         "$_OUTDIR/backend/lib/library.zip",
     ]
     assert check_listing(listing) == []
 
 
 def test_pluginsdir_stranded_exe_does_not_trigger():
-    listing = [*GOOD_LISTING, "$PLUGINSDIR/Warrigal.exe"]
+    listing = [*GOOD_LISTING, "$PLUGINSDIR/WarrigalBackend.exe"]
     assert check_listing(listing) == []

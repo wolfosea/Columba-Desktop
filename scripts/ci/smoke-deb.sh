@@ -11,7 +11,7 @@ sudo apt-get install -y "$deb" xvfb dbus-x11 imagemagick >/dev/null
 command -v warrigal
 grep -qx 'Name=Warrigal' /usr/share/applications/warrigal.desktop
 
-test -x /usr/local/lib/warrigal/backend/Warrigal
+test -x /usr/local/lib/warrigal/backend/WarrigalBackend
 bash "$(dirname "$0")/open-twice.sh" "$HOME/.columba-desktop/logs/meshchatx.log" "${2:-deb-window.png}" \
     env WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 warrigal
 echo "deb smoke test ok"

@@ -10,7 +10,7 @@ vars:
     APP_NAME: "warrigal"
     BIN_DIR: "bin"
     # Backend bundle root produced by `task build-backend` at the repo root
-    # (build/exe/<platform>-<arch>/Warrigal[.exe]).
+    # (build/exe/<platform>-<arch>/WarrigalBackend[.exe]).
     BACKEND_SRC: "../build/exe"
 
 tasks:
@@ -62,7 +62,7 @@ tasks:
         cmds:
             - |
                 set -e
-                SRC="{{.BACKEND_SRC}}/{{.PLATFORM_FOLDER}}-{{.ARCH_SEG}}/Warrigal"
+                SRC="{{.BACKEND_SRC}}/{{.PLATFORM_FOLDER}}-{{.ARCH_SEG}}/WarrigalBackend"
                 [ "{{OS}}" = "windows" ] && SRC="${SRC}.exe"
                 mkdir -p bin/backend
                 if [ -f "$SRC" ]; then

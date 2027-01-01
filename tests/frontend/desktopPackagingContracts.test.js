@@ -48,7 +48,8 @@ describe("desktop packaging contracts", () => {
         expect(setOut).toBeGreaterThan(-1);
         expect(file).toBeGreaterThan(setOut);
         expect(restore).toBeGreaterThan(file);
-        expect(nsi).toContain("Function CleanStrandedBackend");
+        // The installer must never clear out its folder: a user may have picked one with other files in it.
+        expect(nsi).not.toContain("CleanStrandedBackend");
     });
 
     it("macOS bundle declares URL schemes and backend resource dir", () => {
@@ -61,10 +62,10 @@ describe("desktop packaging contracts", () => {
     });
 
     it("backend bundling lands beside the shell binary", () => {
-        // paths.go must keep resolving <exeDir>/backend/Warrigal.
+        // paths.go must keep resolving <exeDir>/backend/WarrigalBackend.
         const paths = fs.readFileSync(path.join(DESKTOP, "internal", "paths", "paths.go"), "utf8");
         expect(paths).toContain(`"backend"`);
-        expect(paths).toContain("Warrigal");
+        expect(paths).toContain("WarrigalBackend");
     });
 
     it("appimage build ships a real AppRun, pinned tools and sane exclusions", () => {

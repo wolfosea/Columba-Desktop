@@ -181,14 +181,14 @@ def test_launcher_success_path(monkeypatch, tmp_path):
     monkeypatch.setattr(
         launcher.sys,
         "executable",
-        str(tmp_path / "Warrigal.exe"),
+        str(tmp_path / "WarrigalBackend.exe"),
     )
     monkeypatch.setattr(launcher, "is_appcontainer_child", lambda: False)
     monkeypatch.setattr(launcher, "appcontainer_supported", lambda: True)
     monkeypatch.setattr(launcher, "appcontainer_forced", lambda: False)
 
     def fake_launch(exe, args, **kwargs):
-        assert exe.endswith("Warrigal.exe")
+        assert exe.endswith("WarrigalBackend.exe")
         assert "--headless" in args
         return ac.LaunchResult(ok=True, exit_code=0, used_appcontainer=True)
 
@@ -246,7 +246,7 @@ def test_launcher_reports_launch_failure(monkeypatch, tmp_path):
     monkeypatch.setattr(
         launcher.sys,
         "executable",
-        str(tmp_path / "Warrigal.exe"),
+        str(tmp_path / "WarrigalBackend.exe"),
     )
     monkeypatch.setattr(launcher, "is_appcontainer_child", lambda: False)
     monkeypatch.setattr(launcher, "appcontainer_supported", lambda: True)

@@ -237,7 +237,7 @@ func DiagnoseBackendCrash(stderr, stdout string, exitCode *int, exitSignal strin
 	}
 
 	if containsAny(combined, "address already in use", "eaddrinuse", "only one usage of each socket", "port 9337") {
-		hints = append(hints, "Another backend copy may still be running. End Warrigal.exe in Task Manager, then relaunch.")
+		hints = append(hints, "Another backend copy may still be running. End WarrigalBackend.exe in Task Manager, then relaunch.")
 		return Diagnosis{"port-conflict", "Port 9337 is already in use by another process.", hints}
 	}
 
@@ -388,7 +388,7 @@ func BuildDataCleanupGuide(storageDir, reticulumConfigDir, platform, portableExe
 	lines = append(lines,
 		"Complete Warrigal / Reticulum data reset",
 		"",
-		"Quit Warrigal completely before deleting anything. On Windows, also end Warrigal.exe in Task Manager if it is still running.",
+		"Quit Warrigal completely before deleting anything. On Windows, also end WarrigalBackend.exe in Task Manager if it is still running.",
 		"",
 		"Warrigal storage (database, identities, automatic backups, logs):",
 		"  "+storageDir,

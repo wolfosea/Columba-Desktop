@@ -260,10 +260,10 @@ func PlatformFolder() string {
 	}
 }
 
-// FindBackendExecutable locates Warrigal next to candidate roots.
+// FindBackendExecutable locates WarrigalBackend next to candidate roots.
 // devRepoRoot may be empty; when set it enables <repo>/build/exe lookups.
 func FindBackendExecutable(exePath, resourcesPath, devRepoRoot string) (string, []string) {
-	exeName := "Warrigal"
+	exeName := "WarrigalBackend"
 	if runtime.GOOS == "windows" {
 		exeName += ".exe"
 	}

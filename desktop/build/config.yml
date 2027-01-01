@@ -41,4 +41,4 @@ protocols:
 
 other:
   - name: Backend
-    value: "Warrigal (Python backend, bundled under backend/ or Contents/Resources/backend)"
+    value: "WarrigalBackend (Python backend, bundled under backend/ or Contents/Resources/backend)"

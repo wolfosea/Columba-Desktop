@@ -101,7 +101,7 @@
             combined.includes("eaddrinuse") ||
             combined.includes("only one usage of each socket")
         ) {
-            hints.push("End any Warrigal.exe process in Task Manager, then relaunch.");
+            hints.push("End any WarrigalBackend.exe process in Task Manager, then relaunch.");
             return {
                 category: "port-conflict",
                 summary: "Port 9337 is already in use.",
