@@ -32,12 +32,14 @@ const open = async (config) => {
 
 describe("Map tab", () => {
     beforeEach(() => {
+        vi.stubGlobal("fetch", vi.fn().mockResolvedValue({}));
         setActivePinia(createPinia());
         localStorage.clear();
         Object.assign(route, { query: {}, fullPath: "/map" });
     });
     afterEach(() => {
         page?.unmount();
+        vi.unstubAllGlobals();
         vi.restoreAllMocks();
         vi.useRealTimers();
     });
@@ -91,10 +93,25 @@ describe("Map tab", () => {
         expect(opened).toHaveBeenCalledOnce();
     });
 
-    it("says so when the map doesn't open", async () => {
+    it("goes to the offline map when the online one can't be reached", async () => {
+        vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
+        await open({ map_use_builtin: false });
+        await vi.dynamicImportSettled();
+        await flushPromises();
+        expect(page.find("iframe").exists()).toBe(false);
+        expect(page.text()).toContain("offline map");
+        expect(page.text()).toContain("built-in");
+        vi.stubGlobal("fetch", vi.fn().mockResolvedValue({}));
+        window.dispatchEvent(new Event("online"));
+        await flushPromises();
+        expect(page.find("iframe").exists()).toBe(true);
+    });
+
+    it("gives up on a page that never answers", async () => {
         vi.useFakeTimers();
+        vi.stubGlobal("fetch", vi.fn().mockResolvedValue({}));
         page = mount(OnlineMap, { attachTo: document.body });
-        await vi.advanceTimersByTimeAsync(16000);
-        expect(page.text()).toContain("didn't open");
+        await vi.advanceTimersByTimeAsync(11000);
+        expect(page.emitted("unavailable")).toHaveLength(1);
     });
 });

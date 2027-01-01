@@ -14,38 +14,49 @@
         />
         <div
             v-if="state !== 'ready'"
-            class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-sem-canvas p-6 text-center"
+            class="absolute inset-0 flex items-center justify-center bg-sem-canvas p-6 text-center"
             role="status"
         >
-            <p v-if="state === 'loading'" class="text-sem-fg-muted">Opening the online map...</p>
-            <template v-else>
-                <p class="max-w-sm text-sem-fg">The online map didn't open. It needs the internet.</p>
-                <div class="flex flex-wrap justify-center gap-2">
-                    <button type="button" class="primary-chip" @click="load">Try again</button>
-                    <button type="button" class="secondary-chip" @click="emit('use-built-in')">
-                        Use the built-in map
-                    </button>
-                </div>
-            </template>
+            <p class="text-sem-fg-muted">Opening the online map...</p>
         </div>
     </div>
 </template>
 
 <script setup>
 import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from "vue";
-import { ONLINE_MAP_ORIGIN, onlineMapSrc, saveOnlineView } from "../../js/onlineMap";
+import { ONLINE_MAP_ORIGIN, ONLINE_MAP_URL, onlineMapSrc, saveOnlineView } from "../../js/onlineMap";
 import { getRadioLocation } from "../../js/radioLocation";
 import { openExternalHttpUrl } from "../../js/NomadRichHtmlLinks";
 
-const WAIT_MS = 15000;
+const WAIT_MS = 10000;
 
-const emit = defineEmits(["use-built-in"]);
+const emit = defineEmits(["unavailable"]);
 const frame = ref(null);
 const src = ref("");
 const attempt = ref(0);
 const state = ref("loading");
 let timer = null;
 let left = false;
+
+function giveUp() {
+    clearTimeout(timer);
+    emit("unavailable");
+}
+
+// Finds out straight away that there is no internet, instead of waiting for the page.
+async function probe(mine) {
+    if (navigator.onLine === false) {
+        giveUp();
+        return;
+    }
+    try {
+        await fetch(ONLINE_MAP_URL, { mode: "no-cors", cache: "no-store", referrerPolicy: "no-referrer" });
+    } catch {
+        if (mine === attempt.value && src.value) {
+            giveUp();
+        }
+    }
+}
 
 // The page says when it is up: a refused or unreachable page still counts as "loaded" to the browser.
 function load() {
@@ -55,9 +66,10 @@ function load() {
     attempt.value += 1;
     timer = setTimeout(() => {
         if (state.value === "loading") {
-            state.value = "failed";
+            giveUp();
         }
     }, WAIT_MS);
+    probe(attempt.value);
 }
 
 async function onMessage(event) {
@@ -84,6 +96,7 @@ async function onMessage(event) {
 
 onMounted(() => {
     window.addEventListener("message", onMessage);
+    window.addEventListener("offline", giveUp);
     load();
 });
 onDeactivated(() => {
@@ -101,5 +114,6 @@ onActivated(() => {
 onBeforeUnmount(() => {
     clearTimeout(timer);
     window.removeEventListener("message", onMessage);
+    window.removeEventListener("offline", giveUp);
 });
 </script>

@@ -13,6 +13,7 @@ Columba Desktop is an early test build for Windows and Linux. It is an unofficia
 **New in 0.3.0**
 
 - **Online map:** coverage squares, heat map, repeaters, filters, search and live activity, as on the website. **My location** uses the GPS in your radio.
+- **No internet:** the Map tab switches to the offline map by itself.
 - **Built-in map:** still there. Turn on **Settings, General, Map, Use the MeshChatX map**. A location someone shares with you opens on it.
 
 **To try it with your phone:** use Columba Teams 0.6.0, connect both to the same server, and add each other as contacts on both. Then make a group from either one.

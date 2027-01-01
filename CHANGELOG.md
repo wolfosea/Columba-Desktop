@@ -3,6 +3,7 @@
 ### Added
 
 - The Map tab shows the Wardrive Reticulum online map, with all of its features. "My location" there uses a connected radio's GPS.
+- With no internet, or when the online map can't be reached, the Map tab shows the offline map by itself.
 - Settings, General, Map: "Use the MeshChatX map" brings back the built-in map, which also works offline.
 
 ### Changed
