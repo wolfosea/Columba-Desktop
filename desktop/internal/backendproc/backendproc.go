@@ -24,7 +24,7 @@ import (
 )
 
 const LogLineCap = 200
-const BackendImageName = "ColumbaDesktop"
+const BackendImageName = "Warrigal"
 
 // maintenanceTaskTimeout bounds RunMaintenanceTask; restores of large
 // databases are the slowest legitimate task. A var so tests can shrink it.

@@ -117,7 +117,7 @@ _RRC_MAX_PREFIX_CHARS = 4
 _RRC_DEFAULT_RATE_SECONDS = 8
 _RRC_MAX_RATE_SECONDS = 3600
 _BOT_PROCESS_MODULE = "meshchatx.src.backend.bot_process"
-# cx_Freeze / AppImage / macOS bundles set sys.executable to Columba Desktop itself.
+# cx_Freeze / AppImage / macOS bundles set sys.executable to Warrigal itself.
 # meshchat.main() dispatches this flag to runpy.run_module before argparse.
 _MESHCHATX_RUN_MODULE_FLAG = "--meshchatx-run-module"
 _BOT_SUBPROCESS_LOG_MAX_BYTES = 5 * 1024 * 1024
@@ -171,7 +171,7 @@ class BotHandler:
     def _resolve_bot_launcher(self):
         """Return argv prefix for launching bot_process.
 
-        Frozen desktop builds set sys.executable to Columba Desktop itself. Passing
+        Frozen desktop builds set sys.executable to Warrigal itself. Passing
         a .py path as argv[1] starts another full app instance and hits the
         storage lock. Those builds re-enter via --meshchatx-run-module.
         """

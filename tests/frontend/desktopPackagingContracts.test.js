@@ -12,13 +12,13 @@ const read = (p) => fs.readFileSync(path.join(DESKTOP, p), "utf8");
 describe("desktop packaging contracts", () => {
     it("build/config.yml identifies the app and info", () => {
         const y = read("build/config.yml");
-        expect(y).toContain("Columba Desktop");
+        expect(y).toContain("Warrigal");
         expect(y).toContain("io.github.wolfosea.columba_desktop");
     });
 
     it("linux nfpm packages the binary, icon, desktop file and backend", () => {
         const nfpm = read("build/linux/nfpm/nfpm.yaml");
-        expect(nfpm).toContain("./bin/columba-desktop");
+        expect(nfpm).toContain("./bin/warrigal");
         // "packager: tree" is accepted but skips the folder, leaving an app that cannot start.
         expect(nfpm).toMatch(/src: "\.\/bin\/backend"\n\s+dst: [^\n]+\n\s+type: "tree"/);
         expect(nfpm).toContain("libgtk-4-1");
@@ -27,8 +27,8 @@ describe("desktop packaging contracts", () => {
         expect(task).toContain("create:appimage");
         expect(task).toContain("create:deb");
         expect(task).toContain("create:zip");
-        const entry = read("build/linux/columba-desktop.desktop");
-        expect(entry).toContain("Name=Columba Desktop");
+        const entry = read("build/linux/warrigal.desktop");
+        expect(entry).toContain("Name=Warrigal");
         expect(entry).toContain("x-scheme-handler/lxmf");
         expect(entry).toContain("x-scheme-handler/rns");
     });
@@ -61,10 +61,10 @@ describe("desktop packaging contracts", () => {
     });
 
     it("backend bundling lands beside the shell binary", () => {
-        // paths.go must keep resolving <exeDir>/backend/ColumbaDesktop.
+        // paths.go must keep resolving <exeDir>/backend/Warrigal.
         const paths = fs.readFileSync(path.join(DESKTOP, "internal", "paths", "paths.go"), "utf8");
         expect(paths).toContain(`"backend"`);
-        expect(paths).toContain("ColumbaDesktop");
+        expect(paths).toContain("Warrigal");
     });
 
     it("appimage build ships a real AppRun, pinned tools and sane exclusions", () => {

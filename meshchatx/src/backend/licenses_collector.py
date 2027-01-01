@@ -511,7 +511,7 @@ def render_third_party_notices(payload: dict[str, Any]) -> str:
     generated_at = str(meta.get("generated_at", "unknown"))
     frontend_source = str(meta.get("frontend_source", "unknown"))
     lines = [
-        "Columba Desktop - Third-party notices",
+        "Warrigal - Third-party notices",
         f"Generated at: {generated_at}",
         f"Frontend source: {frontend_source}",
         "",

@@ -10,7 +10,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
         <meta name="color-scheme" content="light dark" />
-        <title>Columba Desktop</title>
+        <title>Warrigal</title>
         <style>
             html {
                 background-color: #f8fafc;
@@ -78,6 +78,43 @@
             })();
         </script>
         <link rel="stylesheet" href="./assets/css/desktop-shell.css" />
+        <style>
+            /* Warrigal's start screen: the dingo on black, gold progress. */
+            html,
+            html.dark,
+            body {
+                background: #000 !important;
+                color: #f2e8dc !important;
+            }
+            main > div > div {
+                background: #000 !important;
+                border-color: transparent !important;
+                box-shadow: none !important;
+            }
+            .warrigal-splash {
+                height: min(46vh, 340px);
+                width: auto;
+            }
+            h1 {
+                color: #c29a52 !important;
+                font-size: 1.6rem !important;
+                letter-spacing: 0.28em !important;
+                text-transform: uppercase;
+            }
+            #status-line {
+                color: #cfc5a4 !important;
+            }
+            .meshchatx-bar {
+                background: #c29a52 !important;
+            }
+            .meshchatx-bar,
+            div:has(> .meshchatx-bar) {
+                border-radius: 999px;
+            }
+            div:has(> .meshchatx-bar) {
+                background: #1c1708 !important;
+            }
+        </style>
     </head>
     <body
         class="min-h-screen antialiased bg-gradient-to-b from-slate-100 to-slate-200 text-slate-800 dark:from-zinc-950 dark:to-zinc-900 dark:text-zinc-100"
@@ -88,11 +125,11 @@
                     class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 p-4 sm:p-6 shadow-lg shadow-slate-200/50 backdrop-blur-sm dark:border-zinc-700/80 dark:bg-zinc-900/90 dark:shadow-black/40"
                 >
                     <div class="px-6 pt-8 pb-2 text-center">
-                        <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center overflow-visible">
-                            <img class="h-14 w-14 object-contain" src="./assets/images/logo.png" alt="" />
+                        <div class="mb-2 flex justify-center">
+                            <img class="warrigal-splash" src="./assets/images/splash.jpg" alt="" />
                         </div>
                         <h1 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-                            Columba Desktop
+                            Warrigal
                         </h1>
                         <p id="status-line" class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
                             Starting…
@@ -529,7 +566,7 @@
                 return {
                     reason: "starting",
                     headline: "Waiting for backend startup.",
-                    detail: "Columba Desktop is still initializing services.",
+                    detail: "Warrigal is still initializing services.",
                 };
             }
 

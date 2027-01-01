@@ -30,7 +30,7 @@ describe("themeEngine", () => {
         expect(normalizeThemePreference(undefined)).toBe("system");
         expect(normalizeThemePreference(null)).toBe("system");
         expect(normalizeThemePreset("oled")).toBe("oled");
-        expect(normalizeThemePreset("nope")).toBe("columba_vibrant");
+        expect(normalizeThemePreset("nope")).toBe("spinifex_gold");
         expect(THEME_PRESET_IDS).toContain("custom");
         expect(THEME_PRESET_IDS).toContain("glass");
         expect(normalizeThemePreset("glass")).toBe("glass");

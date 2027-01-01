@@ -202,7 +202,7 @@ def test_rnx_live_listen_session_reports_address(monkeypatch):
     reason="RNS.Utilities.rnx is not installed",
 )
 def test_rnx_live_meshchatx_run_module_launcher_starts_listener(monkeypatch, tmp_path):
-    """Frozen-style launcher: Columba Desktop re-entry flag, executed via a shim script."""
+    """Frozen-style launcher: Warrigal re-entry flag, executed via a shim script."""
     from meshchatx.src.backend import rnx_manager as rnx_mod
 
     shim = tmp_path / "meshchatx_shim.py"

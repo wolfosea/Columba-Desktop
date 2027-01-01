@@ -45,11 +45,9 @@ describe("mapLinkUtils", () => {
     });
 
     it("classifies ping vs view from message", () => {
-        expect(mapLinkKindFromMessage("Columba Desktop map ping: meshchatx://map?lat=0&lon=0&z=3", null)).toBe("ping");
-        expect(mapLinkKindFromMessage("  Columba Desktop map ping: meshchatx://map?lat=0&lon=0&z=3", null)).toBe(
-            "ping"
-        );
-        expect(mapLinkKindFromMessage("<script>Columba Desktop map ping:</script>", null)).toBe("view");
+        expect(mapLinkKindFromMessage("Warrigal map ping: meshchatx://map?lat=0&lon=0&z=3", null)).toBe("ping");
+        expect(mapLinkKindFromMessage("  Warrigal map ping: meshchatx://map?lat=0&lon=0&z=3", null)).toBe("ping");
+        expect(mapLinkKindFromMessage("<script>Warrigal map ping:</script>", null)).toBe("view");
         expect(mapLinkKindFromMessage("hello", { label: "Ping" })).toBe("ping");
         expect(mapLinkKindFromMessage("hello", { label: "Here" })).toBe("view");
     });

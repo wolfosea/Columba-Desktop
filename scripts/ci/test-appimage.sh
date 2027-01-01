@@ -49,9 +49,9 @@ kill_owned() {
     [[ -z "$pid" ]] && continue
     hit=0
     case "$args" in
-      *columba-desktop*)
+      *warrigal*)
         case "$args" in
-          /mnt/projects/meshchatx/desktop/bin/columba-desktop*) continue ;;
+          /mnt/projects/meshchatx/desktop/bin/warrigal*) continue ;;
         esac
         hit=1 ;;
       *reticulum-meshchatx/backend*) hit=1 ;;
@@ -61,7 +61,7 @@ kill_owned() {
         # (contains our shell binary) — never kill foreign AppImages' helpers
         exe=$(readlink /proc/$pid/exe 2>/dev/null)
         root="${exe%%/usr/lib/webkitgtk-6.0/*}"
-        if [[ "$root" != "$exe" && -x "$root/usr/bin/columba-desktop" ]]; then hit=1; fi ;;
+        if [[ "$root" != "$exe" && -x "$root/usr/bin/warrigal" ]]; then hit=1; fi ;;
     esac
     if [[ $hit -eq 1 ]]; then
       if [[ -n "$sig" ]]; then kill "$sig" "$pid" 2>/dev/null; else kill "$pid" 2>/dev/null; fi
@@ -178,7 +178,7 @@ launch_and_probe() {
   for p in $(pgrep -f 'webkitgtk-6.0/WebKit' 2>/dev/null); do
     exe=$(readlink /proc/$p/exe 2>/dev/null)
     root="${exe%%/usr/lib/webkitgtk-6.0/*}"
-    if [[ "$root" != "$exe" && -x "$root/usr/bin/columba-desktop" ]]; then hp=1; break; fi
+    if [[ "$root" != "$exe" && -x "$root/usr/bin/warrigal" ]]; then hp=1; break; fi
   done
   if [[ $hp -eq 1 ]]; then
     ok "$label: bundled WebKit helpers running"

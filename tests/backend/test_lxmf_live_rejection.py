@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Live LXMF pack/unpack + Columba Desktop on_lxmf_delivery rejection references.
+"""Live LXMF pack/unpack + Warrigal on_lxmf_delivery rejection references.
 
 Packs real LXMF bytes in an isolated Reticulum subprocess (same gate as
 test_lxmf_tools_live.py), then unpacks in the parent and feeds

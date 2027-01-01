@@ -191,7 +191,7 @@ describe("Columba shell", () => {
         wrapper = makeMountedApp();
         await readyShell(wrapper.vm.$router);
         const labels = wrapper.findAll("[data-testid=columba-nav] a").map((link) => link.text());
-        expect(labels).toEqual(["Chats", "Contacts", "Rooms", "Nomad Net", "Map", "Tools", "Settings"]);
+        expect(labels).toEqual(["Chats", "Contacts", "Nomad Net", "Map", "Tools", "Settings"]);
     });
 
     it("titles the header with the open tab", async () => {
@@ -200,7 +200,7 @@ describe("Columba shell", () => {
         await wrapper.vm.$router.push({ name: "relay-chat" });
         await flushPromises();
         expect(wrapper.find("[data-testid=header-title]").text()).toBe("Rooms");
-        expect(wrapper.find("[data-testid=rail-relay-chat]").attributes("aria-current")).toBe("page");
+        expect(wrapper.find("[data-testid=rail-messages]").attributes("aria-current")).toBe("page");
     });
 
     it("announces from the account panel", async () => {

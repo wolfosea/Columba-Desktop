@@ -105,7 +105,7 @@ test.describe("Sidebar and keyboard navigation", () => {
         await page.getByTestId("sidebar-more-toggle").click();
         await sideNav.locator('a[href*="#/about"]').click();
         await expect(page).toHaveURL(/#\/about/);
-        await expect(page.getByText("Columba Desktop", { exact: true }).first()).toBeVisible({ timeout: 20000 });
+        await expect(page.getByText("Warrigal", { exact: true }).first()).toBeVisible({ timeout: 20000 });
     });
 
     test("Alt+1 jumps to Messages from another route", async ({ page, request }) => {

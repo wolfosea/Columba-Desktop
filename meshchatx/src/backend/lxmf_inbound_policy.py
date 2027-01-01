@@ -212,7 +212,7 @@ def install_lxmf_inbound_delivery_policy(
     app,
     context_getter: PolicyContextGetter,
 ) -> None:
-    """Wrap LXMRouter delivery resource callbacks with Columba Desktop inbound policy."""
+    """Wrap LXMRouter delivery resource callbacks with Warrigal inbound policy."""
     if router is None:
         return
     if not hasattr(router, "delivery_resource_advertised"):

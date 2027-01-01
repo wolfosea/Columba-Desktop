@@ -1,3 +1,13 @@
+## [0.4.0] - 2027-01-01
+
+### Changed
+
+- Columba Desktop is now **Warrigal**. Your identity, contacts, messages and settings are kept.
+- New look: the Spinifex Gold theme (now the default, dark), the dingo logo and a new start screen. The other themes are still there.
+- A wider sidebar with names. Rooms moved into Chats, beside Messages and Calls.
+- A call button at the top of a conversation and on each contact.
+- The system tray shows a white dingo.
+
 ## [0.3.0] - 2027-01-01
 
 ### Added

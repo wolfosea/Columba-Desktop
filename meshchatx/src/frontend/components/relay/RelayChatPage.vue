@@ -11,6 +11,8 @@
         </div>
 
         <template v-else>
+            <TextVoiceSwitch v-if="!relayPage.isPopoutMode" current="relay-chat" class="bg-sem-surface" />
+
             <!-- view tabs -->
             <div
                 v-if="!relayPage.isPopoutMode"
@@ -130,6 +132,7 @@ import RelayHostView from "./RelayHostView.vue";
 import RelayDiscoveryView from "./RelayDiscoveryView.vue";
 import RelayHubDialogs from "./RelayHubDialogs.vue";
 import RelayPageOverlays from "./RelayPageOverlays.vue";
+import TextVoiceSwitch from "../app/TextVoiceSwitch.vue";
 
 import { buildRelayChatPageExpose } from "./relayChatPageExpose.js";
 import { relayChatInternal } from "./relayChatExposedBridge.js";

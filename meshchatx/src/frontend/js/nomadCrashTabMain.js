@@ -2,7 +2,7 @@
 /**
  * Isolated Nomad page renderer (runs inside NomadCrashTab iframe).
  *
- * Heavy Micron/Markdown/HTML work stays off the Columba Desktop shell thread.
+ * Heavy Micron/Markdown/HTML work stays off the Warrigal shell thread.
  * Parent cancels by reloading this frame.
  *
  * Boot is intentionally thin: paint dark chrome and post ready before loading

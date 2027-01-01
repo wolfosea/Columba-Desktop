@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: 0BSD
 
 /**
- * Native Android GPS bridge for Columba Desktop.
+ * Native Android GPS bridge for Warrigal.
  *
  * The WebView geolocation API depends on Google Play Services fused location
  * which fails on devices without it. This module talks to the

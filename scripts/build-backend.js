@@ -322,7 +322,7 @@ try {
     const arch = process.env.ARCH || process.arch;
     const isWin = platform === "win32" || platform === "win";
     const isDarwin = platform === "darwin";
-    const targetName = isWin ? "ColumbaDesktop.exe" : "ColumbaDesktop";
+    const targetName = isWin ? "Warrigal.exe" : "Warrigal";
     const rosettaX64 = isDarwin && arch === "x64" && process.arch === "arm64";
 
     let platformFolder = "linux";

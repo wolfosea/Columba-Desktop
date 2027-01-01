@@ -10,7 +10,7 @@
         <meta name="theme-color" content="#f8fafc" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" type="image/png" href="favicons/favicon-512x512.png" />
-        <title>Columba Desktop</title>
+        <title>Warrigal</title>
         <script src="/boot-theme.js"></script>
         <script src="/desktop-bridge.js"></script>
         <style>
@@ -164,15 +164,47 @@
                 "
             >
                 <strong style="display: block; margin-bottom: 0.35rem">JavaScript is required</strong>
-                Columba Desktop needs JavaScript enabled for the user interface. Enable JavaScript in your browser
+                Warrigal needs JavaScript enabled for the user interface. Enable JavaScript in your browser
                 settings and reload this page.
             </div>
         </noscript>
+        <style>
+            /* Warrigal's start screen is the same in light and dark: the dingo on black. */
+            html,
+            body,
+            html[data-boot-theme="light"],
+            html[data-boot-theme="light"] body {
+                background-color: #000000;
+            }
+            #meshchatx-boot-splash:not([data-state="error"]),
+            html[data-boot-theme="light"] #meshchatx-boot-splash:not([data-state="error"]) {
+                color: #f2e8dc;
+                background: #000000;
+            }
+            #meshchatx-boot-splash .meshchatx-boot-logo-wrap,
+            html[data-boot-theme="light"] #meshchatx-boot-splash .meshchatx-boot-logo-wrap {
+                width: auto;
+                height: auto;
+                padding: 0;
+                background: none;
+            }
+            #meshchatx-boot-splash .meshchatx-boot-logo {
+                width: auto;
+                height: min(46vh, 360px);
+            }
+            #meshchatx-boot-splash .meshchatx-boot-title {
+                color: #c29a52;
+                font-size: 1.6rem;
+                font-weight: 700;
+                letter-spacing: 0.28em;
+                text-transform: uppercase;
+            }
+        </style>
         <div id="meshchatx-boot-splash" role="status" aria-live="polite" aria-busy="true">
             <div class="meshchatx-boot-logo-wrap">
-                <img class="meshchatx-boot-logo" src="favicons/favicon-512x512.png" alt="" width="52" height="52" />
+                <img class="meshchatx-boot-logo" src="favicons/splash.jpg" alt="" width="270" height="360" />
             </div>
-            <div class="meshchatx-boot-title">Columba Desktop</div>
+            <div class="meshchatx-boot-title">Warrigal</div>
             <div class="meshchatx-boot-error-title" data-boot-title hidden>Startup failed</div>
             <div class="meshchatx-boot-line" data-boot-line>Getting things ready…</div>
             <pre class="meshchatx-boot-details" data-boot-details hidden></pre>

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: 0BSD
 
 /**
- * Local datetime helpers for Columba Desktop.
+ * Local datetime helpers for Warrigal.
  * formatDate supports a frozen token subset. fromNow uses a frozen English golden table.
  */
 

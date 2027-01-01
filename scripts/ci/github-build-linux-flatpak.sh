@@ -27,12 +27,12 @@ trap 'rm -rf "$unpacked"' EXIT
 dpkg-deb -x "$deb" "$unpacked"
 rm -rf "$payload"
 mkdir -p "$payload/bin" "$payload/share" dist
-cp "$unpacked/usr/local/bin/columba-desktop" "$payload/bin/"
-cp -a "$unpacked/usr/local/lib/columba-desktop/backend" "$payload/backend"
+cp "$unpacked/usr/local/bin/warrigal" "$payload/bin/"
+cp -a "$unpacked/usr/local/lib/warrigal/backend" "$payload/backend"
 cp packaging/flatpak/$id.desktop packaging/flatpak/$id.metainfo.xml "$payload/share/"
 convert logo/logo.png -resize 512x512 "$payload/share/$id.png"
 
 bash scripts/ensure-flatpak-flathub-remote.sh
 flatpak-builder --user --install-deps-from=flathub --repo=repo --force-clean --default-branch="${branch}" build-dir packaging/flatpak/manifest.json
-flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo repo dist/columba-desktop.flatpak "$id" "${branch}"
-ls -l dist/columba-desktop.flatpak
+flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo repo dist/warrigal.flatpak "$id" "${branch}"
+ls -l dist/warrigal.flatpak

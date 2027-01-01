@@ -21,7 +21,7 @@ describe("mapTileNetwork", () => {
     });
 
     describe("buildGeocoderSearchUrl", () => {
-        it("sends the old Nominatim default to the Columba Desktop geocoder", () => {
+        it("sends the old Nominatim default to the Warrigal geocoder", () => {
             const u = buildNominatimSearchUrl("https://nominatim.openstreetmap.org", "Paris", 5);
             expect(u).toBe("https://geocoder.quad4.io/api?q=Paris&limit=5");
         });

@@ -72,7 +72,7 @@ export function buildWebHashMapUrl({ lat, lon, zoom, layers = "", label = "" }) 
 }
 
 export function mapLinkKindFromMessage(content, parsed) {
-    if (content && typeof content === "string" && /^\s*Columba Desktop\s+map\s+ping\b/i.test(content)) {
+    if (content && typeof content === "string" && /^\s*Warrigal\s+map\s+ping\b/i.test(content)) {
         return "ping";
     }
     if (parsed?.label && /^ping$/i.test(parsed.label)) {

@@ -23,7 +23,7 @@ if [[ ! -d "${BUILD_EXE}/lib" ]]; then
 fi
 
 EXE=""
-for name in ColumbaDesktop ColumbaDesktop.exe; do
+for name in Warrigal Warrigal.exe; do
     if [[ -x "${BUILD_EXE}/${name}" ]] || [[ -f "${BUILD_EXE}/${name}" ]]; then
         EXE="${BUILD_EXE}/${name}"
         break
@@ -85,7 +85,7 @@ if [[ "$(uname -s)" == "Darwin" ]]; then
     fi
     if [[ -n "${want}" && -n "${exe_archs}" ]] && ! grep -qw "${want}" <<<"${exe_archs}"; then
         echo "frozen runtime verify: ${EXE} archs=${exe_archs} cannot run as ${want}" >&2
-        echo "  darwin-x64 must ship an x86_64 (or universal) ColumbaDesktop stub." >&2
+        echo "  darwin-x64 must ship an x86_64 (or universal) Warrigal stub." >&2
         echo "  thin-backend-mach-o.sh must lipo-thin that executable, not only .so/.dylib." >&2
         exit 1
     fi

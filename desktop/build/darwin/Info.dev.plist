@@ -5,17 +5,17 @@
         <key>CFBundlePackageType</key>
         <string>APPL</string>
         <key>CFBundleName</key>
-        <string>Columba Desktop</string>
+        <string>Warrigal</string>
         <key>CFBundleExecutable</key>
-        <string>columba-desktop</string>
+        <string>warrigal</string>
         <key>CFBundleIdentifier</key>
         <string>io.github.wolfosea.columba_desktop</string>
         <key>CFBundleVersion</key>
-        <string>0.3.0</string>
+        <string>0.4.0</string>
         <key>CFBundleGetInfoString</key>
         <string>Mesh networking chat client</string>
         <key>CFBundleShortVersionString</key>
-        <string>0.3.0</string>
+        <string>0.4.0</string>
         <key>CFBundleIconFile</key>
         <string>icons</string>
         <key>LSMinimumSystemVersion</key>
@@ -31,7 +31,7 @@
         <key>NSSpeechRecognitionUsageDescription</key>
         <string>Speech recognition is used for voice message transcription</string>
         <key>NSBluetoothAlwaysUsageDescription</key>
-        <string>Bluetooth is used to connect to Columba Desktop nodes</string>
+        <string>Bluetooth is used to connect to Warrigal nodes</string>
         <key>CFBundleURLTypes</key>
         <array>
             <dict>

@@ -254,7 +254,7 @@ func (b *Bridge) Handle(window application.Window, message string, originInfo *a
 		origin = originInfo.TopOrigin
 	}
 	if !security.IsTrustedShellOrigin(origin) {
-		b.reply(window, 0, false, map[string]any{"error": "Columba Desktop desktop bridge blocked for this origin"})
+		b.reply(window, 0, false, map[string]any{"error": "Warrigal desktop bridge blocked for this origin"})
 		return
 	}
 

@@ -263,7 +263,7 @@ export function formatProcessUptime(createTime, nowMs = Date.now()) {
  */
 
 /**
- * Primary label for estimated Columba Desktop battery drain.
+ * Primary label for estimated Warrigal battery drain.
  *
  * @param {AppBatteryUsage|null|undefined} usage
  * @param {(key: string, values?: object) => string} t
@@ -291,7 +291,7 @@ export function formatAppBatteryUsageLabel(usage, t) {
 }
 
 /**
- * Secondary label for Columba Desktop share of device CPU capacity.
+ * Secondary label for Warrigal share of device CPU capacity.
  *
  * @param {AppBatteryUsage|null|undefined} usage
  * @param {(key: string, values?: object) => string} t

@@ -52,7 +52,7 @@ def bundled_pip_targets() -> tuple[str, ...]:
 
 
 def meshchat_bundle_project_root() -> Path | None:
-    """Directory containing pyproject.toml for this Columba Desktop tree (repo layout helper)."""
+    """Directory containing pyproject.toml for this Warrigal tree (repo layout helper)."""
     here = Path(__file__).resolve()
     for anc in here.parents:
         meta = anc / "pyproject.toml"
@@ -210,7 +210,7 @@ def stage_local_meshchatx_wheel_into_bundled_dir(dest: Path) -> Path | None:
             logger.warning("Could not remove prior wheel %s", old)
     target = dest / chosen.name
     shutil.copy2(chosen, target)
-    logger.info("Staged local Columba Desktop wheel into bundled dir: %s", target.name)
+    logger.info("Staged local Warrigal wheel into bundled dir: %s", target.name)
     return target
 
 
@@ -334,7 +334,7 @@ def build_repository_index_html(
             logger.exception("repository index template read failed: %s", template)
             shell = (
                 '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
-                "<title>Columba Desktop repository</title></head><body><!--FILE_LISTS--></body></html>"
+                "<title>Warrigal repository</title></head><body><!--FILE_LISTS--></body></html>"
             )
     else:
         logger.warning(
@@ -342,7 +342,7 @@ def build_repository_index_html(
         )
         shell = (
             '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
-            "<title>Columba Desktop repository</title></head><body><!--FILE_LISTS--></body></html>"
+            "<title>Warrigal repository</title></head><body><!--FILE_LISTS--></body></html>"
         )
     bundled_rows = _list_index_files(bundled_dir)
     upload_rows = _list_index_files(uploads_dir)

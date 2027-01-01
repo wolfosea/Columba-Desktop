@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""I2PInterface safety helpers for Columba Desktop.
+"""I2PInterface safety helpers for Warrigal.
 
 Reticulum's I2P interface is fragile: only one should exist, it must be the
 last interface in the config, and transport mode must already be enabled.

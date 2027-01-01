@@ -514,7 +514,7 @@ class MapManager:
                 ("name", name),
                 ("type", "baselayer"),
                 ("version", "1.1"),
-                ("description", f"Exported from Columba Desktop on {time.ctime()}"),
+                ("description", f"Exported from Warrigal on {time.ctime()}"),
                 ("format", "png"),
                 ("bounds", f"{min_lon},{min_lat},{max_lon},{max_lat}"),
             ]
@@ -574,7 +574,7 @@ class MapManager:
     ):
         sem = asyncio.Semaphore(10)
         timeout = aiohttp.ClientTimeout(total=15)
-        headers = {"User-Agent": "ColumbaDesktop/1.0 MapExporter"}
+        headers = {"User-Agent": "Warrigal/1.0 MapExporter"}
         connector = aiohttp.TCPConnector(limit=10)
 
         batch_size = 50

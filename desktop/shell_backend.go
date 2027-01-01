@@ -106,7 +106,7 @@ func (s *shellState) shutdownBackend(sysLog *logger.Logger) {
 	if appServer != nil {
 		appServer.Stop()
 	}
-	sysLog.Write("Columba Desktop desktop shell exiting")
+	sysLog.Write("Warrigal desktop shell exiting")
 	sysLog.Close()
 }
 

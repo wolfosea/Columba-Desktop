@@ -3,7 +3,7 @@
 """Contain RNS process-killing exits and recover from bad interface configs.
 
 Reticulum's RNS.panic() calls os._exit(255), which kills the whole
-Columba Desktop process (fatal on Android where Python runs in-process). Interface
+Warrigal process (fatal on Android where Python runs in-process). Interface
 init failures can also leave the app unable to start until the user wipes
 storage. This module:
 
@@ -402,7 +402,7 @@ def ensure_panic_on_interface_error_disabled(config_path: str) -> bool:
         return False
     logger.warning(
         "Disabled panic_on_interface_error in %s so interface errors cannot "
-        "kill the Columba Desktop process",
+        "kill the Warrigal process",
         config_path,
     )
     return True

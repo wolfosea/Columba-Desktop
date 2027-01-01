@@ -25,7 +25,7 @@ func trayIconPNG(src []byte) []byte {
 	return buf.Bytes()
 }
 
-var scaledTrayIconPNG = sync.OnceValue(func() []byte { return trayIconPNG(appIconPNG) })
+var scaledTrayIconPNG = sync.OnceValue(func() []byte { return trayIconPNG(trayIconSource) })
 
 // downscaleRGBA box-averages src into a w*h RGBA image.
 func downscaleRGBA(src image.Image, w, h int) *image.RGBA {

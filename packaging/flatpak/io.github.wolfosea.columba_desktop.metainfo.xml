@@ -4,16 +4,16 @@
     <id>io.github.wolfosea.columba_desktop</id>
     <metadata_license>0BSD</metadata_license>
     <project_license>0BSD AND MIT AND MPL-2.0</project_license>
-    <name>Columba Desktop</name>
+    <name>Warrigal</name>
     <summary>Private chats, rooms and pages over Reticulum</summary>
     <description>
-        <p>Columba Desktop is a private messenger for the Reticulum network. It has encrypted chats, voice calls, chat rooms, Nomad Net pages and an offline map, and works over the internet, Wi-Fi or LoRa radio with no central server.</p>
+        <p>Warrigal is a private messenger for the Reticulum network. It has encrypted chats, voice calls, chat rooms, Nomad Net pages and an offline map, and works over the internet, Wi-Fi or LoRa radio with no central server.</p>
         <p>It is an unofficial fork of MeshChatX with the look and menus of Columba.</p>
     </description>
     <launchable type="desktop-id">io.github.wolfosea.columba_desktop.desktop</launchable>
     <icon type="stock">io.github.wolfosea.columba_desktop</icon>
     <developer id="io.github.wolfosea">
-        <name>Columba Desktop contributors</name>
+        <name>Warrigal contributors</name>
     </developer>
     <categories>
         <category>Network</category>
@@ -28,6 +28,7 @@
         <content_attribute id="social-audio">intense</content_attribute>
     </content_rating>
     <releases>
+        <release version="0.4.0" date="2027-01-01"/>
         <release version="0.3.0" date="2027-01-01"/>
         <release version="0.2.0" date="2026-12-31"/>
         <release version="0.1.2" date="2026-12-31"/>

@@ -15,7 +15,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 
 _DEFAULTS = {
     "name": "MeshChatX",
-    "product_name": "Columba Desktop",
+    "product_name": "Warrigal",
     "slug": "meshchatx",
     "app_id": "io.github.wolfosea.columba_desktop",
     "repository": "Quad4-Software/MeshChatX",

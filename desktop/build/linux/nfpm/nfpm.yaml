@@ -1,30 +1,36 @@
-# nfpm configuration for Columba Desktop desktop shell (deb/rpm/arch).
+# nfpm configuration for Warrigal desktop shell (deb/rpm/arch).
 # Backend payload is staged into staging/backend before packaging; see
 # build/linux/Taskfile.yml stage:backend task.
 
-name: "columba-desktop"
+name: "warrigal"
 arch: ${GOARCH}
 platform: "linux"
-version: "0.3.0"
+version: "0.4.0"
 section: "default"
 priority: "extra"
-maintainer: "Columba Desktop contributors <wolfosea@users.noreply.github.com>"
+maintainer: "Warrigal contributors <wolfosea@users.noreply.github.com>"
 description: "A simple mesh network communications app powered by the Reticulum Network Stack"
-vendor: "Columba Desktop contributors"
+vendor: "Warrigal contributors"
 homepage: "https://github.com/wolfosea/Columba-Desktop"
 license: "0BSD AND MIT AND MPL-2.0"
 release: "1"
 
+# Called Columba Desktop up to 0.2.0; installing this replaces that package.
+replaces:
+  - columba-desktop
+conflicts:
+  - columba-desktop
+
 contents:
-  - src: "./bin/columba-desktop"
-    dst: "/usr/local/bin/columba-desktop"
+  - src: "./bin/warrigal"
+    dst: "/usr/local/bin/warrigal"
   - src: "./build/appicon.png"
-    dst: "/usr/share/icons/hicolor/128x128/apps/columba-desktop.png"
-  - src: "./build/linux/columba-desktop.desktop"
-    dst: "/usr/share/applications/columba-desktop.desktop"
-  # Frozen Python backend resolved via <exe>/../lib/columba-desktop/backend
+    dst: "/usr/share/icons/hicolor/128x128/apps/warrigal.png"
+  - src: "./build/linux/warrigal.desktop"
+    dst: "/usr/share/applications/warrigal.desktop"
+  # Frozen Python backend resolved via <exe>/../lib/warrigal/backend
   - src: "./bin/backend"
-    dst: "/usr/local/lib/columba-desktop/backend"
+    dst: "/usr/local/lib/warrigal/backend"
     type: "tree"
 
 depends:

@@ -664,7 +664,7 @@ def register_interfaces_routes(routes, app):
                 {
                     "message": (
                         f"Installed {result['filename']}. "
-                        "Reload Reticulum or restart Columba Desktop to load it."
+                        "Reload Reticulum or restart Warrigal to load it."
                     ),
                     **result,
                 },

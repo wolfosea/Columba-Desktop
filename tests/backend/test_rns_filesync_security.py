@@ -223,7 +223,7 @@ def test_sync_directory_allows_external_and_blocks_reserved(handler, tmp_path):
     )
     sibling_reject = sibling_handler.update_settings(sync_directory=str(peer / "sync"))
     assert sibling_reject["ok"] is False
-    shared = tmp_path / "Documents" / "Columba Desktop" / "aaaaaaaa" / "sync"
+    shared = tmp_path / "Documents" / "Warrigal" / "aaaaaaaa" / "sync"
     shared.mkdir(parents=True)
     sibling_ok = sibling_handler.update_settings(sync_directory=str(shared))
     assert sibling_ok["ok"] is True
@@ -244,7 +244,7 @@ def test_start_rejects_forbidden_system_sync_directory(handler):
 def test_suggest_shared_sync_directory(handler):
     suggestion = handler.suggest_shared_sync_directory()
     assert suggestion["ok"] is True
-    assert "Columba Desktop" in suggestion["path"]
+    assert "Warrigal" in suggestion["path"]
     full_hash = "aa" * 16
     assert full_hash in suggestion["path"]
     assert suggestion["path"].endswith(os.path.join(full_hash, "sync")) or suggestion[

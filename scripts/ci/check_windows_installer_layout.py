@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 REQUIRED_BACKEND_EXE = "backend/columbadesktop.exe"
-SHELL_EXE = "columba-desktop.exe"
+SHELL_EXE = "warrigal.exe"
 STRANDED_BACKEND_EXE = "columbadesktop.exe"
 BACKEND_LIB_PREFIX = "backend/lib/"
 

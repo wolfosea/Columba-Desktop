@@ -67,7 +67,7 @@ export function formatFatalErrorReport(record) {
         return "";
     }
     const lines = [
-        "Columba Desktop error report",
+        "Warrigal error report",
         `Kind: ${record.kind}`,
         `Time: ${new Date(record.timestamp).toISOString()}`,
     ];

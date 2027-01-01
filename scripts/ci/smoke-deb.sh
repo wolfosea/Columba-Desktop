@@ -8,10 +8,10 @@ deb="$(realpath "$1")"
 sudo apt-get update -qq
 sudo apt-get install -y "$deb" xvfb dbus-x11 imagemagick >/dev/null
 
-command -v columba-desktop
-grep -qx 'Name=Columba Desktop' /usr/share/applications/columba-desktop.desktop
+command -v warrigal
+grep -qx 'Name=Warrigal' /usr/share/applications/warrigal.desktop
 
-test -x /usr/local/lib/columba-desktop/backend/ColumbaDesktop
+test -x /usr/local/lib/warrigal/backend/Warrigal
 bash "$(dirname "$0")/open-twice.sh" "$HOME/.columba-desktop/logs/meshchatx.log" "${2:-deb-window.png}" \
-    env WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 columba-desktop
+    env WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 warrigal
 echo "deb smoke test ok"

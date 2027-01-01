@@ -10,23 +10,40 @@
             data-testid="header-title"
             @click="onAppNameClick"
         >
-            <span class="flex shrink-0 justify-center sm:w-20">
+            <!-- The sidebar already carries the logo on wider windows. -->
+            <span class="flex shrink-0 justify-center sm:hidden">
                 <img class="size-9 object-contain" :src="logoUrl" alt="" />
             </span>
-            <span class="truncate text-xl font-bold tracking-tight">{{ pageTitle }}</span>
+            <span class="truncate text-xl font-bold tracking-tight sm:ps-4">{{ pageTitle }}</span>
         </button>
+        <!-- The same commands as the phone, in the same places: Chats has
+             search, new group, QR and sync; Contacts has search and announce. -->
         <div class="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1 mr-0 sm:mr-2">
             <button
                 type="button"
-                class="relative hidden sm:inline-flex items-center justify-center rounded-full p-1.5 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-                :title="themeToggleTitle"
-                @click="toggleTheme"
+                class="hidden sm:inline-flex items-center justify-center rounded-full p-1.5 text-sem-accent transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+                :title="commandPaletteTitle"
+                :aria-label="commandPaletteTitle"
+                data-testid="header-command-palette"
+                @click="openCommandPalette"
             >
-                <MaterialDesignIcon :icon-name="themeToggleIcon" class="size-5 shrink-0" />
+                <MaterialDesignIcon icon-name="magnify" class="size-5 shrink-0" />
             </button>
             <button
+                v-if="route?.name === 'messages'"
                 type="button"
-                class="inline-flex items-center justify-center rounded-full p-1.5 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full p-1.5 text-sem-accent transition-colors hover:bg-black/5 sm:min-h-0 sm:min-w-0 dark:hover:bg-white/10"
+                title="New group"
+                aria-label="New group"
+                data-testid="new-group"
+                @click="newGroup"
+            >
+                <MaterialDesignIcon icon-name="account-multiple-plus" class="size-5 shrink-0" />
+            </button>
+            <button
+                v-if="tab === 'messages'"
+                type="button"
+                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full p-1.5 text-sem-accent transition-colors hover:bg-black/5 sm:min-h-0 sm:min-w-0 dark:hover:bg-white/10"
                 :title="$t('app.show_qr')"
                 :aria-label="$t('app.show_qr')"
                 data-testid="header-show-qr"
@@ -35,16 +52,17 @@
                 <MaterialDesignIcon icon-name="qrcode" class="size-5 shrink-0" />
             </button>
             <button
+                v-if="tab === 'contacts'"
                 type="button"
-                class="hidden sm:inline-flex items-center justify-center rounded-full p-1.5 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-                :title="commandPaletteTitle"
-                :aria-label="commandPaletteTitle"
-                data-testid="header-command-palette"
-                @click="openCommandPalette"
+                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full p-1.5 text-sem-accent transition-colors hover:bg-black/5 sm:min-h-0 sm:min-w-0 dark:hover:bg-white/10"
+                :title="$t('app.announce_now')"
+                :aria-label="$t('app.announce_now')"
+                data-testid="header-announce"
+                @click="announce"
             >
-                <MaterialDesignIcon icon-name="magnify" class="size-5 shrink-0" />
+                <MaterialDesignIcon icon-name="bullhorn" class="size-5 shrink-0" />
             </button>
-            <template v-for="item in topNavItems" :key="item.id">
+            <template v-for="item in visibleTopNavItems" :key="item.id">
                 <LanguageSelector
                     v-if="item.action === 'languageSelector'"
                     :data-testid="`header-nav-${item.id}`"
@@ -53,8 +71,7 @@
                 <button
                     v-else
                     type="button"
-                    class="relative inline-flex rounded-full p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1.5 items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-                    :class="{ 'text-sem-accent': $route.name === item.route?.name }"
+                    class="relative inline-flex rounded-full p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:p-1.5 items-center justify-center text-sem-accent hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                     :title="
                         item.action === 'syncMessages'
                             ? isSyncingPropagationNode
@@ -72,19 +89,16 @@
                     :data-testid="`header-nav-${item.id}`"
                     @click="onNavItemClick(item)"
                 >
-                    <span v-if="item.action === 'syncMessages'" class="relative inline-flex size-5">
-                        <MaterialDesignIcon icon-name="email-outline" class="size-5" />
-                        <MaterialDesignIcon
-                            :icon-name="propagationSyncOverlayIcon"
-                            class="absolute -top-1 -right-1.5 size-3 rounded-full bg-sem-canvas"
-                            :class="{
-                                'animate-spin-reverse text-sem-info': isSyncingPropagationNode,
-                                'text-sem-success': !isSyncingPropagationNode && propagationSyncResult === 'success',
-                                'text-sem-danger': !isSyncingPropagationNode && propagationSyncResult === 'error',
-                                'text-sem-fg-muted': !isSyncingPropagationNode && propagationSyncResult == null,
-                            }"
-                        />
-                    </span>
+                    <MaterialDesignIcon
+                        v-if="item.action === 'syncMessages'"
+                        :icon-name="isSyncingPropagationNode ? 'loading' : 'refresh'"
+                        class="size-5 shrink-0"
+                        :class="{
+                            'animate-spin': isSyncingPropagationNode,
+                            'text-sem-success': !isSyncingPropagationNode && propagationSyncResult === 'success',
+                            'text-sem-danger': !isSyncingPropagationNode && propagationSyncResult === 'error',
+                        }"
+                    />
                     <MaterialDesignIcon v-else :icon-name="item.icon" class="size-5 shrink-0" />
                     <span
                         v-if="navBadgeCount(item) > 0"
@@ -119,6 +133,7 @@
                 </span>
             </button>
             <button
+                v-if="tab === 'messages'"
                 type="button"
                 class="inline-flex rounded-full min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 items-center justify-center"
                 :title="$t('app.compose')"
@@ -146,6 +161,7 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { listNavItems } from "../../js/registries/navRegistry";
+import GlobalEmitter from "../../js/GlobalEmitter";
 import { useColumbaStore } from "../../js/stores/columbaStore.js";
 import { activeRailId } from "../../js/columbaNav.js";
 
@@ -163,26 +179,21 @@ const pageTitle = computed(() => {
     return item ? item.label || t(item.labelKey) : t("app.name");
 });
 
+const tab = computed(() =>
+    activeRailId(
+        route?.name,
+        listNavItems().filter((item) => item.route)
+    )
+);
+
 defineEmits(["language-change"]);
 
-defineProps({
+const props = defineProps({
     logoUrl: {
         type: String,
         required: true,
     },
     onAppNameClick: {
-        type: Function,
-        required: true,
-    },
-    themeToggleTitle: {
-        type: String,
-        required: true,
-    },
-    themeToggleIcon: {
-        type: String,
-        required: true,
-    },
-    toggleTheme: {
         type: Function,
         required: true,
     },
@@ -238,4 +249,17 @@ defineProps({
         required: true,
     },
 });
+
+/** Sync belongs to Chats, as on the phone; anything else pinned stays put. */
+const visibleTopNavItems = computed(() =>
+    props.topNavItems.filter((item) => item.action !== "syncMessages" || tab.value === "messages")
+);
+
+function newGroup() {
+    GlobalEmitter.emit("new-group");
+}
+
+function announce() {
+    GlobalEmitter.emit("send-announce");
+}
 </script>

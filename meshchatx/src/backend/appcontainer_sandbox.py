@@ -3,7 +3,7 @@
 """Optional Windows AppContainer / LPAC filesystem sandbox for the backend.
 
 Mirrors Landlock intent on Win10 and Win11: deny ambient write access and
-grant RW only under Columba Desktop storage, Reticulum config, logs, and temp.
+grant RW only under Warrigal storage, Reticulum config, logs, and temp.
 Unlike Landlock, policy is applied at CreateProcess time via a launcher.
 """
 
@@ -21,13 +21,13 @@ from meshchatx.src.env_utils import env_bool, env_str
 
 logger = logging.getLogger("meshchatx.appcontainer")
 
-APPCONTAINER_PROFILE_NAME = "ColumbaDesktop.Backend"
-APPCONTAINER_DISPLAY_NAME = "Columba Desktop Backend"
+APPCONTAINER_PROFILE_NAME = "Warrigal.Backend"
+APPCONTAINER_DISPLAY_NAME = "Warrigal Backend"
 CHILD_ENV_FLAG = "MESHCHAT_APPCONTAINER_CHILD"
 ENV_VAR = "MESHCHAT_APPCONTAINER"
 # Dedicated exchange dirs under the user profile. Do not ACL-grant all of
 # Documents or Downloads. Attachments and exports use these subfolders only.
-USER_EXCHANGE_DIR_NAME = "Columba Desktop"
+USER_EXCHANGE_DIR_NAME = "Warrigal"
 
 # Win32 constants
 _ERROR_ALREADY_EXISTS = 183
@@ -384,7 +384,7 @@ def _user_profile_dir() -> str | None:
 
 
 def collect_user_exchange_roots(*, create: bool = True) -> list[str]:
-    """Return Documents/Downloads/Pictures Columba Desktop subfolders for attachments.
+    """Return Documents/Downloads/Pictures Warrigal subfolders for attachments.
 
     Grants RW only under these app-owned exchange dirs, never the entire
     Documents or Downloads tree.
@@ -860,7 +860,7 @@ def create_process_in_appcontainer(
     cwd: str | None = None,
     child_log_path: str | None = None,
 ) -> tuple[ctypes.c_void_p, ctypes.c_void_p, int]:
-    """Create a child process inside the Columba Desktop AppContainer profile.
+    """Create a child process inside the Warrigal AppContainer profile.
 
     Returns (hProcess, hThread, pid). Caller must CloseHandle both handles.
     """

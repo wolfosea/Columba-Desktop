@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""aiohttp middleware factories for Columba Desktop HTTP.
+"""aiohttp middleware factories for Warrigal HTTP.
 
 Factories take the live app instance and return middleware callables.
 Order returned by register_all_routes / _define_routes must remain:

@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Columba Desktop - A mesh network communications app."""
+"""Warrigal - A mesh network communications app."""
 
 # Synced from package.json via scripts/sync_version.js (also writes meshchatx/src/version.py).
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 # LXST vendored pyogg can NameError on import when libopus is present but
 # libogg is not. Apply before any meshchatx module imports LXST.
 try:

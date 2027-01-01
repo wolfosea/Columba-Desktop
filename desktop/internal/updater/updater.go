@@ -122,7 +122,7 @@ func manualInstructions(kind, file string) string {
 	case "exe", "msi":
 		return fmt.Sprintf("Run the staged installer (%s) to finish the update.", file)
 	case "dmg":
-		return fmt.Sprintf("Open the staged DMG (%s) and drag Columba Desktop into Applications to finish the update.", file)
+		return fmt.Sprintf("Open the staged DMG (%s) and drag Warrigal into Applications to finish the update.", file)
 	case "deb":
 		return fmt.Sprintf("Install the staged package with your package manager, e.g. sudo apt install ./%s or sudo dpkg -i %s.", file, file)
 	case "rpm":

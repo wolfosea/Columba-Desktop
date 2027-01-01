@@ -34,7 +34,7 @@ for start in 1 2; do
         echo "start $start did not work" >&2
         exit 1
     fi
-    pkill -TERM -x columba-desktop || true
+    pkill -TERM -x warrigal || true
     for _ in $(seq 20); do kill -0 "$app" 2>/dev/null || break; sleep 1; done
     kill -KILL "$app" 2>/dev/null || true
     sleep 2

@@ -498,7 +498,7 @@ def register_app_info_routes(routes, app):
 
         if not os.path.exists(changelog_path):
             fallback_markdown = (
-                f"# Columba Desktop {app_version}\n\n"
+                f"# Warrigal {app_version}\n\n"
                 "Changelog is unavailable in this build.\n\n"
                 "Please check the project release page for full notes."
             )

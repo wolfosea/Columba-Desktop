@@ -7,10 +7,10 @@ includes:
     linux: ./build/linux/Taskfile.yml
 
 vars:
-    APP_NAME: "columba-desktop"
+    APP_NAME: "warrigal"
     BIN_DIR: "bin"
     # Backend bundle root produced by `task build-backend` at the repo root
-    # (build/exe/<platform>-<arch>/ColumbaDesktop[.exe]).
+    # (build/exe/<platform>-<arch>/Warrigal[.exe]).
     BACKEND_SRC: "../build/exe"
 
 tasks:
@@ -62,7 +62,7 @@ tasks:
         cmds:
             - |
                 set -e
-                SRC="{{.BACKEND_SRC}}/{{.PLATFORM_FOLDER}}-{{.ARCH_SEG}}/ColumbaDesktop"
+                SRC="{{.BACKEND_SRC}}/{{.PLATFORM_FOLDER}}-{{.ARCH_SEG}}/Warrigal"
                 [ "{{OS}}" = "windows" ] && SRC="${SRC}.exe"
                 mkdir -p bin/backend
                 if [ -f "$SRC" ]; then

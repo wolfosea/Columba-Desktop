@@ -33,7 +33,7 @@ MANIFEST_MAX_BYTES = 256 * 1024
 BLOCKMAP_MAX_BYTES = 16 * 1024 * 1024
 BLOCKMAP_MAX_DECOMPRESSED = 32 * 1024 * 1024
 ARTIFACT_MAX_BYTES = 2 * 1024 * 1024 * 1024
-USER_AGENT = "ColumbaDesktop-Updater"
+USER_AGENT = "Warrigal-Updater"
 PENDING_DIRNAME = "updates"
 PENDING_MARKER = "pending.json"
 STATE_FILENAME = "state.json"
@@ -230,7 +230,7 @@ def validate_https_url(url) -> str | None:
 
 
 def default_mirrors() -> list[dict]:
-    """Columba Desktop's own releases. Never MeshChatX's, which would replace the app."""
+    """Warrigal's own releases. Never MeshChatX's, which would replace the app."""
     return [
         {
             "name": "github",

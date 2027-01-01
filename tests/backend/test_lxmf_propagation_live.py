@@ -141,7 +141,7 @@ _BOB_SCRIPT = _FIELD_CODEC + textwrap.dedent(
 
     # Regular peers pull from propagation nodes; peering is PN-to-PN only.
     # Point bob at the node and poll for mailbox messages, the same way
-    # Columba Desktop's sync_propagation_nodes drives request_messages_from_propagation_node.
+    # Warrigal's sync_propagation_nodes drives request_messages_from_propagation_node.
     pn_prop_hash = None
     deadline = time.time() + 60
     while time.time() < deadline and not os.path.isfile(pn_ready):

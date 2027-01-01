@@ -132,9 +132,7 @@
                                         >
                                     </div>
                                 </div>
-                                <div
-                                    class="flex items-center gap-1 opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100"
-                                >
+                                <div class="flex items-center gap-1">
                                     <button
                                         type="button"
                                         class="p-1.5 rounded-lg text-sem-fg-muted hover:bg-sem-surface-raised hover:text-sem-accent transition-colors"
@@ -226,9 +224,7 @@
                                     >
                                 </div>
                             </div>
-                            <div
-                                class="flex items-center gap-1 opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100"
-                            >
+                            <div class="flex items-center gap-1">
                                 <button
                                     type="button"
                                     class="p-1.5 rounded-lg text-sem-fg-muted hover:bg-sem-surface-raised hover:text-sem-accent transition-colors"

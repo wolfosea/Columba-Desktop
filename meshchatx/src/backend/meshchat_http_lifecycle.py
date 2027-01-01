@@ -383,7 +383,7 @@ class ReticulumMeshChatHttpLifecycleMixin:
         return routes
 
     async def meshchatx_docs_handler(self, request):
-        """Serve a jailed file from the synced Columba Desktop docs tree."""
+        """Serve a jailed file from the synced Warrigal docs tree."""
         dm = self.docs_manager
         root = getattr(dm, "meshchatx_docs_dir", None) if dm else None
         if not root or not os.path.isdir(root):
@@ -768,7 +768,7 @@ class ReticulumMeshChatHttpLifecycleMixin:
 
         app.router.add_get("/reticulum-docs/{filename:.*}", reticulum_docs_handler)
 
-        # Serve synced Columba Desktop docs assets (markdown + images/clips) from
+        # Serve synced Warrigal docs assets (markdown + images/clips) from
         # per-identity storage. Resolved lazily: the docs manager only exists
         # once an identity context starts, so add_static cannot be wired here.
         app.router.add_get(

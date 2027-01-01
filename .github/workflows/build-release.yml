@@ -760,7 +760,7 @@ jobs:
             base64-subjects: ${{ needs.collect-desktop-slsa-subjects.outputs.hashes }}
             upload-assets: false
             compile-generator: true
-            provenance-name: columba-desktop-${{ github.ref_name }}.intoto.jsonl
+            provenance-name: warrigal-${{ github.ref_name }}.intoto.jsonl
 
     collect-android-flatpak-slsa-subjects:
         name: SLSA subjects (Android APK + Flatpak)

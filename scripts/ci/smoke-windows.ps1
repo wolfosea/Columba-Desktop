@@ -8,7 +8,7 @@ $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\W
 
 $dir = Join-Path $env:RUNNER_TEMP "columba-smoke"
 Expand-Archive -Path $Zip -DestinationPath $dir -Force
-$exe = (Get-ChildItem $dir -Recurse -Filter "columba-desktop.exe" | Select-Object -First 1).FullName
+$exe = (Get-ChildItem $dir -Recurse -Filter "warrigal.exe" | Select-Object -First 1).FullName
 $log = Join-Path $env:USERPROFILE ".columba-desktop\logs\meshchatx.log"
 
 function Ready { if (Test-Path $log) { @(Select-String -Path $log -Pattern "Network stack ready").Count } else { 0 } }

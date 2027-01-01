@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Periodic and pressure-triggered memory cleanup for Columba Desktop."""
+"""Periodic and pressure-triggered memory cleanup for Warrigal."""
 
 from __future__ import annotations
 

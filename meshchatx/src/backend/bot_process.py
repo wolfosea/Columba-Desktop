@@ -29,7 +29,7 @@ TEMPLATE_MAP = {
 
 
 def _parent_watchdog(parent_pid):
-    """Exit when the Columba Desktop backend that spawned this bot is gone.
+    """Exit when the Warrigal backend that spawned this bot is gone.
 
     Bots run in their own session, so terminal Ctrl+C never reaches them.
     They rely on the backend calling stop_all. If the backend dies without
@@ -58,7 +58,7 @@ def _parent_watchdog(parent_pid):
 
 
 def _control_watcher(bot_instance, storage_dir):
-    """Columba Desktop trigger file for on-demand announces (LXMFy reads bot_display_name.txt in config)."""
+    """Warrigal trigger file for on-demand announces (LXMFy reads bot_display_name.txt in config)."""
     announce_req = os.path.join(storage_dir, "meshchatx_request_announce")
     while True:
         time.sleep(0.6)
@@ -100,7 +100,7 @@ def main():
         "--parent-pid",
         type=int,
         default=None,
-        help="PID of the spawning Columba Desktop backend. Bot exits when it dies",
+        help="PID of the spawning Warrigal backend. Bot exits when it dies",
     )
     args = parser.parse_args()
 

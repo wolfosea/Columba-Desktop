@@ -148,7 +148,7 @@ write_flatpakref() {
     local ref_branch="$2"
     cat >"$dest" <<EOF
 [Flatpak Ref]
-Title=Columba Desktop
+Title=Warrigal
 Name=${appid}
 Branch=${ref_branch}
 Url=${repo_url}
@@ -184,7 +184,7 @@ cat >"${OUT}/meshchatx.flatpakrepo" <<EOF
 Version=1
 Title=MeshChatX
 Homepage=https://meshchatx.com
-Comment=Columba Desktop Flatpak repository
+Comment=Warrigal Flatpak repository
 Description=Mesh networking chat client powered by the Reticulum Network Stack
 Icon=${appid}
 Url=${repo_url}

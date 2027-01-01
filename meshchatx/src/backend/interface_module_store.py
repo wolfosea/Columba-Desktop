@@ -22,7 +22,7 @@ BUNDLED_SOURCE_SUFFIX = ".src"
 
 
 def interface_modules_dir(reticulum_config_dir: str | None) -> str:
-    """Return the RNS interfacepath directory for this Columba Desktop instance."""
+    """Return the RNS interfacepath directory for this Warrigal instance."""
     if not reticulum_config_dir:
         raise ValueError("Reticulum config directory is not configured")
     root = os.path.abspath(os.path.expanduser(str(reticulum_config_dir)))

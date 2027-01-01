@@ -3,7 +3,7 @@
     "runtime": "org.gnome.Platform",
     "runtime-version": "50",
     "sdk": "org.gnome.Sdk",
-    "command": "columba-desktop",
+    "command": "warrigal",
     "finish-args": [
         "--share=ipc",
         "--share=network",
@@ -16,7 +16,7 @@
         "--system-talk-name=org.freedesktop.login1",
         "--talk-name=org.freedesktop.Notifications",
         "--talk-name=org.kde.StatusNotifierWatcher",
-        "--filesystem=xdg-download/Columba Desktop:create",
+        "--filesystem=xdg-download/Warrigal:create",
         "--persist=.columba-desktop",
         "--persist=.reticulum",
         "--env=TMPDIR=/var/tmp"
@@ -27,12 +27,12 @@
     },
     "modules": [
         {
-            "name": "columba-desktop",
+            "name": "warrigal",
             "buildsystem": "simple",
             "build-commands": [
-                "install -Dm755 bin/columba-desktop /app/bin/columba-desktop",
-                "mkdir -p /app/lib/columba-desktop",
-                "cp -a backend /app/lib/columba-desktop/backend",
+                "install -Dm755 bin/warrigal /app/bin/warrigal",
+                "mkdir -p /app/lib/warrigal",
+                "cp -a backend /app/lib/warrigal/backend",
                 "install -Dm644 -t /app/share/applications share/io.github.wolfosea.columba_desktop.desktop",
                 "install -Dm644 -t /app/share/metainfo share/io.github.wolfosea.columba_desktop.metainfo.xml",
                 "install -Dm644 -t /app/share/icons/hicolor/512x512/apps share/io.github.wolfosea.columba_desktop.png"

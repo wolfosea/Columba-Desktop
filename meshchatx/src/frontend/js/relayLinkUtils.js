@@ -156,9 +156,9 @@ export function buildRelayShareMessage({ hub, room = "", name = "", aspect = "" 
         return null;
     }
     if (room) {
-        return `Columba Desktop relay room: ${uri}`;
+        return `Warrigal relay room: ${uri}`;
     }
-    return `Columba Desktop relay: ${uri}`;
+    return `Warrigal relay: ${uri}`;
 }
 
 /**

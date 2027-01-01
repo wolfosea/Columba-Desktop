@@ -568,7 +568,7 @@ if (networkReady) {
         }
         const app = createApp(App);
         app.config.errorHandler = (err, _instance, info) => {
-            console.error("Columba Desktop render error:", err, info);
+            console.error("Warrigal render error:", err, info);
             reportFatalError({
                 kind: "frontend",
                 message: err?.message || String(err),
@@ -577,7 +577,7 @@ if (networkReady) {
             });
         };
         router.onError((error) => {
-            console.error("Columba Desktop router error:", error);
+            console.error("Warrigal router error:", error);
             reportFatalError({
                 kind: "frontend",
                 message: error?.message || String(error),
@@ -612,7 +612,7 @@ if (networkReady) {
         try {
             app.use(pinia).use(router).use(i18n).use(vClickOutside).mount("#app");
         } catch (e) {
-            console.error("Columba Desktop bootstrap failed:", e);
+            console.error("Warrigal bootstrap failed:", e);
             showBootSplashFatalError({
                 kind: "frontend",
                 title: "Failed to start",
@@ -716,6 +716,6 @@ if (networkReady) {
         title: "Backend unreachable",
         message: line,
         details:
-            "The local Columba Desktop backend did not become ready during startup.\nStatus endpoint: /api/v1/status",
+            "The local Warrigal backend did not become ready during startup.\nStatus endpoint: /api/v1/status",
     });
 }

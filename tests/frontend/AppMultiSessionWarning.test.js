@@ -61,7 +61,7 @@ describe("App multi-session warning toast", () => {
             sessions: [{ ip: "1.1.1.1" }, { ip: "2.2.2.2" }],
         });
         expect(ToastUtils.warning).toHaveBeenCalledWith(
-            "Multiple active sessions (2). Another browser or device is connected to this Columba Desktop instance."
+            "Multiple active sessions (2). Another browser or device is connected to this Warrigal instance."
         );
         expect(wrapper.vm.multiSessionWarningActive).toBe(true);
     });

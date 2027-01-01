@@ -155,6 +155,16 @@
                 </template>
             </DropDownMenu>
 
+            <IconButton
+                v-if="selectedPeer"
+                data-testid="conversation-call"
+                :title="$t('messages.start_call')"
+                class="shrink-0 !text-sem-accent"
+                @click="$emit('start-call')"
+            >
+                <MaterialDesignIcon icon-name="phone" class="size-5" />
+            </IconButton>
+
             <ConversationDropDownMenu
                 v-if="selectedPeer"
                 :peer="selectedPeer"

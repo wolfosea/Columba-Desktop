@@ -1,6 +1,6 @@
 {
-    "name": "Columba Desktop",
-    "short_name": "Columba Desktop",
+    "name": "Warrigal",
+    "short_name": "Warrigal",
     "description": "A local-first mesh network communications app powered by the Reticulum Network Stack.",
     "scope": "/",
     "start_url": "/",

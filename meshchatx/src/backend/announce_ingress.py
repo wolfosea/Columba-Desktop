@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Request the destination types Columba Desktop receives, and default the RNS filter.
+"""Request the destination types Warrigal receives, and default the RNS filter.
 
 `required_only` drops announces before signature checks. That is safe on a
 non-transport instance once every type this process uses is registered.
@@ -70,7 +70,7 @@ def want_destination_type(full_name: str) -> bool:
 
 
 def want_listened_destination_types() -> None:
-    """Register the standing Columba Desktop destination types."""
+    """Register the standing Warrigal destination types."""
     for name in LISTENED_DESTINATION_TYPES:
         want_destination_type(name)
 

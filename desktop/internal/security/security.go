@@ -457,9 +457,9 @@ func (r *PathGuardRoots) roots(broadRoots bool) []string {
 	add(pairedLegacyStorageDir(r.StorageDir))
 	add(r.ReticulumConfigDir)
 	add(r.UserDataDir)
-	add(filepath.Join(r.DownloadsDir, "Columba Desktop"))
-	add(filepath.Join(r.DocumentsDir, "Columba Desktop"))
-	add(filepath.Join(r.PicturesDir, "Columba Desktop"))
+	add(filepath.Join(r.DownloadsDir, "Warrigal"))
+	add(filepath.Join(r.DocumentsDir, "Warrigal"))
+	add(filepath.Join(r.PicturesDir, "Warrigal"))
 	if broadRoots {
 		add(r.TempDir)
 		add(r.DownloadsDir)

@@ -4,8 +4,8 @@
 // fallback so tests and partial builds still work.
 
 const DEFAULT_BRAND = {
-    name: "Columba Desktop",
-    product_name: "Columba Desktop",
+    name: "Warrigal",
+    product_name: "Warrigal",
     slug: "meshchatx",
     app_id: "io.github.wolfosea.columba_desktop",
     repository: "Quad4-Software/MeshChatX",
@@ -18,7 +18,7 @@ const DEFAULT_BRAND = {
     container_image: "ghcr.io/quad4-software/meshchatx",
     docker_hub_image: "quad4io/meshchatx",
     flatpak_repo_base_url: "",
-    copyright_holder: "Columba Desktop contributors",
+    copyright_holder: "Warrigal contributors",
     security_contact: "f489752fbef161c64d65e385a4e9fc74",
 };
 

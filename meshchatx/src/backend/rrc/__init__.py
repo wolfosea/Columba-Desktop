@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Reticulum Relay Chat (RRC) implementation for Columba Desktop.
+"""Reticulum Relay Chat (RRC) implementation for Warrigal.
 
 This package provides a wire-compatible client for RRC hubs (rrcd) and the
 ability to host hubs locally. The protocol layer in protocol is free of

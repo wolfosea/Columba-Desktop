@@ -180,6 +180,7 @@ class ReticulumMeshChatConfigUpdateMixin:
             if preset == "hister":
                 preset = "neo_brutalist"
             if preset not in (
+                "spinifex_gold",
                 "columba_vibrant",
                 "columba_ocean",
                 "columba_forest",
@@ -206,7 +207,7 @@ class ReticulumMeshChatConfigUpdateMixin:
                 "void",
                 "custom",
             ):
-                preset = "columba_vibrant"
+                preset = "spinifex_gold"
             self.config.theme_preset.set(preset)
 
         if "ui_font_family" in data:

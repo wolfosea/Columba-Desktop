@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Crash recovery and adaptive diagnostics for Columba Desktop.
+"""Crash recovery and adaptive diagnostics for Warrigal.
 
 Uses entropy, KL-divergence, and Bayesian weight learning. Crash history is
 persisted. Priors refine over time (conjugate Beta-Binomial model).

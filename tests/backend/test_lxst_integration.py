@@ -182,7 +182,7 @@ def test_telephone_manager_init_uses_real_lxst_telephone(monkeypatch, tmp_path):
 def test_lxst_packetizer_drops_frames_on_inactive_link(monkeypatch):
     """A dead call link must not keep putting audio frames on the wire.
 
-    Columba Desktop relies on this LXST guard: when a call link drops mid
+    Warrigal relies on this LXST guard: when a call link drops mid
     transmission, the frame sink must stop sending rather than queueing
     audio into a dead link.
     """

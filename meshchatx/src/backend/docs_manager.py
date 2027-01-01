@@ -114,7 +114,7 @@ class DocsManager:
             self.ensure_meshchatx_docs_populated()
 
     def ensure_meshchatx_docs_populated(self):
-        """Copy/render Columba Desktop docs into storage when writable."""
+        """Copy/render Warrigal docs into storage when writable."""
         if os.path.exists(self.meshchatx_docs_dir) and os.access(
             self.meshchatx_docs_dir,
             os.W_OK,
@@ -242,7 +242,7 @@ class DocsManager:
             return False
 
     def populate_meshchatx_docs(self):
-        """Copy the project's bundled Columba Desktop markdown docs into storage."""
+        """Copy the project's bundled Warrigal markdown docs into storage."""
         search_paths = []
         if self.project_root:
             search_paths.append(os.path.join(self.project_root, "docs"))
@@ -256,7 +256,7 @@ class DocsManager:
 
         candidate_dirs = [p for p in search_paths if os.path.isdir(p)]
         if not candidate_dirs:
-            logger.warning("Columba Desktop docs source directory not found.")
+            logger.warning("Warrigal docs source directory not found.")
             return
 
         src_docs = candidate_dirs[0]
@@ -266,14 +266,14 @@ class DocsManager:
                 break
 
         if not os.access(self.meshchatx_docs_dir, os.W_OK):
-            logger.warning("Columba Desktop docs directory is not writable.")
+            logger.warning("Warrigal docs directory is not writable.")
             return
 
         try:
             self._sync_docs_tree(src_docs, self.meshchatx_docs_dir)
             self._render_meshchatx_html_exports()
         except Exception as e:
-            logger.exception("Failed to populate Columba Desktop docs: %s", e)
+            logger.exception("Failed to populate Warrigal docs: %s", e)
 
     def _sync_docs_tree(self, src_docs, dest_dir):
         """Copy manifest, markdown, and text files from src_docs into dest_dir."""
@@ -337,8 +337,8 @@ class DocsManager:
 
         if index_links:
             index_html = self._standalone_html_shell(
-                "Columba Desktop Documentation",
-                f'<h1 class="text-2xl font-bold mb-4">Columba Desktop Documentation</h1><ul class="list-none pl-0">{"".join(index_links)}</ul>',
+                "Warrigal Documentation",
+                f'<h1 class="text-2xl font-bold mb-4">Warrigal Documentation</h1><ul class="list-none pl-0">{"".join(index_links)}</ul>',
             )
             with open(
                 os.path.join(self.meshchatx_docs_dir, "index.html"),
@@ -674,7 +674,7 @@ class DocsManager:
             with open(full_path, encoding="utf-8", errors="ignore") as f:
                 content = f.read()
         except OSError as e:
-            logger.exception("Failed to read Columba Desktop doc %s: %s", path, e)
+            logger.exception("Failed to read Warrigal doc %s: %s", path, e)
             return None
 
         try:
@@ -697,11 +697,11 @@ class DocsManager:
                 "type": "text",
             }
         except Exception as e:
-            logger.exception("Failed to render Columba Desktop doc %s: %s", path, e)
+            logger.exception("Failed to render Warrigal doc %s: %s", path, e)
             return None
 
     def export_docs(self):
-        """Build a ZIP archive containing the active Reticulum docs and Columba Desktop docs."""
+        """Build a ZIP archive containing the active Reticulum docs and Warrigal docs."""
         buffer = io.BytesIO()
         active_docs_dir = self._active_reticulum_docs_dir()
         with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zip_file:
@@ -731,7 +731,7 @@ class DocsManager:
         """Build a ZIP of the active Reticulum manual in upload-compatible form.
 
         The archive lays out files under <root_folder>/docs/ so that another
-        Columba Desktop instance can re-import it via the /api/v1/docs/upload
+        Warrigal instance can re-import it via the /api/v1/docs/upload
         endpoint without modification. Returns None when no Reticulum docs
         are currently available (neither user-uploaded nor bundled).
         """
@@ -798,12 +798,12 @@ class DocsManager:
                                         "title": file,
                                         "path": f"/meshchatx-docs/{os.path.relpath(file_path, self.meshchatx_docs_dir).replace(os.sep, '/')}",
                                         "snippet": snippet,
-                                        "source": "Columba Desktop",
+                                        "source": "Warrigal",
                                     },
                                 )
                     except Exception as e:
                         logger.exception(
-                            "Error searching Columba Desktop doc %s: %s", file, e
+                            "Error searching Warrigal doc %s: %s", file, e
                         )
 
         active_docs_dir = self._active_reticulum_docs_dir()

@@ -31,7 +31,7 @@ logger = logging.getLogger("meshchatx.seccomp")
 _SCMP_ACT_ALLOW = 0x7FFF0000
 _SCMP_ACT_ERRNO_BASE = 0x00050000
 
-# Dangerous or unused by Columba Desktop. Names are resolved via libseccomp so unknown
+# Dangerous or unused by Warrigal. Names are resolved via libseccomp so unknown
 # names on older kernels are skipped instead of failing the whole filter.
 _DENIED_SYSCALLS = (
     "mount",

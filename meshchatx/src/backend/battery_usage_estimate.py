@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: 0BSD
-"""Estimate Columba Desktop battery drain from process CPU time.
+"""Estimate Warrigal battery drain from process CPU time.
 
 OS APIs rarely expose per-app battery without privileged permissions.
 This module derives a conservative estimate from cumulative process CPU
@@ -47,7 +47,7 @@ def estimate_battery_usage(
     on_battery: bool | None = None,
     host_level: int | None = None,
 ) -> dict[str, Any] | None:
-    """Build an estimated Columba Desktop battery-usage payload.
+    """Build an estimated Warrigal battery-usage payload.
 
     avg_cpu_percent is percent of one logical core (may exceed 100 on
     multi-threaded work). machine_share_percent normalizes by CPU count.
@@ -195,7 +195,7 @@ def _proc_self_cpu_and_uptime() -> tuple[float | None, float | None]:
 
 
 class BatteryUsageTracker:
-    """Snapshot Columba Desktop process CPU into a battery-usage estimate."""
+    """Snapshot Warrigal process CPU into a battery-usage estimate."""
 
     def __init__(self) -> None:
         self._last: dict[str, Any] | None = None

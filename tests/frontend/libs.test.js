@@ -2,7 +2,7 @@
 
 /**
  * Differential references against dayjs (devDependency) plus frozen golden
- * and cross-lib property invariants for Columba Desktop frontend libs.
+ * and cross-lib property invariants for Warrigal frontend libs.
  */
 
 import { describe, it, expect } from "vitest";

@@ -75,7 +75,7 @@ tasks:
       - |
         set -e
         V=$(node -e "const fs=require('fs');console.log(JSON.parse(fs.readFileSync(process.argv[1],'utf8')).version)" "{{.ROOT_DIR}}/app-version.json")
-        NAME="ColumbaDesktop-v${V}-win32-{{.ARCH}}.zip"
+        NAME="Warrigal-v${V}-win32-{{.ARCH}}.zip"
         STAGE="{{.ROOT_DIR}}/{{.BIN_DIR}}/{{.APP_NAME}}-portable"
         rm -rf "$STAGE" && mkdir -p "$STAGE/backend"
         cp "{{.ROOT_DIR}}/{{.BIN_DIR}}/{{.APP_NAME}}.exe" "$STAGE/"

@@ -1,16 +1,16 @@
 {
-    "name": "Columba Desktop",
-    "product_name": "Columba Desktop",
-    "slug": "columba-desktop",
+    "name": "Warrigal",
+    "product_name": "Warrigal",
+    "slug": "warrigal",
     "app_id": "io.github.wolfosea.columba_desktop",
     "repository": "wolfosea/Columba-Desktop",
     "homepage": "https://github.com/wolfosea/Columba-Desktop",
     "community_url": "https://meshchatx.com",
     "online_map_url": "https://wardrive-reticulum.wolfoseacnasaig.workers.dev/",
     "issues_url": "https://github.com/wolfosea/Columba-Desktop/issues",
-    "container_image": "ghcr.io/wolfosea/columba-desktop",
+    "container_image": "ghcr.io/wolfosea/warrigal",
     "flatpak_repo_base_url": "",
-    "copyright_holder": "MeshChatX and Columba Desktop contributors",
+    "copyright_holder": "MeshChatX and Warrigal contributors",
     "security_contact": "https://github.com/wolfosea/Columba-Desktop/security",
-    "docker_hub_image": "wolfosea/columba-desktop"
+    "docker_hub_image": "wolfosea/warrigal"
 }

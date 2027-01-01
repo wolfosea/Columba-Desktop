@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Groups: creating, sending, receiving and keeping member lists up to date.
 
-Ported from Columba Teams' GroupService.kt and GroupInbound.kt. Incoming
+Ported from Warrigal on Android' GroupService.kt and GroupInbound.kt. Incoming
 messages are handled on LXMF's own thread. Everything that sends runs on one
 worker thread, one copy at a time, because a LoRa link cannot take them all at
 once.
@@ -1059,7 +1059,7 @@ class GroupService(GroupViews):
         who = member["name"] or sender[:8]
         self._note(
             group["group_id"],
-            f"{who} needs updating: they are on an older Columba Teams, so what "
+            f"{who} needs updating: they are on an older version of the phone app, so what "
             "they send to this group is not shown.",
             sender=sender,
             wire_id=f"old-{now_ms() // DAY_MS}",

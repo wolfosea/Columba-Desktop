@@ -1,6 +1,6 @@
 version: 2
 
-project_name: columba-desktop
+project_name: warrigal
 
 before:
     hooks:
@@ -11,7 +11,7 @@ builds:
     - id: desktop-linux
       dir: desktop
       main: .
-      binary: columba-desktop
+      binary: warrigal
       goos:
           - linux
       goarch:
@@ -29,7 +29,7 @@ builds:
     - id: desktop-windows
       dir: desktop
       main: .
-      binary: columba-desktop
+      binary: warrigal
       goos:
           - windows
       goarch:
@@ -47,7 +47,7 @@ builds:
     - id: desktop-darwin
       dir: desktop
       main: .
-      binary: columba-desktop
+      binary: warrigal
       goos:
           - darwin
       goarch:

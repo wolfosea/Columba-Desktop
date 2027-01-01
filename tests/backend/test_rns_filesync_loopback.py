@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Live two-peer Columba Desktop FileSync over loopback TCP.
+"""Live two-peer Warrigal FileSync over loopback TCP.
 
 Two separate Reticulum processes on 127.0.0.1 use RnsFilesyncHandler to
 connect and exchange a file. Enable with MESHCHAT_LIVE_RETICULUM=1.

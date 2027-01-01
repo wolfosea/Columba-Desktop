@@ -3,13 +3,13 @@
 version: '3'
 
 info:
-  companyName: "Columba Desktop contributors"
-  productName: "Columba Desktop"
+  companyName: "Warrigal contributors"
+  productName: "Warrigal"
   productIdentifier: "io.github.wolfosea.columba_desktop"
   description: "A simple mesh network communications app powered by the Reticulum Network Stack"
-  copyright: "(c) 2024 Liam Cottle, 2025-2026 Quad4, 2026 Columba Desktop contributors"
+  copyright: "(c) 2024 Liam Cottle, 2025-2026 Quad4, 2026 Warrigal contributors"
   comments: "Mesh networking chat client"
-  version: "0.3.0"
+  version: "0.4.0"
 
 dev_mode:
   root_path: .
@@ -35,10 +35,10 @@ dev_mode:
 
 protocols:
   - scheme: lxmf
-    description: Columba Desktop LXMF message links
+    description: Warrigal LXMF message links
   - scheme: rns
-    description: Columba Desktop Reticulum Network Suite links
+    description: Warrigal Reticulum Network Suite links
 
 other:
   - name: Backend
-    value: "ColumbaDesktop (Python backend, bundled under backend/ or Contents/Resources/backend)"
+    value: "Warrigal (Python backend, bundled under backend/ or Contents/Resources/backend)"

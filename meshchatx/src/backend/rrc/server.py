@@ -6,7 +6,7 @@ Provides RRCHubServer, a self-contained RRC hub that listens on a
 Reticulum destination and relays messages between connected clients, and
 RRCServerManager, which lets a node host several independent hubs and
 manage their public rooms. The wire behaviour mirrors the reference rrcd hub so
-standard RRC clients (including the Columba Desktop client) can connect.
+standard RRC clients (including the Warrigal client) can connect.
 """
 
 import threading

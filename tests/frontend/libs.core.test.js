@@ -249,7 +249,7 @@ describe("libs/uuid", () => {
 });
 
 describe("libs/datetime", () => {
-    it("unit: formatDate tokens used by Columba Desktop", () => {
+    it("unit: formatDate tokens used by Warrigal", () => {
         const d = new Date(2025, 0, 2, 15, 4, 0);
         expect(formatDate(d, "MMM D, h:mm A")).toBe("Jan 2, 3:04 PM");
         expect(formatDate(d, "YYYY-MM-DD hh:mm A")).toBe("2025-01-02 03:04 PM");
@@ -299,7 +299,7 @@ describe("libs/datetime", () => {
         }
     });
 
-    it("reference: formatDate matches dayjs for Columba Desktop patterns", () => {
+    it("reference: formatDate matches dayjs for Warrigal patterns", () => {
         const patterns = ["MMM D, h:mm A", "YYYY-MM-DD hh:mm A", "MMM D, HH:mm", "M", "D", "H", "a"];
         const stamps = [
             new Date(2020, 0, 1, 0, 0, 0),

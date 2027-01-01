@@ -1,4 +1,4 @@
-/* Columba Desktop desktop bridge (Wails).
+/* Warrigal desktop bridge (Wails).
  * Loaded synchronously in <head> before the app bundle. Provides
  * window.desktop with the same surface the Electron preload exposed,
  * plus internal helpers window.__desktopBridge used by Go replies/events.
@@ -264,7 +264,7 @@
     function invokeTrusted(method, args) {
         return new Promise(function (resolvePromise, rejectPromise) {
             if (!isTrustedShellOrigin(window.location.href)) {
-                rejectPromise(new Error("Columba Desktop desktop bridge blocked for this origin"));
+                rejectPromise(new Error("Warrigal desktop bridge blocked for this origin"));
                 return;
             }
             var send = function () {
@@ -279,11 +279,11 @@
             };
             if (!bridgeToken) {
                 if (initQueue.length >= MAX_INIT_QUEUE) {
-                    rejectPromise(new Error("Columba Desktop desktop bridge not initialised"));
+                    rejectPromise(new Error("Warrigal desktop bridge not initialised"));
                     return;
                 }
                 var timer = setTimeout(function () {
-                    rejectPromise(new Error("Columba Desktop desktop bridge not initialised"));
+                    rejectPromise(new Error("Warrigal desktop bridge not initialised"));
                 }, 10000);
                 initQueue.push(function () {
                     clearTimeout(timer);
@@ -760,7 +760,7 @@
 
     // ---- Downloads -----------------------------------------------------------
     // WebKitGTK drops <a download>/blob saves; stream them through the bridge
-    // into <Downloads>/Columba Desktop on the Go side.
+    // into <Downloads>/Warrigal on the Go side.
 
     var activeDownloads = Object.create(null);
 

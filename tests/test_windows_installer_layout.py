@@ -8,8 +8,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "ci"
 from check_windows_installer_layout import check_listing
 
 GOOD_LISTING = [
-    "$INSTDIR/columba-desktop.exe",
-    "$INSTDIR/backend/ColumbaDesktop.exe",
+    "$INSTDIR/warrigal.exe",
+    "$INSTDIR/backend/Warrigal.exe",
     "$INSTDIR/backend/lib/python313.dll",
     "$INSTDIR/backend/lib/library.zip",
     "$INSTDIR/uninstall.exe",
@@ -22,8 +22,8 @@ def test_good_listing_passes():
 
 def test_stranded_root_listing_fails():
     stranded = [
-        "$INSTDIR/columba-desktop.exe",
-        "$INSTDIR/ColumbaDesktop.exe",
+        "$INSTDIR/warrigal.exe",
+        "$INSTDIR/Warrigal.exe",
         "$INSTDIR/lib/python313.dll",
         "$INSTDIR/backend/",
     ]
@@ -34,9 +34,9 @@ def test_stranded_root_listing_fails():
 
 
 def test_missing_shell_exe_fails():
-    listing = [p for p in GOOD_LISTING if "columba-desktop.exe" not in p]
+    listing = [p for p in GOOD_LISTING if "warrigal.exe" not in p]
     errors = check_listing(listing)
-    assert any("columba-desktop.exe" in e for e in errors)
+    assert any("warrigal.exe" in e for e in errors)
 
 
 def test_backslashes_and_case_normalized():
@@ -50,15 +50,15 @@ def test_backslashes_and_case_normalized():
 
 def test_instdir_prefix_stripped_and_pluginsdir_ignored():
     listing = [
-        "$PLUGINSDIR/ColumbaDesktop.exe",
+        "$PLUGINSDIR/Warrigal.exe",
         "$PLUGINSDIR/webview2bootstrapper/MicrosoftEdgeWebview2Setup.exe",
-        "$_OUTDIR/columba-desktop.exe",
-        "$_OUTDIR/backend/ColumbaDesktop.exe",
+        "$_OUTDIR/warrigal.exe",
+        "$_OUTDIR/backend/Warrigal.exe",
         "$_OUTDIR/backend/lib/library.zip",
     ]
     assert check_listing(listing) == []
 
 
 def test_pluginsdir_stranded_exe_does_not_trigger():
-    listing = [*GOOD_LISTING, "$PLUGINSDIR/ColumbaDesktop.exe"]
+    listing = [*GOOD_LISTING, "$PLUGINSDIR/Warrigal.exe"]
     assert check_listing(listing) == []

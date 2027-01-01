@@ -44,7 +44,7 @@ SELF_CHECK_LABELS = {
     "lxmf_router_good": "LXMF Router            ",
     "lxst_telephony": "LXST Telephony         ",
     "subprocess_good": "Subprocess Spawn       ",
-    "run_module_good": "Columba Desktop Run-Module   ",
+    "run_module_good": "Warrigal Run-Module   ",
     "audio_codec_roundtrip": "Audio Codec Roundtrip  ",
     "miniaudio_decode": "Miniaudio Decode       ",
     "translation_pack_import": "Translation Pack Import",

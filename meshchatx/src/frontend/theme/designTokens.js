@@ -1,5 +1,5 @@
 /**
- * Semantic design tokens for Columba Desktop. CSS custom properties (--mc-*) are the
+ * Semantic design tokens for Warrigal. CSS custom properties (--mc-*) are the
  * single source of truth for colors shared by Tailwind (`sem-*`), global CSS in
  * style.css, and Tailwind semantic colors.
  */

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Columba Desktop
-Exec=columba-desktop
-Icon=columba-desktop
+Name=Warrigal
+Exec=warrigal
+Icon=warrigal
 Categories=Network;
 MimeType=x-scheme-handler/lxmf;x-scheme-handler/rns;
 Terminal=false

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Minimal Sideband host surface for Columba Desktop plugin execution."""
+"""Minimal Sideband host surface for Warrigal plugin execution."""
 
 from __future__ import annotations
 

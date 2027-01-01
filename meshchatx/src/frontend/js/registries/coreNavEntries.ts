@@ -78,7 +78,7 @@ export const CORE_NAV_ENTRIES: NavEntry[] = [
     {
         id: "nomadnetwork",
         route: { name: "nomadnetwork" },
-        icon: "earth",
+        icon: "web",
         labelKey: "app.nomad_network",
         navTier: "primary",
         group: "explore",

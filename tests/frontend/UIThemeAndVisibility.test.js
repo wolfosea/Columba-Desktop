@@ -604,7 +604,8 @@ describe("Conditional Rendering", () => {
         });
 
         expect(wrapper.find("[data-testid='columba-nav']").exists()).toBe(true);
-        expect(wrapper.text()).toContain("Rooms");
+        expect(wrapper.find("[data-testid='rail-messages']").exists()).toBe(true);
+        expect(wrapper.find("[data-testid='rail-relay-chat']").exists()).toBe(false);
     });
 
     it("App shows propagation sync refresh icon on mobile", async () => {

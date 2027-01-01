@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AppImage assembly for Columba Desktop (Wails v3 shell + bundled backend).
+# AppImage assembly for Warrigal (Wails v3 shell + bundled backend).
 #
 # Stages an AppDir, runs linuxdeploy with the GTK4 and GStreamer plugins,
 # patches the bundled libwebkitgtk-6.0.so.4 helper paths (WebKitGTK 6.0 has
@@ -7,9 +7,9 @@
 # RPATHs, and packs with appimagetool.
 #
 # Inputs (env):
-#   APP_NAME      binary/base name            (default: columba-desktop)
+#   APP_NAME      binary/base name            (default: warrigal)
 #   APP_BINARY    path to the shell binary    (required)
-#   BACKEND_DIR   dir with ColumbaDesktop (default: <desktop>/bin/backend)
+#   BACKEND_DIR   dir with Warrigal (default: <desktop>/bin/backend)
 #   ICON          512x512-ish PNG icon        (default: <desktop>/build/appicon.png)
 #   VERSION       app version for output name (default: app-version.json)
 #   ARCH          amd64|arm64|x64|aarch64     (default: amd64; arm64 untested)
@@ -25,7 +25,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DESKTOP_DIR="$(cd "$SCRIPT_DIR/../../.." && pwd)"   # desktop/build/linux/appimage -> desktop
 REPO_DIR="$(cd "$DESKTOP_DIR/.." && pwd)"
 
-APP_NAME="${APP_NAME:-columba-desktop}"
+APP_NAME="${APP_NAME:-warrigal}"
 APP_BINARY="${APP_BINARY:-}"
 BACKEND_DIR="${BACKEND_DIR:-$DESKTOP_DIR/bin/backend}"
 ICON="${ICON:-$DESKTOP_DIR/build/appicon.png}"
@@ -54,7 +54,7 @@ TMP_WORK="$WORK_DIR/tmp"
 APPDIR_PARENT="$WORK_DIR/AppDir"
 APPDIR_NAME="${APP_NAME}.AppDir"
 APPDIR="$APPDIR_PARENT/$APPDIR_NAME"
-FINAL_NAME="ColumbaDesktop-v${VERSION}-linux-${ARCH_SUFFIX}.AppImage"
+FINAL_NAME="Warrigal-v${VERSION}-linux-${ARCH_SUFFIX}.AppImage"
 
 mkdir -p "$CACHE_DIR" "$TOOLS_DIR" "$TMP_WORK" "$OUT_DIR" "$APPDIR_PARENT"
 export TMPDIR="$TMP_WORK"
@@ -122,7 +122,7 @@ stage_appdir() {
     rm -rf "$APPDIR"
     mkdir -p \
         "$APPDIR/usr/bin" \
-        "$APPDIR/usr/lib/columba-desktop/backend" \
+        "$APPDIR/usr/lib/warrigal/backend" \
         "$APPDIR/usr/share/icons/hicolor/512x512/apps" \
         "$APPDIR/usr/share/metainfo"
 
@@ -131,9 +131,9 @@ stage_appdir() {
     chmod 755 "$APPDIR/usr/bin/$APP_NAME"
 
     [ -d "$BACKEND_DIR" ] || die "BACKEND_DIR not found: $BACKEND_DIR"
-    cp -a "$BACKEND_DIR/." "$APPDIR/usr/lib/columba-desktop/backend/"
-    [ -f "$APPDIR/usr/lib/columba-desktop/backend/ColumbaDesktop" ] \
-        || die "BACKEND_DIR lacks ColumbaDesktop executable"
+    cp -a "$BACKEND_DIR/." "$APPDIR/usr/lib/warrigal/backend/"
+    [ -f "$APPDIR/usr/lib/warrigal/backend/Warrigal" ] \
+        || die "BACKEND_DIR lacks Warrigal executable"
 
     cp "$SCRIPT_DIR/AppRun" "$APPDIR/AppRun"
     chmod 755 "$APPDIR/AppRun"
@@ -145,7 +145,7 @@ stage_appdir() {
     cat > "$APPDIR/$APP_NAME.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Columba Desktop
+Name=Warrigal
 GenericName=Mesh Network Chat Client
 Comment=Local-first mesh communications on the Reticulum Network Stack
 Exec=$APP_NAME %u
@@ -316,7 +316,7 @@ post_deploy() {
 # Drop them (~70 MB uncompressed). Deb/rpm builds keep both copies because
 # the backend there resolves its own lib/ via RUNPATH.
 prune_shadowed_backend_libs() {
-    local backend_root="$APPDIR/usr/lib/columba-desktop/backend"
+    local backend_root="$APPDIR/usr/lib/warrigal/backend"
     local top_lib="$APPDIR/usr/lib"
     [ -d "$backend_root" ] && [ -d "$top_lib" ] || return 0
     local removed=0 base hits

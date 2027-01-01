@@ -90,7 +90,7 @@ def should_warn_multi_session(
 
 
 class ActiveSessionTracker:
-    """In-memory registry of connected Columba Desktop UI WebSocket clients."""
+    """In-memory registry of connected Warrigal UI WebSocket clients."""
 
     def __init__(self) -> None:
         self._lock = threading.RLock()

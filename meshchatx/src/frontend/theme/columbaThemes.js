@@ -52,6 +52,32 @@ const scheme = (primary, onPrimary, primaryContainer, onPrimaryContainer, outlin
 
 /** @type {Record<string, { light: Record<string, string>, dark: Record<string, string> }>} */
 export const COLUMBA_SCHEMES = {
+    // Warrigal's own colours: black, gold and ochre.
+    spinifex_gold: {
+        light: scheme("#7a5600", "#ffffff", "#c29a52", "#000000", "#8a7a3c", {
+            secondaryContainer: "#f4e6bd",
+            onSecondaryContainer: "#241d0a",
+            surface: "#fffbf0",
+            onSurface: "#1c1708",
+            onSurfaceVariant: "#544a2a",
+            surfaceContainerLow: "#fbf4e2",
+            surfaceContainer: "#f8efd8",
+            surfaceContainerHigh: "#f3e8ca",
+            surfaceContainerHighest: "#ecdfbb",
+        }),
+        dark: scheme("#c29a52", "#000000", "#c29a52", "#000000", "#8a7a3c", {
+            secondaryContainer: "#3d3210",
+            onSecondaryContainer: "#f2e8dc",
+            surface: "#000000",
+            onSurface: "#f2e8dc",
+            onSurfaceVariant: "#cfc5a4",
+            surfaceContainerLow: "#110e04",
+            surfaceContainer: "#110e04",
+            surfaceContainerHigh: "#1c1708",
+            surfaceContainerHighest: "#241d0a",
+            border: "#3d3210",
+        }),
+    },
     columba_vibrant: {
         light: scheme("#b844c8", "#ffffff", "#eaddff", "#21005e", "#5c5660"),
         dark: scheme("#e8b4f0", "#3e0042", "#4f2b54", "#e8b4f0", "#ada6b0"),
@@ -115,7 +141,7 @@ export const COLUMBA_SCHEMES = {
     },
 };
 
-export const COLUMBA_DEFAULT_PRESET = "columba_vibrant";
+export const COLUMBA_DEFAULT_PRESET = "spinifex_gold";
 
 const channel = (hex, at) => parseInt(hex.slice(at, at + 2), 16);
 
@@ -135,7 +161,7 @@ function blend(a, b, ratio) {
  */
 export function columbaTokens(partial, isDark) {
     const c = { ...(isDark ? M3_DARK : M3_LIGHT), ...partial };
-    const border = blend(c.surface, c.outline, isDark ? 0.3 : 0.24);
+    const border = c.border ?? blend(c.surface, c.outline, isDark ? 0.3 : 0.24);
     const primaryHover = blend(c.primary, c.onPrimary, 0.1);
     return {
         "--mc-canvas": c.surface,

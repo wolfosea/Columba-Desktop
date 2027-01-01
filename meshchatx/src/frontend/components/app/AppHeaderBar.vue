@@ -1,14 +1,11 @@
 <!-- SPDX-License-Identifier: 0BSD -->
 <template>
     <header
-        class="z-100 flex shrink-0 bg-sem-primary-container text-sem-on-primary-container min-h-14 transition-colors pt-[env(safe-area-inset-top,0px)]"
+        class="z-100 flex shrink-0 border-b border-sem-border bg-sem-surface text-sem-fg min-h-14 transition-colors pt-[env(safe-area-inset-top,0px)]"
     >
         <AppHeaderToolbar
             :logo-url="logoUrl"
             :on-app-name-click="onAppNameClick"
-            :theme-toggle-title="themeToggleTitle"
-            :theme-toggle-icon="themeToggleIcon"
-            :toggle-theme="toggleTheme"
             :open-lxmf-qr="openLxmfQr"
             :command-palette-title="commandPaletteTitle"
             :open-command-palette="openCommandPalette"
@@ -40,18 +37,6 @@ defineProps({
         validator: (value) => value == null || typeof value === "string",
     },
     onAppNameClick: {
-        type: Function,
-        required: true,
-    },
-    themeToggleTitle: {
-        required: true,
-        validator: (value) => value == null || typeof value === "string",
-    },
-    themeToggleIcon: {
-        required: true,
-        validator: (value) => value == null || typeof value === "string",
-    },
-    toggleTheme: {
         type: Function,
         required: true,
     },

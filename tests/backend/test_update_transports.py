@@ -376,7 +376,7 @@ def test_http_user_agent_constant_and_no_cookies(http_server):
     assert res["status"] == "ok"
     assert _RangeHandler.requests
     path, _rng, ua, cookie = _RangeHandler.requests[-1]
-    assert ua == USER_AGENT == "ColumbaDesktop-Updater"
+    assert ua == USER_AGENT == "Warrigal-Updater"
     assert cookie is None
     assert "?" not in path
 

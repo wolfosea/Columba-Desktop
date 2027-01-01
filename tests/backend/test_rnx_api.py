@@ -304,7 +304,7 @@ def test_rnx_frozen_uses_meshchatx_run_module(monkeypatch):
 
     monkeypatch.setattr(rnx_mod.RNXSession, "_rnx_module_available", lambda: True)
     monkeypatch.setattr(rnx_mod.RNXSession, "_is_frozen_executable", lambda: True)
-    monkeypatch.setattr(rnx_mod.sys, "executable", r"C:\App\ColumbaDesktop.exe")
+    monkeypatch.setattr(rnx_mod.sys, "executable", r"C:\App\Warrigal.exe")
 
     manager = MagicMock()
     session = rnx_mod.RNXSession(
@@ -318,7 +318,7 @@ def test_rnx_frozen_uses_meshchatx_run_module(monkeypatch):
     )
     command = session._build_command()
     assert command[:3] == [
-        r"C:\App\ColumbaDesktop.exe",
+        r"C:\App\Warrigal.exe",
         rnx_mod._MESHCHATX_RUN_MODULE_FLAG,
         rnx_mod._RNX_MODULE,
     ]
@@ -331,7 +331,7 @@ def test_rnx_frozen_listen_command_keeps_mirror_flag_separate(monkeypatch):
 
     monkeypatch.setattr(rnx_mod.RNXSession, "_rnx_module_available", lambda: True)
     monkeypatch.setattr(rnx_mod.RNXSession, "_is_frozen_executable", lambda: True)
-    monkeypatch.setattr(rnx_mod.sys, "executable", "/opt/ColumbaDesktop")
+    monkeypatch.setattr(rnx_mod.sys, "executable", "/opt/Warrigal")
 
     manager = MagicMock()
     manager.reticulum_config_dir = "/tmp/rns-config"
@@ -348,7 +348,7 @@ def test_rnx_frozen_listen_command_keeps_mirror_flag_separate(monkeypatch):
     )
     command = session._build_command()
     assert command[:3] == [
-        "/opt/ColumbaDesktop",
+        "/opt/Warrigal",
         rnx_mod._MESHCHATX_RUN_MODULE_FLAG,
         rnx_mod._RNX_MODULE,
     ]

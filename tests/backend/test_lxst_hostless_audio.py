@@ -467,7 +467,7 @@ def test_init_telephone_skips_hostless_when_not_required(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# Columba Desktop web_audio_required helper
+# Warrigal web_audio_required helper
 # ---------------------------------------------------------------------------
 
 

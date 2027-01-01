@@ -89,7 +89,7 @@ const SCREENSHOT_PAGES = [
         id: "documentation",
         path: "/documentation",
         readyKind: "heading",
-        ready: "Getting started with Columba Desktop",
+        ready: "Getting started with Warrigal",
         mobile: true,
         settleMs: 800,
     },

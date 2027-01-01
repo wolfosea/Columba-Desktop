@@ -464,5 +464,5 @@ def install_rns_rnode_patches() -> bool:
     rnode_module.BLEConnection = MeshChatBLEConnection
     rnode_module.RNodeInterface = _make_rnode_subclass()
     _PATCHED = True
-    logger.info("Installed Columba Desktop RNode interface patches (BLE + bt://)")
+    logger.info("Installed Warrigal RNode interface patches (BLE + bt://)")
     return True

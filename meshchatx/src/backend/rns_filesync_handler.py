@@ -380,9 +380,9 @@ class RnsFilesyncHandler:
         except Exception:
             android = False
         if android:
-            base = "/storage/emulated/0/Documents/Columba Desktop"
+            base = "/storage/emulated/0/Documents/Warrigal"
         else:
-            base = os.path.join(os.path.expanduser("~"), "Documents", "Columba Desktop")
+            base = os.path.join(os.path.expanduser("~"), "Documents", "Warrigal")
         path = os.path.join(base, identity_id, "sync")
         resolved = self._resolve_sync_directory(path)
         if resolved is None:
@@ -1172,7 +1172,7 @@ class RnsFilesyncHandler:
             except OSError as exc:
                 return err_result(
                     "cannot create sync directory "
-                    f"({exc}). If Landlock is active, restart Columba Desktop "
+                    f"({exc}). If Landlock is active, restart Warrigal "
                     "after choosing a shared folder outside identity storage."
                 )
             permissions = self._load_permissions()

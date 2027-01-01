@@ -80,7 +80,9 @@ export function useAppShellChrome(options) {
     function navBadgeCount(item) {
         const source = item?.badge?.source;
         if (source === "unreadConversationsCount") {
-            return unreadConversationsCount.value + useColumbaStore().unread;
+            // Chats also holds Rooms, so mentions there count towards it.
+            const rooms = rrcEnabled.value ? relayChatUnreadCount.value : 0;
+            return unreadConversationsCount.value + useColumbaStore().unread + rooms;
         }
         if (source === "relayChatUnreadCount") {
             return relayChatUnreadCount.value;

@@ -19,7 +19,7 @@ class TestBackendIntegrity(unittest.TestCase):
 
         # Create some files in build/exe
         self.files = {
-            "ColumbaDesktop": "binary content",
+            "Warrigal": "binary content",
             "lib/some_lib.so": "library content",
         }
 
@@ -61,7 +61,7 @@ class TestBackendIntegrity(unittest.TestCase):
             manifest = json.load(f)
 
         self.assertEqual(len(manifest["files"]), 2)
-        self.assertIn("ColumbaDesktop", manifest["files"])
+        self.assertIn("Warrigal", manifest["files"])
         self.assertIn("lib/some_lib.so", manifest["files"])
         self.assertIn("_metadata", manifest)
 
@@ -71,13 +71,13 @@ class TestBackendIntegrity(unittest.TestCase):
         with open(manifest_path) as f:
             manifest = json.load(f)
 
-        old_hash = manifest["files"]["ColumbaDesktop"]
+        old_hash = manifest["files"]["Warrigal"]
 
         # Tamper
-        with open(self.build_dir / "ColumbaDesktop", "w") as f:
+        with open(self.build_dir / "Warrigal", "w") as f:
             f.write("malicious code")
 
-        with open(self.build_dir / "ColumbaDesktop", "rb") as f:
+        with open(self.build_dir / "Warrigal", "rb") as f:
             new_hash = hashlib.sha256(f.read()).hexdigest()
 
         self.assertNotEqual(old_hash, new_hash)

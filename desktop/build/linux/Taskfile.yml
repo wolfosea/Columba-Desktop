@@ -101,7 +101,7 @@ tasks:
         if [ -d "{{.ROOT_DIR}}/bin/backend" ]; then
           cp -r {{.ROOT_DIR}}/bin/backend/. "$STAGE/backend/"
         fi
-        cd /tmp && zip -qr "{{.ROOT_DIR}}/{{.BIN_DIR}}/ColumbaDesktop-v{{.VERSION}}-linux-{{.ARCH}}.zip" {{.APP_NAME}}-portable
+        cd /tmp && zip -qr "{{.ROOT_DIR}}/{{.BIN_DIR}}/Warrigal-v{{.VERSION}}-linux-{{.ARCH}}.zip" {{.APP_NAME}}-portable
         rm -rf "$STAGE"
     vars:
       VERSION:

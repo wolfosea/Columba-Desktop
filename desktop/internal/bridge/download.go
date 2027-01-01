@@ -20,7 +20,7 @@ const (
 )
 
 // DownloadManager receives base64 chunks from the renderer and writes them
-// under <Downloads>/Columba Desktop (Electron's exchange dir), sanitizing names and
+// under <Downloads>/Warrigal (Electron's exchange dir), sanitizing names and
 // de-duplicating collisions.
 type DownloadManager struct {
 	mu     sync.Mutex
@@ -53,7 +53,7 @@ func NewDownloadManager(getDownloadsDir func() string) *DownloadManager {
 	}
 }
 
-// Dir returns <Downloads>/Columba Desktop, creating it lazily. Refuses to use a
+// Dir returns <Downloads>/Warrigal, creating it lazily. Refuses to use a
 // symlinked exchange dir.
 func (d *DownloadManager) Dir() string {
 	d.mu.Lock()
@@ -69,7 +69,7 @@ func (d *DownloadManager) Dir() string {
 		home, _ := os.UserHomeDir()
 		base = filepath.Join(home, "Downloads")
 	}
-	dir := filepath.Join(base, "Columba Desktop")
+	dir := filepath.Join(base, "Warrigal")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return ""
 	}

@@ -74,14 +74,6 @@
         <template v-else>
             <TextVoiceSwitch current="messages" class="bg-sem-surface" />
             <div class="flex gap-2 bg-sem-surface px-3 pb-2">
-                <button
-                    type="button"
-                    class="secondary-chip flex-1 justify-center"
-                    data-testid="new-group"
-                    @click="newGroupOpen = true"
-                >
-                    <MaterialDesignIcon icon-name="account-multiple-plus" class="size-4" /> New group
-                </button>
                 <RouterLink
                     v-if="!columba.isMember"
                     :to="{ name: 'team' }"
@@ -411,6 +403,9 @@ let _smUpResize = null;
 
 const columba = useColumbaStore();
 const newGroupOpen = ref(false);
+const openNewGroup = () => (newGroupOpen.value = true);
+GlobalEmitter.on("new-group", openNewGroup);
+onUnmounted(() => GlobalEmitter.off("new-group", openNewGroup));
 const router = useRouter();
 
 const networkReady = computed(() => useNetworkStore().networkReady);

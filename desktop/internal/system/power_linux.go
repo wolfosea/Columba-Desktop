@@ -48,7 +48,7 @@ func (b *linuxPowerSaveBlocker) Start() bool {
 	obj := conn.Object("org.freedesktop.login1", "/org/freedesktop/login1")
 	var fd dbus.UnixFD
 	call := obj.Call("org.freedesktop.login1.Manager.Inhibit", 0,
-		"app", "Columba Desktop", "block-idle", "ignore-inhibited")
+		"app", "Warrigal", "block-idle", "ignore-inhibited")
 	if call.Err == nil && len(call.Body) > 0 {
 		if v, ok := call.Body[0].(dbus.UnixFD); ok {
 			fd = v
@@ -63,7 +63,7 @@ func (b *linuxPowerSaveBlocker) Start() bool {
 	// login1 object always fails.
 	ssObj := conn.Object("org.freedesktop.ScreenSaver", "/org/freedesktop/ScreenSaver")
 	var cookie uint32
-	call = ssObj.Call("org.freedesktop.ScreenSaver.Inhibit", 0, "Columba Desktop", "Columba Desktop is running")
+	call = ssObj.Call("org.freedesktop.ScreenSaver.Inhibit", 0, "Warrigal", "Warrigal is running")
 	if call.Err == nil && len(call.Body) > 0 {
 		if v, ok := call.Body[0].(uint32); ok {
 			cookie = v

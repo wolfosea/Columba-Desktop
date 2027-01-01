@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""RNX session manager for Columba Desktop.
+"""RNX session manager for Warrigal.
 
 Tracks multiple rnx subprocess sessions for remote command execution and
 listeners, keeps them running while the app is active, and persists session
@@ -63,7 +63,7 @@ _LISTEN_ADDRESS_RE = re.compile(
 )
 
 _RNX_MODULE = "RNS.Utilities.rnx"
-# cx_Freeze / AppImage bundles set sys.executable to Columba Desktop itself, which
+# cx_Freeze / AppImage bundles set sys.executable to Warrigal itself, which
 # does not accept Python's -m. meshchat.main() dispatches this flag to
 # runpy.run_module before argparse (see meshchatx/meshchat.py).
 _MESHCHATX_RUN_MODULE_FLAG = "--meshchatx-run-module"
@@ -170,7 +170,7 @@ class RNXSession:
         """The Reticulum config directory rnx is launched against.
 
         A per-session config_path override wins. Otherwise the manager's
-        shared directory (the Columba Desktop app's Reticulum instance) is used so
+        shared directory (the Warrigal app's Reticulum instance) is used so
         rnx attaches to the same shared instance.
         """
         configured = (self.config.get("config_path") or "").strip()
@@ -355,7 +355,7 @@ class RNXSession:
         read roots (for example ~/.local/bin/rnx).
 
         Frozen desktop builds (Windows EXE, AppImage, macOS) set
-        sys.executable to Columba Desktop itself, which rejects -m. Those
+        sys.executable to Warrigal itself, which rejects -m. Those
         builds re-enter via --meshchatx-run-module instead.
         """
         if RNXSession._rnx_module_available():
@@ -379,7 +379,7 @@ class RNXSession:
         command = list(self._resolve_rnx_launcher())
 
         # Attach rnx to the same Reticulum config directory (and therefore the
-        # same shared instance and rpc_key) as the Columba Desktop app. Without this
+        # same shared instance and rpc_key) as the Warrigal app. Without this
         # rnx bootstraps its own default config, becomes a mismatched shared
         # instance client and fails RPC auth with "digest sent was rejected".
         config_path = self.resolved_config_dir

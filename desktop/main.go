@@ -1,5 +1,5 @@
-// Columba Desktop desktop shell (Wails v3). Hosts the Python backend
-// (ColumbaDesktop) in a Wails window and bridges renderer IPC through
+// Warrigal desktop shell (Wails v3). Hosts the Python backend
+// (Warrigal) in a Wails window and bridges renderer IPC through
 // application.Options.RawMessageHandler. IPC channel names match the retired
 // Electron shell 1:1 for traceability.
 package main
@@ -39,7 +39,7 @@ import (
 var embedded embed.FS
 
 const (
-	appName         = "Columba Desktop"
+	appName         = "Warrigal"
 	defaultUniqueID = "io.github.wolfosea.columba_desktop"
 	wailsVersion    = "3.1.0"
 	backendBaseURL  = "127.0.0.1:9337"
@@ -70,12 +70,15 @@ func linuxApplicationID() string {
 
 var (
 	appIconPNG []byte
+	trayIconSource []byte
 	appVersion string
 	appServer  *appserver.Server
 )
 
 func init() {
 	appIconPNG, _ = embedded.ReadFile("assets/icon.png")
+	// The tray gets the plain white dingo: the coloured one is lost at that size.
+	trayIconSource, _ = embedded.ReadFile("assets/tray.png")
 	if data, err := embedded.ReadFile("app-version.json"); err == nil {
 		var v struct {
 			Version string `json:"version"`
@@ -120,7 +123,7 @@ func main() {
 	logDir := filepath.Join(s.storageDir, "logs")
 	sysLog := logger.New(func() string { return logDir })
 	s.sysLog = sysLog
-	sysLog.Write("Columba Desktop desktop shell starting")
+	sysLog.Write("Warrigal desktop shell starting")
 
 	// GPU/software-rasterizer disable flags must be applied before WebKit init.
 	gpuDisabled := system.HardwareAccelerationDisabled(s.storageDir, s.userArgs)
@@ -213,7 +216,7 @@ func main() {
 	notifSvc := notifications.New()
 	app := application.New(application.Options{
 		Name:        appName,
-		Description: "Columba Desktop desktop shell",
+		Description: "Warrigal desktop shell",
 		Icon:        appIconPNG,
 		Assets: application.AssetOptions{
 			Handler: application.BundledAssetFileServer(embedded),

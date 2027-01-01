@@ -87,9 +87,9 @@ tasks:
     cmds:
       - |
         set -e
-        DMG="{{.BIN_DIR}}/ColumbaDesktop-v{{.VERSION}}-mac-universal.dmg"
+        DMG="{{.BIN_DIR}}/Warrigal-v{{.VERSION}}-mac-universal.dmg"
         for i in 1 2 3; do
-          if hdiutil create -volname "Columba Desktop" -srcfolder "{{.BIN_DIR}}/{{.APP_NAME}}.app" -ov -format UDZO "$DMG"; then
+          if hdiutil create -volname "Warrigal" -srcfolder "{{.BIN_DIR}}/{{.APP_NAME}}.app" -ov -format UDZO "$DMG"; then
             exit 0
           fi
           echo "hdiutil create failed (attempt $i of 3); retrying" >&2

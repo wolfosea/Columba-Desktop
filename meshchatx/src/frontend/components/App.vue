@@ -61,9 +61,6 @@
                 <AppHeaderBar
                     :logo-url="logoUrl"
                     :on-app-name-click="onAppNameClick"
-                    :theme-toggle-title="themeToggleTitle"
-                    :theme-toggle-icon="themeToggleIcon"
-                    :toggle-theme="toggleTheme"
                     :open-lxmf-qr="openLxmfQr"
                     :command-palette-title="commandPaletteTitle"
                     :open-command-palette="openCommandPalette"

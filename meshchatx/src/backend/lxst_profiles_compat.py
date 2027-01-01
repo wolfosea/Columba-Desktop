@@ -4,7 +4,7 @@
 
 Android previously vendored lxst 0.4.8 without call-mode helpers
 (available_modes, MODE_FULL_DUPLEX, MODE_HALF_DUPLEX). Desktop and current
-Android builds ship 0.5.0+. Columba Desktop keeps this shim so identity setup never
+Android builds ship 0.5.0+. Warrigal keeps this shim so identity setup never
 crashes when an older Profiles class is present.
 """
 

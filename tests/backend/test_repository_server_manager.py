@@ -109,7 +109,7 @@ def test_build_repository_index_html_lists_files(tmp_path):
     (bundled / "pkg.whl").write_bytes(b"x")
     (uploads / "note.txt").write_bytes(b"ab")
     html_out = build_repository_index_html(str(bundled), str(uploads))
-    assert "Columba Desktop repository" in html_out
+    assert "Warrigal repository" in html_out
     assert "pkg.whl" in html_out
     assert "note.txt" in html_out
     assert 'href="bundled/' in html_out

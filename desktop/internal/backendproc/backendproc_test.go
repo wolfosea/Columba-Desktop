@@ -236,13 +236,13 @@ func TestIsHeadlessBackendArgs(t *testing.T) {
 		args string
 		want bool
 	}{
-		{"/x/backend/ColumbaDesktop --headless --port 9337", true},
-		{"ColumbaDesktop --headless", true},
-		{"ColumbaDesktop\t--headless", true},
-		{"/x/ColumbaDesktop --port 9337", false},
+		{"/x/backend/Warrigal --headless --port 9337", true},
+		{"Warrigal --headless", true},
+		{"Warrigal\t--headless", true},
+		{"/x/Warrigal --port 9337", false},
 		{"/x/other --headless", false},
 		{"", false},
-		{"ColumbaDesktop --headlessish", false},
+		{"Warrigal --headlessish", false},
 	}
 	for _, tc := range cases {
 		if got := isHeadlessBackendArgs(tc.args); got != tc.want {
@@ -263,7 +263,7 @@ func TestPushLogLineCap(t *testing.T) {
 
 func TestSpawnAndExit(t *testing.T) {
 	m, d := newTestManager(t)
-	exe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop", "#!/bin/sh\nsleep 30\n")
+	exe := writeStubBackend(t, t.TempDir(), "Warrigal", "#!/bin/sh\nsleep 30\n")
 	res, err := m.SpawnBackend(exe, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -306,7 +306,7 @@ func TestSpawnFailure(t *testing.T) {
 
 func TestCrashReportPersistedOnExit(t *testing.T) {
 	m, d := newTestManager(t)
-	exe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop",
+	exe := writeStubBackend(t, t.TempDir(), "Warrigal",
 		"#!/bin/sh\necho out-line\necho err-line >&2\nexit 3\n")
 	if _, err := m.SpawnBackend(exe, nil); err != nil {
 		t.Fatal(err)
@@ -335,7 +335,7 @@ func TestCrashReportPersistedOnExit(t *testing.T) {
 
 func TestSpawnBackendConcurrentSingleProcess(t *testing.T) {
 	m, _ := newTestManager(t)
-	exe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop", "#!/bin/sh\nsleep 30\n")
+	exe := writeStubBackend(t, t.TempDir(), "Warrigal", "#!/bin/sh\nsleep 30\n")
 	var wg sync.WaitGroup
 	results := make([]map[string]any, 2)
 	errs := make([]error, 2)
@@ -371,7 +371,7 @@ func TestMaintenanceTaskTimeout(t *testing.T) {
 	defer func() { maintenanceTaskTimeout = orig }()
 
 	m, _ := newTestManager(t)
-	exe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop", "#!/bin/sh\nsleep 60\n")
+	exe := writeStubBackend(t, t.TempDir(), "Warrigal", "#!/bin/sh\nsleep 60\n")
 	m.ResolveExecutablePath(func() string { return exe })
 	start := time.Now()
 	res := m.RunMaintenanceTask(nil)
@@ -395,7 +395,7 @@ func TestMaintenanceTaskTimeout(t *testing.T) {
 
 func TestMaintenanceTask(t *testing.T) {
 	m, _ := newTestManager(t)
-	exe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop",
+	exe := writeStubBackend(t, t.TempDir(), "Warrigal",
 		"#!/bin/sh\necho maint-out\nexit 0\n")
 	m.ResolveExecutablePath(func() string { return exe })
 	res := m.RunMaintenanceTask([]string{"--restore-db", "/tmp/b.zip"})
@@ -409,7 +409,7 @@ func TestMaintenanceTask(t *testing.T) {
 
 func TestMaintenanceTaskFailure(t *testing.T) {
 	m, _ := newTestManager(t)
-	exe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop", "#!/bin/sh\nexit 7\n")
+	exe := writeStubBackend(t, t.TempDir(), "Warrigal", "#!/bin/sh\nexit 7\n")
 	m.ResolveExecutablePath(func() string { return exe })
 	res := m.RunMaintenanceTask(nil)
 	if res["ok"] != false || res["exitCode"] != 7 {
@@ -422,7 +422,7 @@ func TestRestartBackend(t *testing.T) {
 	if res := m.RestartBackend(nil); res["ok"] != false {
 		t.Fatalf("restart without exe: %v", res)
 	}
-	exe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop", "#!/bin/sh\nsleep 30\n")
+	exe := writeStubBackend(t, t.TempDir(), "Warrigal", "#!/bin/sh\nsleep 30\n")
 	m.ResolveExecutablePath(func() string { return exe })
 	res := m.RestartBackend(nil)
 	if res["ok"] != true {
@@ -442,7 +442,7 @@ func TestKillOrphanBackendProcesses(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("unix-only test")
 	}
-	exe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop", "#!/bin/sh\nsleep 60\n")
+	exe := writeStubBackend(t, t.TempDir(), "Warrigal", "#!/bin/sh\nsleep 60\n")
 	// Spawn a process whose cmdline matches the headless-backend pattern.
 	cmd := exec.Command(exe, "--headless")
 	if err := cmd.Start(); err != nil {
@@ -453,7 +453,7 @@ func TestKillOrphanBackendProcesses(t *testing.T) {
 		_ = cmd.Process.Kill()
 		_ = cmd.Wait()
 	}()
-	otherExe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop", "#!/bin/sh\nsleep 60\n")
+	otherExe := writeStubBackend(t, t.TempDir(), "Warrigal", "#!/bin/sh\nsleep 60\n")
 	other := exec.Command(otherExe, "--headless")
 	if err := other.Start(); err != nil {
 		t.Skipf("cannot spawn other-install process: %v", err)
@@ -539,7 +539,7 @@ func TestNotifyStartupFailureUsesInt64CrashAt(t *testing.T) {
 
 func TestMaintenanceTaskOutputCapped(t *testing.T) {
 	m, _ := newTestManager(t)
-	exe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop",
+	exe := writeStubBackend(t, t.TempDir(), "Warrigal",
 		"#!/bin/sh\nyes | head -c 700000\nexit 0\n")
 	m.ResolveExecutablePath(func() string { return exe })
 	res := m.RunMaintenanceTask(nil)
@@ -553,7 +553,7 @@ func TestMaintenanceTaskOutputCapped(t *testing.T) {
 
 func TestChildDoneChannelCapturedAtSpawnCloses(t *testing.T) {
 	m, _ := newTestManager(t)
-	exe := writeStubBackend(t, t.TempDir(), "ColumbaDesktop", "#!/bin/sh\nsleep 30\n")
+	exe := writeStubBackend(t, t.TempDir(), "Warrigal", "#!/bin/sh\nsleep 30\n")
 	if _, err := m.SpawnBackend(exe, nil); err != nil {
 		t.Fatal(err)
 	}

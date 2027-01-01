@@ -22,7 +22,7 @@ from meshchatx.src.version import __version__
 
 PUBLIC_DIR = ROOT / "meshchatx" / "public"
 
-target_name = os.environ.get("CX_FREEZE_TARGET_NAME", "ColumbaDesktop")
+target_name = os.environ.get("CX_FREEZE_TARGET_NAME", "Warrigal")
 build_exe_dir = os.environ.get("CX_FREEZE_BUILD_EXE", "build/exe")
 
 include_files = []
@@ -129,7 +129,7 @@ if sys.version_info >= (3, 13):
     packages.append("audioop")
 
 setup(
-    name="ColumbaDesktop",
+    name="Warrigal",
     version=__version__,
     description="A simple mesh network communications app powered by the Reticulum Network Stack",
     executables=[
@@ -137,7 +137,7 @@ setup(
             script="meshchatx/meshchat.py",
             base=None,
             target_name=target_name,
-            shortcut_name="ColumbaDesktop",
+            shortcut_name="Warrigal",
             shortcut_dir="ProgramMenuFolder",
             icon="logo/icon.ico",
         ),

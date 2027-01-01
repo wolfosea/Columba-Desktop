@@ -110,7 +110,7 @@ class Database(
 
         if current_version > target_version:
             msg = (
-                f"Database version {current_version} is newer than this Columba Desktop build "
+                f"Database version {current_version} is newer than this Warrigal build "
                 f"supports ({target_version}). Restore a backup or upgrade the application."
             )
             raise DatabaseTooNewError(msg)

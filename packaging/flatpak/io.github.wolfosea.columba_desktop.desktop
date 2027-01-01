@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: 0BSD
 
 [Desktop Entry]
-Name=Columba Desktop
+Name=Warrigal
 Comment=Private chats, rooms and pages over Reticulum
-Exec=columba-desktop %u
+Exec=warrigal %u
 Icon=io.github.wolfosea.columba_desktop
 Terminal=false
 Type=Application

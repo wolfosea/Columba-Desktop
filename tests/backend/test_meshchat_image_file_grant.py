@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: 0BSD
-"""Reference tests for Columba Desktop local page-node image file grants."""
+"""Reference tests for Warrigal local page-node image file grants."""
 
 from __future__ import annotations
 

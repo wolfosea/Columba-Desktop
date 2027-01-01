@@ -55,7 +55,7 @@ export function useMapTilesBasemapUrl(options = {}) {
                 method: "HEAD",
                 signal: controller.signal,
                 headers: {
-                    "User-Agent": "ColumbaDesktop/1.0",
+                    "User-Agent": "Warrigal/1.0",
                 },
             });
             return response.ok || response.status === 405 || response.status === 404;

@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: 0BSD
 import { navRouteIsActive } from "./navRouteActive.js";
 
-/** Columba's tabs, in the phone's order, with Rooms and Nomad Net added. */
-export const RAIL_MAIN_IDS = ["messages", "contacts", "relay-chat", "nomadnetwork", "map"];
+/** Warrigal's tabs. Rooms sits inside Chats, beside Messages and Calls. */
+export const RAIL_MAIN_IDS = ["messages", "contacts", "nomadnetwork", "map"];
 export const RAIL_END_IDS = ["tools", "settings"];
 
 /** Routes that belong to a tab without being named after it. */
 const ROUTE_TABS = {
     call: "messages",
+    "relay-chat": "messages",
     group: "messages",
     team: "messages",
     identities: "settings",

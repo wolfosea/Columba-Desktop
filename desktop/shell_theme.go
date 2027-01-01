@@ -14,7 +14,7 @@ func (s *shellState) uiTheme() (pref, effective string) {
 
 func themeColour(theme string) application.RGBA {
 	if theme == "dark" {
-		return application.NewRGBA(24, 24, 27, 255)
+		return application.NewRGBA(0, 0, 0, 255)
 	}
 	return application.NewRGBA(245, 245, 245, 255)
 }

@@ -260,10 +260,10 @@ func PlatformFolder() string {
 	}
 }
 
-// FindBackendExecutable locates ColumbaDesktop next to candidate roots.
+// FindBackendExecutable locates Warrigal next to candidate roots.
 // devRepoRoot may be empty; when set it enables <repo>/build/exe lookups.
 func FindBackendExecutable(exePath, resourcesPath, devRepoRoot string) (string, []string) {
-	exeName := "ColumbaDesktop"
+	exeName := "Warrigal"
 	if runtime.GOOS == "windows" {
 		exeName += ".exe"
 	}
@@ -286,7 +286,7 @@ func FindBackendExecutable(exePath, resourcesPath, devRepoRoot string) (string, 
 	}
 	if selfDir != "" {
 		add(filepath.Join(selfDir, "backend", exeName))
-		add(filepath.Join(selfDir, "..", "lib", "columba-desktop", "backend", exeName))
+		add(filepath.Join(selfDir, "..", "lib", "warrigal", "backend", exeName))
 	}
 	if resourcesPath != "" {
 		add(filepath.Join(resourcesPath, "backend", exeName))

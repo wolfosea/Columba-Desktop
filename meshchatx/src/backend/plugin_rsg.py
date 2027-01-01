@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: 0BSD
 
-"""Reticulum Signature (.rsg) verification for Columba Desktop plugins."""
+"""Reticulum Signature (.rsg) verification for Warrigal plugins."""
 
 from __future__ import annotations
 

@@ -4,7 +4,7 @@
 Upstream RNS.Identity._remember_ratchet starts a new daemon Thread for every
 new ratchet when not on a shared instance. Under announce flood that reaches
 Thread-4000+ while each job waits on ratchet_persist_lock, then fails with
-Errno 24 when opening ratchet files. Columba Desktop replaces that path with a
+Errno 24 when opening ratchet files. Warrigal replaces that path with a
 bounded queue and a single persist worker.
 """
 

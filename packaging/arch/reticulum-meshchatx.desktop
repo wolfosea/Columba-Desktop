@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=Columba Desktop
+Name=Warrigal
 Comment=A simple mesh network communications app powered by the Reticulum Network Stack
 Exec=reticulum-meshchatx
 Icon=reticulum-meshchatx
