@@ -1,3 +1,10 @@
+## [0.4.3] - 2027-01-02
+
+### Fixed
+
+- Opening the app stays in Warrigal's colours, with the start screen up until your theme is ready.
+- On short windows the side menu's logo shrinks so every menu item stays in view.
+
 ## [0.4.2] - 2027-01-02
 
 ### Changed

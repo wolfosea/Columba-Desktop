@@ -17,7 +17,10 @@
                 :src="lockupUrl"
                 alt=""
                 class="w-auto max-w-full"
-                :class="collapsed ? 'h-[min(5rem,12vh)]' : 'h-[min(11rem,24vh)]'"
+                :class="[
+                    'h-[min(11rem,max(0px,calc(100vh_-_35rem)))] [@media(max-height:620px)]:hidden',
+                    { 'max-h-20': collapsed },
+                ]"
                 data-testid="rail-mark"
             />
             <div v-if="!collapsed" class="mt-1 text-center text-[#f2dfc0]">

@@ -390,6 +390,7 @@ import { handleApiAuthError, resolveAuthNavigation } from "./js/authSessionSync.
 import { reportFatalError, clearFatalError, default as fatalErrorState } from "./js/fatalErrorState.js";
 import { showBootSplashFatalError } from "./js/bootSplashError.js";
 import { applyRenderMode } from "./js/renderMode.js";
+import { applyDefaultBootTheme, waitForThemeApplied } from "./js/bootTheme.js";
 import { useColumbaStore } from "./js/stores/columbaStore.js";
 
 function setBootSplashLine(text) {
@@ -567,6 +568,8 @@ if (networkReady) {
                 .then((info) => applyRenderMode(document.documentElement, info))
                 .catch(() => {});
         }
+        applyDefaultBootTheme();
+        const themeApplied = waitForThemeApplied();
         const app = createApp(App);
         app.config.errorHandler = (err, _instance, info) => {
             console.error("Warrigal render error:", err, info);
@@ -641,6 +644,11 @@ if (networkReady) {
         } catch {
             // isReady rejects when the first navigation fails. Drop the splash
             // anyway so the error UI behind it is reachable.
+        }
+        // The config, and with it the chosen theme, arrives after the first
+        // route. Signed-out pages have no config to wait for.
+        if (authStore.authenticated || !authStore.authEnabled) {
+            await themeApplied;
         }
         // Keep splash until the first painted frame so WebView does not flash white.
         requestAnimationFrame(() => {

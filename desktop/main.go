@@ -264,16 +264,17 @@ func main() {
 	}
 	mainLoadURL := appSrv.Origin() + "/__shell/loading.html?theme=" + effectiveTheme
 	win := app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Name:             "main",
-		Title:            appName,
-		Width:            winW,
-		Height:           winH,
-		InitialPosition:  application.WindowCentered,
-		StartState:       startState,
-		MinWidth:         900,
-		MinHeight:        600,
-		URL:              mainLoadURL,
-		BackgroundColour: themeColour(effectiveTheme),
+		Name:            "main",
+		Title:           appName,
+		Width:           winW,
+		Height:          winH,
+		InitialPosition: application.WindowCentered,
+		StartState:      startState,
+		MinWidth:        900,
+		MinHeight:       600,
+		URL:             mainLoadURL,
+		// Black like the start screen, whatever the theme, so nothing flashes.
+		BackgroundColour: themeColour("dark"),
 		DevToolsEnabled:  false,
 		Permissions: map[application.PermissionType]application.Permission{
 			application.PermissionMicrophone: application.PermissionAllow,
